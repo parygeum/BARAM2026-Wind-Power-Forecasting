@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>풍력발전량 예측 분석 기획</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --ink: #1c2530;
+    --muted: #5b6776;
+    --line: #d9e0e8;
+    --brand: #0f6e8c;
+    --brand-soft: #e3f1f6;
+    --accent: #e0a100;
+    --warn: #c0392b;
+    --ok: #2e8b57;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111820;
+      --surface: #1a2430;
+      --ink: #e7edf3;
+      --muted: #9aa8b8;
+      --line: #2c3a4a;
+      --brand: #4fb3d1;
+      --brand-soft: #1d3440;
+      --accent: #f0c040;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111820;
+    --surface: #1a2430;
+    --ink: #e7edf3;
+    --muted: #9aa8b8;
+    --line: #2c3a4a;
+    --brand: #4fb3d1;
+    --brand-soft: #1d3440;
+    --accent: #f0c040;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+  }
+
+  .deck { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  .slide {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 48px 56px;
+    margin: 0 0 28px;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  }
+  .slide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 24px; }
+  .slide h1, .slide h2 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+  .tag { font-size: 13px; color: var(--brand); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .lead { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
+  .pagenum { position: absolute; right: 24px; bottom: 16px; font-size: 12px; color: var(--muted); }
+
+  /* Cover */
+  .cover { justify-content: center; background: linear-gradient(135deg, var(--brand) 0%, #0a3d50 100%); color: #fff; border: none; }
+  .cover .tag { color: #bfe6f2; }
+  .cover h1 { font-size: 44px; line-height: 1.25; color: #fff; margin: 12px 0; border: none; padding: 0; }
+  .cover p { font-size: 18px; color: #d6eef6; margin: 6px 0; }
+  .cover .slide-head { border: none; padding: 0; margin: 0; }
+  .cover .pagenum { color: #bfe6f2; }
+
+  /* Agenda */
+  .agenda { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .agenda div { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--brand-soft); }
+  .agenda b { color: var(--brand); display: block; font-size: 13px; letter-spacing: 0.06em; }
+  .agenda span { font-size: 16px; font-weight: 600; }
+
+  /* Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--surface); }
+  .card h3 { margin: 0 0 10px; font-size: 17px; color: var(--brand); }
+  .card p, .card li { font-size: 15px; margin: 4px 0; }
+  .card ul { margin: 0; padding-left: 18px; }
+  .kpi-num { font-size: 36px; font-weight: 800; color: var(--brand); line-height: 1.1; }
+  .kpi-label { font-size: 14px; color: var(--muted); }
+
+  .quote { border-left: 5px solid var(--accent); background: var(--brand-soft); padding: 18px 22px; border-radius: 10px; font-size: 17px; margin: 0 0 20px; }
+  .quote em { font-style: normal; font-weight: 700; color: var(--brand); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--brand); color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: var(--brand-soft); }
+  td.mono, .mono { font-family: Consolas, "D2Coding", monospace; font-size: 13px; }
+
+  /* Flow */
+  .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 8px 0 20px; }
+  .node { border: 2px solid var(--brand); border-radius: 12px; padding: 12px 16px; background: var(--surface); min-width: 150px; text-align: center; font-size: 15px; font-weight: 600; }
+  .node small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .node.goal { background: var(--brand); color: #fff; border-radius: 40px; }
+  .node.goal small { color: #d6eef6; }
+  .node.decision { border-radius: 4px; border-color: var(--ink); }
+  .node.context { border-radius: 50%; min-width: 150px; min-height: 110px; display: flex; align-items: center; justify-content: center; border-style: solid; border-color: var(--accent); }
+  .node.dotted { border-style: dashed; border-color: var(--muted); }
+  .arrow { align-self: center; font-size: 22px; color: var(--muted); }
+
+  .stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 22px; height: 14px; border: 2px solid var(--brand); display: inline-block; }
+
+  /* Signal hub */
+  .hub { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .hub .card { position: relative; }
+  .hub .card .tagname { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--brand); padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .signal { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--line); padding: 10px 0; font-size: 15px; gap: 12px; }
+  .signal:last-child { border-bottom: none; }
+  .badge { font-size: 12px; padding: 3px 10px; border-radius: 20px; color: #fff; white-space: nowrap; }
+  .b-warn { background: var(--warn); }
+  .b-ok { background: var(--ok); }
+  .b-acc { background: var(--accent); color: #222; }
+
+  /* Scenario */
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .step .n { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .step .t { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; background: var(--surface); }
+  .step .t b { color: var(--brand); }
+
+  /* Timeline */
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .phase { border-top: 6px solid var(--brand); background: var(--brand-soft); border-radius: 10px; padding: 14px; }
+  .phase .p { font-size: 13px; color: var(--brand); font-weight: 700; }
+  .phase h3 { margin: 4px 0 8px; font-size: 16px; }
+  .phase p { font-size: 14px; margin: 4px 0; }
+
+  .question-list { counter-reset: q; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .question-list li { counter-increment: q; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 52px; position: relative; font-size: 15px; background: var(--surface); }
+  .question-list li::before { content: "Q" counter(q); position: absolute; left: 12px; top: 12px; font-weight: 800; color: var(--brand); }
+
+  .open-list { font-size: 16px; }
+  .open-list li { margin: 8px 0; }
+
+  .footer-note { font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 16px; }
+
+  .toolbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: flex-end; gap: 8px; padding: 8px 0; }
+  .toolbar button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+
+  @media (max-width: 860px) {
+    .slide { padding: 28px 22px; min-height: auto; }
+    .slide h1, .slide h2 { font-size: 24px; }
+    .grid-2, .grid-3, .agenda, .hub, .question-list, .timeline { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .arrow { transform: rotate(90deg); }
+    .cover h1 { font-size: 30px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .slide { page-break-after: always; box-shadow: none; border-radius: 0; margin: 0; min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <div class="toolbar">
+    <button id="themeBtn" type="button">다크 모드 전환</button>
+    <button id="printBtn" type="button">인쇄 / PDF 저장</button>
+  </div>
+
+  <!-- 01. 표지 -->
+  <section class="slide cover">
+    <div class="tag">Analytics Planning · BARAM 2026</div>
+    <h1>풍력발전량 예측 분석 기획</h1>
+    <p>기상예보(LDAPS·GFS)와 터빈 실측을 결합한 그룹별 시간 발전량 예측</p>
+    <p>분석기회 구조화 → 분석방안 구체화 → 활용 시나리오</p>
+    <div class="pagenum">01</div>
+  </section>
+
+  <!-- 02. 목차 -->
+  <section class="slide">
+    <div class="slide-head"><h2>목차</h2><div class="tag">Agenda</div></div>
+    <div class="agenda">
+      <div><b>01 · 개요</b><span>분석 기회 요약</span></div>
+      <div><b>02 · 분석기회 구조화</b><span>유저 스토리 · 목표 가치 · 분석 질문</span></div>
+      <div><b>03 · 분석방안 구체화</b><span>의사결정 모형 · 시그널 허브</span></div>
+      <div><b>04 · 데이터 정의</b><span>분석별 필요 데이터와 출처</span></div>
+      <div><b>05 · 활용 시나리오</b><span>일일 제출 · 월간 점검 · 이상 대응</span></div>
+      <div><b>06 · 실행 계획 및 열린 항목</b><span>단계별 산출물 · 확인 필요 사항</span></div>
+    </div>
+    <div class="pagenum">02</div>
+  </section>
+
+  <!-- 03. 분석 기회 요약 -->
+  <section class="slide">
+    <div class="slide-head"><h2>분석 기회 요약</h2><div class="tag">01 · Overview</div></div>
+    <p class="lead">예보 값을 그대로 쓰면 발전량 환산 과정(고도 보정, 파워 커브, 출력 제한)에서 오차가 생깁니다. 이 차이를 줄이는 것이 핵심 기회입니다.</p>
+    <div class="grid-3">
+      <div class="card"><h3>분석 주제</h3><p>기상예보를 활용한 KPX 3개 그룹 2025년 시간별 풍력 발전량 예측</p></div>
+      <div class="card"><h3>예측 단위</h3><ul><li>kpx_group_1, 2: 21,600 kWh</li><li>kpx_group_3: 21,000 kWh</li><li>1시간 단위</li></ul></div>
+      <div class="card"><h3>예측 시점</h3><p>매일 09:00 KST 예보 초기화<br>13:00 KST부터 사용 가능 (D-1 예측)</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card"><h3>보유 자원</h3><p>기상 예보 2종, 그룹별 실측 라벨(2022–2024), 터빈 SCADA(VESTAS 12기, UNISON 5기), 설비 메타</p></div>
+      <div class="card"><h3>업무 맥락</h3><p>재생에너지 발전량 예측제도 → 예측 정확도가 정산금과 직결</p></div>
+      <div class="card"><h3>가장 큰 리스크</h3><p>평가 기간 누수 방지, 출력 0 구간(정비·제한)에 의한 학습 왜곡</p></div>
+    </div>
+    <div class="pagenum">03</div>
+  </section>
+
+  <!-- 04. 유저 스토리 -->
+  <section class="slide">
+    <div class="slide-head"><h2>유저 스토리 정의</h2><div class="tag">02 · 분석기회 구조화</div></div>
+    <p class="lead">역할 · 의사결정 사항 · 목표 가치를 한 문장으로 묶어 분석자가 풀려는 기회를 명확히 합니다.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>예측 담당자</h3>
+        <p class="quote" style="margin:0 0 12px"><em>예측 담당자</em>로서 나는 <em>그룹별 시간 발전량 예측값</em>을 결정할 수 있는 능력이 필요합니다. 이를 통해 <em>예측 오차가 큰 시간대와 조건을 식별</em>하여 <em>정산 손실을 줄일</em> 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3>계통 운영 담당자</h3>
+        <p class="quote" style="margin:0 0 12px"><em>계통 운영 담당자</em>로서 나는 <em>다음날 그룹별 발전량 전망치의 신뢰 구간</em>을 판단할 수 있는 능력이 필요합니다. 이를 통해 <em>예비력 확보 수준</em>을 적정하게 설정할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="pagenum">04</div>
+  </section>
+
+  <!-- 05. 목표 가치 KPI -->
+  <section class="slide">
+    <div class="slide-head"><h2>목표 가치 구체화 (KPI)</h2><div class="tag">02 · 분석기회 구조화</div></div>
+    <div class="grid-3">
+      <div class="card" style="text-align:center"><div class="kpi-num">Score</div><div class="kpi-label">최종 점수 (대회 평가 지표)</div></div>
+      <div class="card"><h3>산식</h3><p class="mono">Score = 0.5 × (1 − NMAE) + 0.5 × FICR</p><p class="kpi-label">3개 그룹 평균 기준</p></div>
+      <div class="card"><h3>현수준 / 목표수준</h3><p><b>베이스라인 측정 후 기입</b></p><p class="kpi-label">목표 = 베이스라인 Score 대비 향상폭</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card"><h3>NMAE</h3><p class="mono">mean(|예측 − 실측| ÷ 설비용량)</p><p>그룹별 계산 후 평균</p></div>
+      <div class="card"><h3>FICR (정산금 획득률)</h3><p class="mono">Σ(실측 × 단가) ÷ Σ(실측 × 4)</p><p>단가: 오차율 ≤ 6% → 4 · ≤ 8% → 3 · 그 외 → 0</p></div>
+    </div>
+    <div class="quote" style="margin-top:18px;font-size:15px">
+      <b>지표 해석</b><br>
+      · 실측이 설비용량의 10% 미만인 저출력 시간은 점수에서 제외됩니다. 점수는 고출력 시간대의 오차로 결정됩니다.<br>
+      · FICR은 실측 발전량으로 가중되므로, 발전량이 큰 시간대에서 오차율 6% 이내를 지키는 것이 핵심입니다.<br>
+      · 1 − NMAE와 FICR은 각각 0.5의 가중치입니다. 두 항목을 따로 추적해 점수를 깎는 요인을 구분합니다.
+    </div>
+    <h3 style="margin:20px 0 10px;color:var(--brand)">가치 체계</h3>
+    <div class="flow">
+      <div class="node goal">정산 손실 최소화</div><div class="arrow">←</div>
+      <div class="node">Score 향상<small>NMAE 감소 · FICR 증가</small></div><div class="arrow">←</div>
+      <div class="node">기상 예보 → 발전량 변환 정확도<small>고도 보정 · 파워 커브 · 밀도</small></div>
+    </div>
+    <div class="footer-note">평가 지표 근거: 대회 평가 코드(metric 함수) 확인</div>
+    <div class="pagenum">05</div>
+  </section>
+
+  <!-- 06. 분석 질문 -->
+  <section class="slide">
+    <div class="slide-head"><h2>분석 질문 구체화</h2><div class="tag">02 · 분석기회 구조화</div></div>
+    <p class="lead">Agent · Object/Place · Event 관점에서 "어떤 조건에서 예측이 빗나가는가"를 묻습니다.</p>
+    <ul class="question-list">
+      <li>어떤 풍속 구간(cut-in, 정격, cut-out 근처)에서 오차가 가장 큰가?</li>
+      <li>LDAPS와 GFS 풍속 차이가 큰 날 실측 오차도 커지는가?</li>
+      <li>리드타임(12~35시간)에 따라 오차는 얼마나 증가하는가?</li>
+      <li>풍향 전환 시각에 예측 오차가 집중되는가?</li>
+      <li>허브 높이 보정 시 어떤 shear 가정이 실측에 가장 가까운가?</li>
+      <li>SCADA 출력 0 고정 구간(정비·제한)이 오차를 왜곡하는가?</li>
+      <li>계절·주야에 따라 최적 모델 구조가 달라지는가?</li>
+      <li>착빙 조건에서 출력이 파워 커브 기대치보다 낮은가?</li>
+      <li>그룹 3(라벨 2023~)의 학습을 그룹 1·2 결과로 보완할 수 있는가?</li>
+      <li>그룹별 이용률이 예보 풍속 수준에 따라 어떻게 달라지는가?</li>
+    </ul>
+    <div class="pagenum">06</div>
+  </section>
+
+  <!-- 07. 영향도 다이어그램 -->
+  <section class="slide">
+    <div class="slide-head"><h2>의사결정 요소 모형화</h2><div class="tag">03 · 분석방안 구체화</div></div>
+    <p class="lead">영향도 다이어그램: 추구 가치 ← 의사결정 ← 분석 컨텍스트 ← 원천 요소</p>
+    <div class="stack">
+      <div class="node goal">발전량 예측 오차율 감소</div>
+      <div class="arrow">↑</div>
+      <div class="node decision">그룹별 시간 발전량 예측값 결정<small>의사결정 활동</small></div>
+      <div class="arrow">↑</div>
+      <div class="node context">예측 발전량<br>분포</div>
+    </div>
+    <div class="grid-3" style="margin-top:22px">
+      <div class="node context dotted" style="min-height:auto;border-radius:12px">허브 높이 풍속<small>10·80·100m 보정</small></div>
+      <div class="node context dotted" style="min-height:auto;border-radius:12px">파워 커브 변환<small>cut-in · 정격 · cut-out</small></div>
+      <div class="node context dotted" style="min-height:auto;border-radius:12px">운영 상태<small>정비 · 출력 제한 · 고장</small></div>
+    </div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><p class="mono">LDAPS · GFS 풍속<br>풍향 sin/cos<br>격자→터빈 보간</p></div>
+      <div class="card"><p class="mono">공기밀도(기온·기압·습도)<br>착빙 조건<br>제조사별 곡선</p></div>
+      <div class="card"><p class="mono">SCADA 0 구간<br>리드타임<br>예보 간 불일치</p></div>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="border-radius:40px;background:var(--brand)"></i>추구 가치</span>
+      <span><i class="sw" style="border-radius:3px"></i>의사결정 활동</span>
+      <span><i class="sw" style="border-radius:50%;border-color:var(--accent)"></i>분석 컨텍스트</span>
+      <span><i class="sw" style="border-style:dashed;border-color:var(--muted)"></i>보조 요소</span>
+    </div>
+    <div class="pagenum">07</div>
+  </section>
+
+  <!-- 08. 시그널 허브 -->
+  <section class="slide">
+    <div class="slide-head"><h2>분석 체계 (시그널 허브)</h2><div class="tag">03 · 분석방안 구체화</div></div>
+    <p class="lead">의사결정 컨텍스트별 분석을 묶어 기업의 의사결정을 지원하는 시그널 허브를 구성합니다. 학습 결과에 따라 지속 보완합니다.</p>
+    <div class="hub">
+      <div class="card"><span class="tagname">발전량 예측</span><p>그룹별 베이스라인<br>풍속 → 파워 커브 변환</p></div>
+      <div class="card"><span class="tagname">허브 높이 풍속</span><p>멱법칙 shear 추정<br>SCADA 대비 검증 · Q5</p></div>
+      <div class="card"><span class="tagname">파워 커브</span><p>터빈별 추정 (VESTAS·UNISON)<br>Q1 · Q8 · Q9</p></div>
+      <div class="card"><span class="tagname">예보 불확실성</span><p>LDAPS·GFS 불일치 지표<br>Q2</p></div>
+      <div class="card"><span class="tagname">리드타임 · 풍향</span><p>리드타임별 오차 · 풍향 전환<br>Q3 · Q4</p></div>
+      <div class="card"><span class="tagname">운영 상태 · 계절</span><p>SCADA 0 구간 탐지 · 계절·주야 분석<br>Q6 · Q7 · Q10</p></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>시그널 정의</h3>
+      <div class="signal"><span>강풍 구간 경고 — 허브 높이 풍속이 정격 근처 이상</span><span class="badge b-warn">정격 모델 분리</span></div>
+      <div class="signal"><span>예보 불일치 경고 — LDAPS·GFS 풍속 차이 임계치 초과</span><span class="badge b-acc">예측 구간 확대</span></div>
+      <div class="signal"><span>운영 중단 가능성 — 출력 0 연속 이력 구간</span><span class="badge b-warn">학습 데이터에서 분리</span></div>
+      <div class="signal"><span>착빙 가능성 — 저온 + 습윤 + 강수 조합</span><span class="badge b-acc">출력 보정 계수</span></div>
+      <div class="signal"><span>풍향 전환 — 연속 시간 풍향 변화량 임계치 초과</span><span class="badge b-ok">예측 신뢰도 하향</span></div>
+    </div>
+    <div class="pagenum">08</div>
+  </section>
+
+  <!-- 09. 필요 데이터 -->
+  <section class="slide">
+    <div class="slide-head"><h2>분석 필요 데이터 정의</h2><div class="tag">03 · 분석방안 구체화</div></div>
+    <table>
+      <thead>
+        <tr><th style="width:16%">분석명</th><th style="width:30%">분석 방법</th><th style="width:36%">필요 데이터</th><th style="width:18%">출처</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>베이스라인 예측</td><td>그룹별 풍속 집계 → 파워 커브 적용</td><td class="mono">ldaps_*, gfs_*, train_labels, info.xlsx</td><td>제공 데이터</td></tr>
+        <tr><td>고도별 풍속 보정</td><td>멱법칙 shear 추정, SCADA 검증</td><td class="mono">heightAboveGround_10/80/100, scada_*_ws</td><td>제공 데이터</td></tr>
+        <tr><td>파워 커브 추정</td><td>구간별 회귀 또는 비모수 추정</td><td class="mono">scada_*_power_kw10m, scada_*_ws</td><td>제공 데이터</td></tr>
+        <tr><td>공기밀도 보정</td><td>밀도 계산 후 출력 정규화</td><td class="mono">2_t, surface_0_sp, 2_r</td><td>제공 데이터</td></tr>
+        <tr><td>예보 불일치 분석</td><td>격자 보간 후 차이의 분산·평균</td><td>LDAPS·GFS 풍속, 격자 좌표</td><td>제공 데이터</td></tr>
+        <tr><td>리드타임 오차</td><td>예보 시점별 오차 증가율</td><td class="mono">data_available_kst_dtm, forecast_kst_dtm</td><td>제공 데이터</td></tr>
+        <tr><td>운영 상태 탐지</td><td>SCADA 0 구간, 풍속 대비 출력 비율</td><td class="mono">scada_*_power, scada_*_ws</td><td>제공 데이터</td></tr>
+        <tr><td>착빙 조건 분석</td><td>조건별 출력/파워 커브 비율 비교</td><td class="mono">2_t, 2_r, tp, prate</td><td>제공 데이터</td></tr>
+      </tbody>
+    </table>
+    <p class="footer-note">※ 2025년 실측 발전량, SCADA, 사후 보정·재분석 자료는 사용 불가. 외부 데이터는 대회 제약 없이 활용 가능.</p>
+    <div class="pagenum">09</div>
+  </section>
+
+  <!-- 10. 활용 시나리오 A/B/C -->
+  <section class="slide">
+    <div class="slide-head"><h2>분석 활용 시나리오</h2><div class="tag">04 · 활용 시나리오</div></div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>A. 일일 예측 제출</h3>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div class="t">예보 수신 (09:00 초기화 · 13:00 가용)</div></div>
+          <div class="step"><div class="n">2</div><div class="t">허브 풍속 · 불일치 지표 산출</div></div>
+          <div class="step"><div class="n">3</div><div class="t">시그널 점검 후 그룹별 예측값 산출</div></div>
+          <div class="step"><div class="n">4</div><div class="t">제출 양식에 kWh 입력 (코드 생성)</div></div>
+        </div>
+        <p><b>상위 가치:</b> 예측 오차율 감소</p>
+      </div>
+      <div class="card">
+        <h3>B. 월간 성능 점검</h3>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div class="t">실측 라벨 도착 (월 단위)</div></div>
+          <div class="step"><div class="n">2</div><div class="t">그룹·시간대·계절·리드타임별 오차 집계</div></div>
+          <div class="step"><div class="n">3</div><div class="t">오차 큰 조건을 시그널과 대조</div></div>
+          <div class="step"><div class="n">4</div><div class="t">모델 개선 항목 도출</div></div>
+        </div>
+        <p><b>상위 가치:</b> KPI 개선 추적</p>
+      </div>
+      <div class="card">
+        <h3>C. 이상 상황 대응</h3>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div class="t">SCADA 0 구간 또는 불일치 경고 발생</div></div>
+          <div class="step"><div class="n">2</div><div class="t">운영 상태(정비·제한) 확인</div></div>
+          <div class="step"><div class="n">3</div><div class="t">이상 구간 분리, 예측 구간 확대</div></div>
+        </div>
+        <p><b>상위 가치:</b> 극단 상황에서도 예측 신뢰도 유지</p>
+      </div>
+    </div>
+    <div class="pagenum">10</div>
+  </section>
+
+  <!-- 11. 실행 계획 -->
+  <section class="slide">
+    <div class="slide-head"><h2>단계별 실행 계획</h2><div class="tag">06 · 실행 계획</div></div>
+    <div class="timeline">
+      <div class="phase"><div class="p">STEP 1</div><h3>베이스라인 구축</h3><p>풍속 → 파워 커브 기준 모델</p><p><b>완료:</b> 그룹별 오차율 측정</p></div>
+      <div class="phase"><div class="p">STEP 2</div><h3>변환 정확도 개선</h3><p>허브 보정 · 파워 커브 · 밀도 보정</p><p><b>완료:</b> 베이스라인 대비 감소</p></div>
+      <div class="phase"><div class="p">STEP 3</div><h3>불확실성·시그널</h3><p>불일치 · 착빙 · 운영 상태 시그널</p><p><b>완료:</b> 시그널별 기여도 확인</p></div>
+      <div class="phase"><div class="p">STEP 4</div><h3>모델 통합</h3><p>그룹별 최종 모델, 제출 코드</p><p><b>완료:</b> 제출 양식 검증 통과</p></div>
+      <div class="phase"><div class="p">STEP 5</div><h3>성능 점검</h3><p>월·계절별 점검 보고</p><p><b>완료:</b> 목표 KPI 달성 확인</p></div>
+    </div>
+    <div class="pagenum">11</div>
+  </section>
+
+  <!-- 12. 열린 항목 -->
+  <section class="slide">
+    <div class="slide-head"><h2>열린 항목 (확인 필요)</h2><div class="tag">06 · Open Issues</div></div>
+    <p class="lead">아래 항목은 발표 전에 확정하거나, 확인 결과를 반영해야 합니다.</p>
+    <h3 style="margin:0 0 8px;color:var(--brand)">확정 사항</h3>
+    <ul class="open-list">
+      <li><b>평가 지표</b>: Score = 0.5 × (1 − NMAE) + 0.5 × FICR (대회 평가 코드 확인, 실측 ≥ 설비용량 10% 시간만 평가)</li>
+      <li><b>kst_dtm</b>: 실제 발전량 집계 구간의 종료 시각 (데이터 명세 명시)</li>
+      <li><b>외부 데이터</b>: 대회 제약 없이 분석에 용이한 데이터 모두 사용 가능</li>
+      <li><b>그룹 3 학습 기간</b>(2023–2024): 주어진 데이터로 충분하다고 가정하고 진행</li>
+    </ul>
+    <h3 style="margin:20px 0 8px;color:var(--brand)">남은 작업</h3>
+    <ol class="open-list">
+      <li><b>KPI 현수준 측정</b>: 베이스라인을 만든 뒤 검증 구간(기본안: 2022–2023 학습, 2024 검증)에서 Score, NMAE, FICR을 계산해 기입. 2025년 실측은 공개되지 않아 검증에 쓸 수 없음</li>
+      <li><b>목표수준 설정</b>: 현수준 측정 후 확정</li>
+    </ol>
+    <div class="pagenum">12</div>
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    try {
+      var saved = localStorage.getItem('deckTheme');
+      if (saved) root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    btn.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme');
+      var dark = current === 'dark' || (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('deckTheme', next); } catch (e) {}
+    });
+    document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  })();
+</script>
+</body>
+</html>

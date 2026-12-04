@@ -1,0 +1,33 @@
+# Raw data & large binary files (read-only originals)
+train/
+test/
+info.xlsx
+sample_submission.csv
+baseline_submit.csv
+*.csv
+*.xlsx
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# Generated outputs
+artifacts/
+submissions/
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
