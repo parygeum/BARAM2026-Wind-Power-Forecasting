@@ -28,7 +28,7 @@
 | **예측 대상** | `kpx_group_1` (21.6 MW = 21,600 kWh), `kpx_group_2` (21.6 MW = 21,600 kWh), `kpx_group_3` (21.0 MW = 21,000 kWh) |
 | **예측 시점** | 매일 09:00 KST 예보 초기화 → **13:00 KST부터 사용 가능** (D-1 예측, 리드타임 **12~35시간**) |
 | **공식 KPI** | `Score = 0.5 × (1 − NMAE) + 0.5 × FICR` (실측 ≥ 설비용량 10% 시간대만 평가, 3개 그룹 단순 평균) |
-| **현재 기준선 (E002 / E000)** | 자체 검증 **E002**: Gate A `0.5770` (`0.8635` / `0.2905`), Gate B `0.5726` (`0.8579` / `0.2874`) \| 리더보드 E000: Public `0.5883`, Private `0.5815` |
+| **현재 최고 모델 (E009_lgb_l1)** | Gate A Full **`0.6326`** (Clean **`0.6334`**), Gate B Full **`0.6239`** (Clean **`0.6280`**) — vs E002 **`+0.0556`** \| (리더보드 E000: Public `0.5883` / Private `0.5815`) |
 | **핵심 병목** | **`FICR(0.3130)`** — 고출력 시간대의 **6%(단가 4) / 8%(단가 3) / 초과(0)** 오차율 경계 돌파가 최우선 과제 |
 
 ## 0.2 전체 12단계 진행 현황
@@ -42,7 +42,7 @@
 | 5. 전처리 | **완료 (Stage 1)** | `src/preprocess.py` 구현 및 T11 정합성 검증 완료 (SCADA–라벨 상관 `0.99984 / 0.99982 / 0.99722`) |
 | 6. 검증 체계 | **완료 (Stage 1)** | `src/metrics.py` + `src/validate.py` + `pytest` 7/7 통과, E001(`0.4336`)·E002(`0.5770`) 현수준 측정 및 재현성 확인 완료 |
 | 7. 탐색적 분석 (EDA) | **완료 (Stage 2)** | `B5/D5/D6/E1–E3` 및 Q1~Q8 오차 분해 완료(`artifacts/stage2_eda_report.md`), **E003~E006로 D024~D027 확정** (`E004` 부분 정지 제외만으로 Gate A `0.5940`, +0.0170!) |
-| 8–9. 모델링 ⇄ 오차 분석 | **다음 착수 (Stage 3)** | GBDT(LightGBM/CatBoost/XGBoost) 전환 + 그룹 구조 `A → C → E / E-res` 비교 |
+| 8–9. 모델링 ⇄ 오차 분석 | **진행 중 (Stage 3 Batch 1 완료)** | `E009_lgb_l1` Gate A Clean **`0.6334`** / Gate B Clean **`0.6280`** (D028 절단 + D029 L1 확정) / 다음: `E010`(F1·F2 물리 피처) → `E011`(C→A) → `E012`(E-res-pooled) → `E013`(베이즈 후처리) |
 | 10–12. 해석·전달·재현성 | 미착수 | 앙상블, 2022–2024 최종 재학습, 제출 검증, 코드·로그 마감 |
 
 ### 초기 단계 작업 매핑표 (`T1 ~ T16`, `initial_stage_briefing.md` 기준)
@@ -376,6 +376,8 @@
 | **D025** | 2026-12-05 | 부분 정지 학습 처리 (D7) | **학습 폴드 제외** (`is_partial_outage == 1`) + 검증 이중 보고 | E004 Gate A **`+0.0170`** (`0.5940`, G1 `+0.0309`) / Gate B **`+0.0152`** | 확정 |
 | **D026** | 2026-12-05 | 예보 공간 집계 (D4) | **격자별 벡터 풍속 선계산 + 터빈 최근접 격자(LDAPS 5/6/12, GFS 5) 채택** | E005a(`+0.0042`) / E005b(`+0.0055`, G3 `+0.0087`) | 확정 |
 | **D027** | 2026-12-05 | LDAPS RH > 100% (I015) | **원본 유지** | E006 Gate A `+0.0001` (<0.005) | 확정 |
+| **D028** | 2026-12-06 | 평가 대상 절단 학습 (`y>=0.1C`) | **학습 폴드 `y >= 0.10 × C` 절단 채택** | E008 Gate A Clean `+0.0056` / Gate B Clean **`+0.0116`** | 확정 |
+| **D029** | 2026-12-06 | 주력 모델 및 손실함수 | **LightGBM `regression_l1` 채택** (Huber 0.06C 앙상블 후보) | E009 Gate A Clean **`+0.0113`** (`0.6334`) / Gate B Clean **`+0.0095`** (`0.6280`) | 확정 |
 
 ## 5.2 미결 항목 4건 (Stage 2 실험으로 확정 대상)
 
@@ -487,21 +489,20 @@
 8. **재현성**: 시드·버전 고정, 원본→최종 결과 원클릭 재현.
 9. **확정과 가정 구분**: 확인된 사실과 가정을 명시적으로 분리 표기.
 
-## 7.2 Antigravity + `claude -p` 협업 규약 (`AGENTS.md` 요약)
-- **Antigravity (Main Lead)**: 전체 계획·아키텍처·코드 구현·실행·누수 감사·실험 채택/기각·`logs/` 및 최종 보고 주도.
-- **`claude -p` (On-Demand Specialist, `C:\Users\박근형\.local\bin\claude.EXE`)**: 메인 에이전트가 명시적으로 위임하는 국소 작업만 수행 — ① Gate 코드/누수 독립 리뷰(읽기 전용), ② 물리 피처·FICR 후처리 브레인스토밍, ③ 오차 분석 기반 가설 도출, ④ 격리된 테스트 초안(stdout 출력 후 메인이 검토·저장).
-- **협업 안전 규칙**: 단일 지휘권(최종 반영은 메인만), 비충돌 편집(동시 동일 파일 수정 금지), 검증 없는 수용 금지.
-- **위임 프롬프트 필수 포함 3요소**: ① 참조할 정확한 파일 경로, ② 준수할 핵심 제약(D008 누수 경계, D014 LDAPS 공기밀도 등), ③ 출력 형식 및 파일 수정 금지 여부.
-- **Windows `claude -p` 호출 패턴 (비대화형 Headless)**:
+## 7.2 Antigravity + `claude -p --model opus` 협업 규약 (`AGENTS.md` 요약)
+- **Antigravity (Main Lead)**: 전체 계획·아키텍처·파일 소유권 배정·검증 하네스 실행·누수 최종 감사·`logs/`·`PROJECT_MASTER.md` 갱신·Git 커밋 주도.
+- **`claude -p --model opus` (Code & Analysis Specialist, `C:\Users\박근형\.local\bin\claude.EXE`)**: `--permission-mode acceptEdits`로 **배정된 격리 파일(예: `src/stage*.py`, `src/features.py`)을 직접 생성·수정**하고, `--resume <session_id>`로 인터랙티브하게 맥락을 이어가며 코드 구현·심층 분석·Gate 리뷰를 수행.
+- **협업 안전 규칙**: 단일 지휘권(채택·커밋은 메인만), 비충돌 파일 소유권(동시 동일 파일 수정 금지, 배정 외 파일 수정 금지), 검증 없는 수용 금지.
+- **Windows `claude -p --model opus` 호출 패턴**:
 ```powershell
-# 1) 읽기 전용 코드/누수 리뷰 (기본 권장)
-claude -p "C:\WIndAi\src\preprocess.py와 logs\decision_log.md를 읽고 (1) 데이터 누수 위험, (2) D001~D019 규칙 위반 여부, (3) 엣지케이스 버그를 파일:라인 근거와 함께 bullet으로 보고하라. 파일은 수정하지 말 것."
+# 1) 격리된 파일 직접 작성·수정 (기본 패턴)
+claude -p --model opus --permission-mode acceptEdits "배정 파일: C:\WIndAi\src\stage3_experiments.py (다른 파일 수정 금지). ..."
 
-# 2) 오차 분석 기반 가설 도출
-claude -p "PROJECT_MASTER.md와 최근 오차 요약 결과를 검토하고, FICR 개선을 위한 단일 변경 실험 가설 3개를 우선순위와 예상 효과·위험과 함께 제안하라."
+# 2) 세션 이어가기 (Interactive Multi-Turn)
+claude -p --model opus --permission-mode acceptEdits --resume <session_id> "피드백 반영 후 수정하라."
 
-# 3) 격리된 테스트 초안 (stdout 출력 후 메인이 검토·저장)
-claude -p "src\metrics.py의 Score/NMAE/FICR 함수를 검증할 pytest 단위 테스트 코드를 출력하라. 파일은 직접 쓰지 말고 코드 블록만 출력할 것."
+# 3) 읽기 전용 Gate 누수/규칙 리뷰
+claude -p --model opus "src\preprocess.py와 logs\decision_log.md를 읽고 누수·규칙 위반을 보고하라. 파일 수정 금지."
 ```
 - **로컬 환경 진단 (2026-12-05 확인)**:
   - Python 3.14 (`C:\Users\박근형\AppData\Local\Python\bin\python.exe`): `numpy`, `pandas`, `scipy`, `sklearn`, `torch`, `openpyxl`, `pyarrow` 설치 / **`lightgbm`, `xgboost`, `catboost`, `optuna` 미설치**.

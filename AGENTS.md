@@ -10,42 +10,40 @@
 
 | 구분 | 담당 에이전트 | 핵심 책임 |
 |---|---|---|
-| **Main Lead (오케스트레이터)** | **Antigravity** | 프로젝트 전체 계획 수립 및 일정 관리, 디렉터리/파이프라인 설계, 전처리·검증 하네스·모델 코드 작성 및 실행, 데이터 누수 감사, 실험 결과 검증, `logs/` 및 `docs/` 최종 갱신, 사용자 보고 및 의사결정 요청 |
-| **On-Demand Specialist (보조 협업)** | **`claude -p` (Claude Code CLI)** | 메인 에이전트가 명시적으로 위임하는 **독립적·국소적 작업** 수행: (1) 코드/통계/누수 독립 리뷰(Second Opinion), (2) 물리·기상 도메인 피처 아이디어 및 수식 검증, (3) 오차 분석 리포트 초안·가설 도출, (4) 격리된 유틸리티/테스트 모듈 초안 작성 |
+| **Main Lead (오케스트레이터)** | **Antigravity** | 프로젝트 전체 계획·아키텍처 설계, 작업 분할 및 **파일 소유권(Disjoint Ownership) 배정**, 실행·검증 하네스 구동, 데이터 누수 최종 감사, `logs/`·`PROJECT_MASTER.md` 갱신, Git 커밋 및 사용자 보고 |
+| **Code & Analysis Specialist (전문 실행)** | **`claude -p --model opus` (Claude Code CLI)** | 메인 에이전트가 배정한 **격리된 파일 범위 내에서 직접 코드 작성·수정·심층 분석** 수행: (1) 모델링/피처/후처리 모듈(`src/stage*.py`, `src/features.py` 등) 직접 구현, (2) 심층 통계·물리·오차 분석 리포트 작성, (3) 단위 테스트 작성, (4) Gate 누수·코드 교차 리뷰 |
 
-### 협업 원칙
-1. **단일 지휘권**: 파일 최종 반영, 실험 채택/기각(`logs/experiment_log.md`), 의사결정 확정(`logs/decision_log.md`)은 반드시 **Antigravity**가 검증 후 수행합니다.
-2. **비충돌 편집(Disjoint Ownership)**: `claude -p`를 호출할 때는 원칙적으로 **읽기 전용 분석/리뷰 모드**로 호출하거나, 수정 대상 파일/범위를 단일 파일로 엄격히 제한합니다. 메인 에이전트와 동시에 같은 파일을 수정하지 않습니다.
-3. **검증 없는 수용 금지**: `claude -p`가 제안한 코드, 수식, 가설은 메인 에이전트가 실제 데이터·검증 하네스로 재실행/검증한 뒤에만 반영합니다.
+### 협업 및 비충돌 원칙
+1. **단일 지휘권**: 작업 배정, 실험 채택/기각(`logs/experiment_log.md`), 의사결정 확정(`logs/decision_log.md`), Git 커밋은 반드시 **Antigravity**가 검증 후 수행합니다.
+2. **비충돌 파일 소유권(Disjoint Ownership)**:
+   - Antigravity는 Claude에게 작업 위임 시 **생성·수정 허용 파일 목록을 명시**합니다 (예: `src/stage3_experiments.py`만 생성/수정 허용).
+   - Claude가 작업 중인 파일은 Antigravity가 동시에 수정하지 않으며, Claude는 배정되지 않은 파일(`train/`, `test/`, `logs/`, `PROJECT_MASTER.md`, `AGENTS.md`)을 임의로 수정하지 않습니다.
+3. **세션 연속성 (Interactive Loop)**: 필요 시 `--output-format json`으로 `session_id`를 받아 `--resume <session_id>`로 이전 맥락을 이어가며 코드 수정·리뷰를 인터랙티브하게 반복합니다.
+4. **검증 없는 수용 금지**: Claude가 작성한 모든 코드·수식·가설은 Antigravity가 실제 `.venv` 환경에서 `pytest` 및 이중 게이트 검증 하네스(`src/validate.py`)로 재실행·검증한 뒤에만 채택·커밋합니다.
 
 ---
 
 ## 2. `claude -p` 호출 규약 (Windows 환경)
 
-설치 확인 경로: `C:\Users\박근형\.local\bin\claude.EXE` (Claude Code CLI)
+설치 확인 경로: `C:\Users\박근형\.local\bin\claude.EXE` (Claude Code CLI, 기본 모델: `--model opus`)
 
-### 언제 호출하는가
-- **Gate 리뷰**: `preprocess.py`, `metrics.py`, `validate.py` 완성 직후 데이터 누수·시간 정렬·지표 산식 엣지케이스 교차 감사
-- **피처/모델 브레인스토밍**: FICR 6%/8% 구간 돌파를 위한 도메인 피처, 손실함수, 후처리 아이디어 2차 검토
-- **오차 분석 심층 진단**: 검증 오차 요약표(CSV/MD)를 넘겨 원인 가설 및 다음 단일 실험 제안 요청
-- **독립 테스트 작성**: 지표 단위 테스트, 스키마 검증 테스트 초안 생성
-
-### 호출 패턴 (비대화형 Headless)
+### 호출 패턴 (파일 쓰기 허용 / 세션 이어가기 / 읽기 전용 리뷰)
 ```powershell
-# 1) 읽기 전용 코드/누수 리뷰 (권장 기본 패턴)
-claude -p "C:\WIndAi\src\preprocess.py와 logs\decision_log.md를 읽고 (1) 데이터 누수 위험, (2) D001~D019 규칙 위반 여부, (3) 엣지케이스 버그를 파일:라인 근거와 함께 bullet으로 보고하라. 파일은 수정하지 말 것."
+# 1) 격리된 코드/분석 파일 직접 작성·수정 (권장 기본 패턴 — 파일 소유권 명시 + acceptEdits)
+claude -p --model opus --permission-mode acceptEdits "배정 파일(생성/수정 허용): C:\WIndAi\src\stage3_experiments.py (다른 파일 수정 금지). PROJECT_MASTER.md와 src\validate.py를 읽고 E007~E009 실험 스크립트를 구현하라."
 
-# 2) 오차 분석 기반 가설 도출 (구조화 출력)
-claude -p "docs\ANALYSIS_PLAN.md와 logs\experiment_log.md, 최근 오차 요약 결과를 검토하고, FICR 개선을 위한 단일 변경 실험 가설 3개를 우선순위와 예상 효과·위험과 함께 제안하라."
+# 2) 세션 이어가기 (Interactive Multi-Turn — 리뷰 피드백 반영·디버깅)
+claude -p --model opus --permission-mode acceptEdits --resume <session_id> "방금 실행에서 발생한 경고와 엣지케이스를 반영해 src\stage3_experiments.py를 수정하라."
 
-# 3) 격리된 테스트/보조 스크립트 초안 (stdout 출력 후 메인이 검토·저장)
-claude -p "src\metrics.py의 Score/NMAE/FICR 함수를 검증할 pytest 단위 테스트 코드를 출력하라. 파일은 직접 쓰지 말고 코드 블록만 출력할 것."
+# 3) 읽기 전용 Gate 누수/규칙 리뷰
+claude -p --model opus "C:\WIndAi\src\preprocess.py와 logs\decision_log.md를 읽고 데이터 누수·D001~D027 위반·엣지케이스를 파일:라인 근거와 함께 보고하라. 파일 수정 금지."
 ```
 
 ### 위임 프롬프트 필수 포함 항목
-1. **참조할 정확한 파일 경로** (전체 탐색 최소화)
-2. **준수할 핵심 제약** (예: D008 누수 경계, D014 LDAPS 공기밀도)
-3. **출력 형식** (예: 근거 파일·라인 포함, 수정 금지 여부)
+1. **배정 파일 소유권** (생성·수정 허용 파일 경로 vs 수정 금지 범위)
+2. **참조할 정확한 파일 경로** (전체 탐색 최소화)
+3. **준수할 핵심 제약** (예: D008/D022 누수 경계, D014 LDAPS 공기밀도, D020 이중 게이트)
+4. **완료 조건 및 출력 형식** (구현 요약, 확인된 리스크, 테스트 방법)
 
 ---
 
