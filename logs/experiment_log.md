@@ -39,14 +39,17 @@
 | E009_lgb_huber | 2026-12-06 | Huber(δ=0.06C) 손실함수 비교 | E008_lgb_trunc + `objective='huber'`, `alpha=0.06C` | **Gate A: 0.6319** [Clean `0.6324`] / **Gate B: 0.6232** [Clean `0.6271`] | — | — | vs E008 +0.0103 / +0.0086 (Clean) | 보류 (앙상블 후보) | G2 A-Clean `0.6727` 최고; Stage 5 블렌딩 다양성 후보 |
 | E010_lgb_f1f2 | 2026-12-06 | F1(LDAPS 밀도·P_exp) + F2(`(t-1h,t]` 시간창) 피처 효과 | E009_lgb_l1 + 18개 물리 피처 (`src/features.py`, `src/stage3_batch2.py`) | **Gate A: 0.6332** [Clean `0.6339`] / **Gate B: 0.6236** [Clean `0.6280`] | — | — | vs E009 +0.0005 / 0.0000 (Clean) | **보조 채택** | G1 +0.0031, LightGBM L1은 `monotone_constraints` 미지원으로 순수 피처 효과만 측정; E011/E012 기반으로 활용 |
 | E011_c_to_a | 2026-12-06 | 통합 CF 모델 → 그룹별 미세조정(C→A) 전이 | 3그룹 통합 CF L1(`w_g γ=0.5`) → `init_score` 그룹별 미세조정 | **Gate A: 0.6337** [Clean `0.6357`] / **Gate B: 0.6232** [Clean `0.6288`] | — | — | vs E009 +0.0023 / +0.0008 (Clean) | 보류 (앙상블 후보) | G3 A-Clean `0.5909`(+0.0119) 상승했으나 G1/G2 소폭 하락(-0.002~-0.003) |
-| E012_eres_pooled | 2026-12-06 | Strict Nested OOF 1단계 풍속 + 평활 파워 커브 잔차 (`E-res-pooled`) | 내부 6-fold Purged 풍속 OOF → `σ̂` 평활 `PC` `init_score` → 통합 L1 잔차 (`src/stage3_batch2.py`) | **Gate A: 0.6437** [Clean **`0.6496`**] / **Gate B: 0.6314** [Clean **`0.6391`**] | — | — | vs E009 **`+0.0162` / `+0.0111`** (Clean) | **채택 (D031, 현재 최고)** | **vs E002 +0.0667(Full)!** FICR `0.4086` 돌파. G1 `0.6631`(+0.0130) / G2 `0.6762`(+0.0052) / **G3 `0.6094`(+0.0304)** 전 그룹 대폭 상승 |
+| E012_eres_pooled | 2026-12-06 | Strict Nested OOF 1단계 풍속 + 평활 파워 커브 잔차 (`E-res-pooled`) | 내부 6-fold Purged 풍속 OOF → `σ̂` 평활 `PC` `init_score` → 통합 L1 잔차 (`src/stage3_batch2.py`) | **Gate A: 0.6437** [Clean **`0.6496`**] / **Gate B: 0.6314** [Clean **`0.6391`**] | — | — | vs E009 **`+0.0162` / `+0.0111`** (Clean) | **채택 (D031)** | **vs E002 +0.0667(Full)!** FICR `0.4086` 돌파. G1 `0.6631` / G2 `0.6762` / **G3 `0.6094`** |
+| E013_bayes_pp | 2026-12-06 | FICR 베이즈 최적 점추정 후처리 (Opus 2.2절) | E012 + 학습 폴드 내부 6-Fold OOF 잔차 풀 기반 `±6%/±8%` 기대 Score 최대화 (`src/stage4_experiments.py`) | **Gate A: 0.6298** [Clean `0.6481`] / **Gate B: 0.6325** [Clean **`0.6500`**] | — | — | vs E012 `-0.0015` / **`+0.0109`** (Clean) | **부분 채택 (Stage 5 감쇠 블렌딩)** | **Gate B Clean `0.6500` 신기록!** **G3 A-Clean `0.6263`(+0.0169!)**. 100% 시프트(+5%p)가 2024 Full NMAE를 깎아 Stage 5에서 앙상블 위 감쇠 적용 |
+| E014_eres_f346 | 2026-12-06 | 산악 지형 물리 피처(F3+F4+F6) 추가 | E012 + F3(방향별 가속, 폴드 fit) + F4(안정도) + F6(동일 회차 동역학) (`src/stage4_experiments.py`) | **Gate A: 0.6437** [Clean **`0.6496`**] / **Gate B: 0.6333** [Clean **`0.6417`**] | — | — | vs E012 `0.0000` / **`+0.0026`** (Clean) | **채택 (D032, 최고 단일점모델)** | Gate B 3개 그룹 전부 상승(G1 `0.6447`/G2 `0.6540`/G3 `0.6012`), G1 A-Clean `0.6660` |
+| E015_eres_cuda_xgb | 2026-12-06 | RTX 5060 CUDA 가속 XGBoost L1 `E-res-pooled` | E014 피처 + `XGBRegressor(reg:absoluteerror, device='cuda', base_margin=base_kwh)` | **Gate A: 0.6412** [Clean `0.6438`] / **Gate B: 0.6310** [Clean `0.6377`] | — | — | vs E012 `-0.0058` / `-0.0014` (Clean) | **채택 (Stage 5 앙상블)** | RTX 5060 CUDA 정상 가속; G1 `0.6605`/G2 `0.6691`/G3 `0.6018` |
+| E015_eres_cuda_cat | 2026-12-06 | RTX 5060 GPU 가속 CatBoost MAE `E-res-pooled` | E014 피처 + `CatBoostRegressor(MAE, task_type='GPU', baseline=base_kwh)` (2-seed) | **Gate A: 0.6302** [Clean `0.6409`] / **Gate B: 0.6146** [Clean `0.6216`] | — | — | vs E012 `-0.0087` / `-0.0175` (Clean) | **채택 (Stage 5 G3 다양성)** | **G3 A-Clean `0.6189`**로 LGB(`0.6107`)·XGB(`0.6018`) 대폭 상회 — G3 앙상블 핵심 다양성 |
 
 ---
 
-## 예정 실험 (Stage 4: FICR 베이즈 후처리 & 산악 지형 물리 피처 + RTX 5060 CUDA 다양성)
+## 예정 실험 (Stage 5: 다계열 앙상블, 감쇠 Bayes 후처리, 2022–2024 재학습 및 최종 제출)
 
 | ID | 가설 | 변경 내용 | 목적 |
 |---|---|---|---|
-| E013 | FICR 계단 보상 베이즈 최적 점추정 후처리 | 학습 폴드 내부 OOF 잔차 풀 기반 `±6%/±8%` 실측 가중 기대 Score 직접 최대화 | FICR 경계 돌파 (0.65+ → 0.66+) |
-| E014 | 산악 지형 특화 피처 (F3 방향별 가속 + F4 안정도 + F6 동역학) | E012 위에 F3/F4/F6 추가 | 풍속·잔차 정밀도 향상 |
-| E015 | RTX 5060 CUDA 가속 다계열 GBDT (XGBoost CUDA + CatBoost GPU) | E012 `E-res-pooled` 구조로 XGBoost CUDA & CatBoost GPU 학습 | Stage 5 앙상블 다양성 확보 |
+| E016 | 다계열 OOF 앙상블 + 감쇠 FICR Bayes 후처리 | LGB(`E014`/`E012`) + XGB CUDA(`E015`) + Cat GPU(`E015`) + 구조 A/C→A(`E009`/`E011`) 그룹별 가중 블렌딩 + 감쇠 Bayes 후처리 | Gate A & Gate B 동시 최고점 (`0.655+`) |
+| FINAL | 2022–2024 전체 재학습 및 2025년 최종 제출 생성 | 확정 앙상블 + 후처리로 `submissions/final_submission.csv` (8,760행) 생성 및 자동 검증 + 최종 HTML 보고서 갱신 | 대회 최종 제출 완료 |
