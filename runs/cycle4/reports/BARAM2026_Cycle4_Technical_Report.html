@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<title>BARAM 2026 Cycle 4 Technical Report</title><style>
+  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #0f172a; line-height: 1.54; font-size: 9.3pt; margin: 0; }
+  h1 { font-size: 15.8pt; color: #0f172a; border-bottom: 2.5px solid #0f172a; padding-bottom: 6px; margin-top: 0; }
+  h2 { font-size: 11.6pt; color: #1e3a8a; border-left: 4px solid #1e3a8a; padding-left: 8px; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+  h3 { font-size: 9.9pt; color: #334155; margin-top: 9px; margin-bottom: 4px; page-break-after: avoid; }
+  .meta { font-size: 8.4pt; color: #475569; margin-bottom: 10px; }
+  .abstract { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1d4ed8; padding: 9px 12px; border-radius: 4px; margin-bottom: 11px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 11px 0; }
+  .kpi { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px; padding: 7px; text-align: center; }
+  .kpi .val { font-size: 13.5pt; font-weight: 800; color: #1d4ed8; }
+  .kpi .lbl { font-size: 7.8pt; color: #334155; }
+  .kpi .sub { font-size: 7.3pt; color: #0f766e; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0 10px 0; font-size: 8.1pt; }
+  th { background: #1e293b; color: white; padding: 4.5px 5px; text-align: center; font-weight: 600; }
+  td { border: 1px solid #cbd5e1; padding: 4px 5px; text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+  tr:nth-child(even) { background: #f8fafc; }
+  tr.win { background: #fef3c7 !important; font-weight: 700; }
+  .fig { text-align: center; margin: 8px 0 10px 0; page-break-inside: avoid; }
+  .fig img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 3px; }
+  .cap { font-size: 8.0pt; color: #475569; margin-top: 3px; }
+  .box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; padding: 8px 10px; border-radius: 4px; margin: 8px 0; font-size: 8.5pt; }
+  .warn { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; padding: 8px 10px; border-radius: 4px; margin: 8px 0; font-size: 8.5pt; }
+  ul, ol { margin: 4px 0 7px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  .page-break { page-break-before: always; }
+</style></head><body>
+<h1>BARAM 2026 풍력발전량 예측 — 4차 심층 분석 기술 보고서 (Cycle 4: E027–E031)</h1>
+<div class="meta">트랙: 제공 데이터 극한 다중 패러다임 (외부 데이터 0) · 작성일: 2026-12-07 · 아카이브: <code>runs/cycle4/</code></div>
+
+<div class="abstract">
+  <b>초록 (Abstract)</b> — Cycle 3(<code>E026</code>, Gate A Clean <code>0.6713</code> / Gate B Clean <code>0.6617</code>) 이후 외부 데이터 없이 제공 데이터 내부에서 마지막 성능을 끌어내기 위해, 기존 리프/깊이 기반 GBDT와 본질적으로 다른 3개의 신규 모델링 패러다임을 구축하였다: ① <b>24시간 전역 Self-Attention Transformer(<code>E027</code>)</b>, ② <b>GBDT 1단계를 완전히 제거하고 미분가능 Gauss-Hermite 파워 커브를 신경망 내부에 통합한 End-to-End 물리 시퀀스 NN(<code>E028</code>)</b>, ③ <b>CatBoost 대칭 트리(Oblivious Trees) 단일 모델 9-분위수 동시 추정 + CQR 베이즈 PP(<code>E030</code>)</b>. 그 결과 <code>E030</code>은 <b>단일 모델 Gate B Clean 역대 최고 <code>0.6587</code></b>, <code>E028</code>은 <b>트리 없이 <code>0.6556</code></b>을 기록하며 극강의 이종 직교성을 입증하였다. 2023 CV 단독 전역 심플렉스로 선정된 <code>E031_5family_exact_2023fit</code>(0.50·CatBoost CQR + 0.45·Phys-E2E NN + 0.05·CUDA XGB)은 <b>Gate A Clean 0.6716 (G1 0.6916, G3 0.6385, FICR 0.4626)</b> 및 <b>Gate B Clean 0.6669 (+0.0052 vs C3, Full 0.6504 돌파, G3 0.6390)</b>으로 12-Fold 일반화 성능을 비약적으로 끌어올렸다.
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="lbl">Gate A Clean (2024 블라인드)</div><div class="val">0.6716</div><div class="sub">G1 0.6916 / G3 0.6385</div></div>
+  <div class="kpi"><div class="lbl">Gate B Clean (12-Fold CV)</div><div class="val">0.6669</div><div class="sub">+0.0052 vs C3 (Full 0.6504)</div></div>
+  <div class="kpi"><div class="lbl">Gate A / B Clean FICR</div><div class="val">0.4626 / 0.4588</div><div class="sub">G3 FICR 0.4004 / 0.4128 돌파</div></div>
+  <div class="kpi"><div class="lbl">단일 모델 B-Clean 신기록</div><div class="val">0.6587</div><div class="sub">E030 CatBoost 9Q CQR</div></div>
+</div>
+
+<h2>1. Cycle 4 신규 패러다임 실험 결과 (`E027 ~ E031`)</h2>
+<table>
+  <thead><tr><th>실험 ID</th><th>신규 아키텍처 / 귀납 편향</th><th>A Full</th><th>A Clean</th><th>A FICR</th><th>B Full</th><th>B Clean</th><th>B FICR</th><th>G1 / G2 / G3 (A-Cln)</th></tr></thead>
+  <tbody>
+    <tr><td>E026 (C3 최종)</td><td>4-Family (XGB+BiGRU+LGB-CQR+LGB)</td><td>0.6557</td><td>0.6713</td><td>0.4612</td><td>0.6470</td><td>0.6617</td><td>0.4481</td><td>0.6882 / 0.6896 / 0.6361</td></tr>
+    <tr><td><b>E027_seq_transformer</b></td><td>24h Pre-LN Transformer (3L d192 h6 + dwConv)</td><td>0.6437</td><td>0.6595</td><td>0.4466</td><td>0.6355</td><td>0.6491</td><td>0.4301</td><td>0.6738 / 0.6716 / 0.6330</td></tr>
+    <tr><td><b>E028_end2end_phys_nn</b></td><td><b>미분가능 GH 파워커브 End-to-End 24h NN (0트리)</b></td><td>0.6411</td><td>0.6582</td><td>0.4411</td><td>0.6407</td><td><b>0.6556</b></td><td>0.4403</td><td>0.6718 / 0.6751 / 0.6277</td></tr>
+    <tr><td><b>E030_cat_mq9_cqr</b></td><td><b>CatBoost 대칭트리 9Q 동시추정 + CQR 베이즈</b></td><td>0.6406</td><td>0.6572</td><td>0.4385</td><td>0.6416</td><td><b>0.6587</b></td><td><b>0.4472</b></td><td>0.6730 / 0.6718 / 0.6269</td></tr>
+    <tr class="win"><td><b>E031_5family (공식 우승)</b></td><td><b>0.50·E030 + 0.45·E028 + 0.05·E024 (2023 선택)</b></td><td>0.6536</td><td><b>0.6716</b></td><td><b>0.4626</b></td><td><b>0.6504</b></td><td><b>0.6669</b></td><td><b>0.4588</b></td><td><b>0.6916 / 0.6847 / 0.6385</b></td></tr>
+    <tr><td>E031_all_diverse (참고)</td><td>0.45·E028 + 0.30·E030 + 0.20·E024 + 0.05·E025</td><td><b>0.6560</b></td><td><b>0.6734</b></td><td><b>0.4648</b></td><td><b>0.6507</b></td><td>0.6668</td><td>0.4572</td><td>0.6936 / 0.6898 / 0.6368</td></tr>
+  </tbody>
+</table>
+
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_02_paradigm_spectrum.png"><div class="cap">그림 1. 9개 단일 패러다임 vs 초이종 앙상블(E026/E031)의 Gate B Clean vs Gate A Clean 스펙트럼 분포.</div></div>
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_03_orthogonality_heatmap.png"><div class="cap">그림 2. (a) 7대 이종 모델 잔차 상관계수(Phys-E2E NN의 뚜렷한 저상관 직교성) 및 (b) E031 공식 가중치.</div></div>
+
+<div class="page-break"></div>
+
+<h2>2. 핵심 발견: 왜 `E028`(0트리 미분물리 NN) + `E030`(대칭트리 CQR)이 Gate B를 `+0.0052` 끌어올렸는가?</h2>
+<ul>
+  <li><b>End-to-End 미분가능 물리의 위력 (<code>E028</code>)</b>: 기존 모든 모델(E012~E027)은 표 기반 GBDT가 만든 <code>base_kwh</code>를 공유했기 때문에 1단계 오차가 모델 간에 상관되어 있었다. <code>E028</code>은 GBDT 1단계를 완전히 제거하고 24h 시퀀스 NN이 SCADA 풍속 보조 감독(<code>w_wind=0.15</code>, 학습 폴드 전용)과 미분가능 Gauss-Hermite 파워커브를 통해 Smooth-FICR 기울기를 풍속 예측으로 직접 역전파한다. 그 결과 <b>트리 모델과의 잔차 상관이 획기적으로 낮아지며 앙상블에서 45%의 핵심 축</b>을 차지했다.</li>
+  <li><b>대칭 트리 다중분위수 CQR의 안정성 (<code>E030</code>)</b>: CatBoost <code>MultiQuantile</code>은 모든 분위수를 단일 대칭 트리에서 공동 추정하므로 분위 교차와 리프 과적합이 억제되어 <b>12-Fold CV 단일 최고점(<code>0.6587</code>, FICR <code>0.4472</code>)</b>을 달성했다.</li>
+  <li><b>무누수 선택 규율 준수</b>: 2023 CV에서 <code>E031_5family</code>(<code>0.6488</code>)가 <code>E031_all_diverse</code>(<code>0.6487</code>)를 0.0001 앞서므로, 2024 블라인드 점수가 더 높은 <code>E031_all_diverse</code>(<code>0.6734</code>)를 사후 선택하지 않고 엄격히 2023 CV 우승본 <code>E031_5family</code>를 최종 제출본으로 확정하였다.</li>
+</ul>
+
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_05_2025_all_cycles.png"><div class="cap">그림 3. 2025년 테스트 예측 월별 프로파일 전 사이클 비교 (Cycle 1 → Cycle 4).</div></div>
+
+<div class="box">
+  <b>4차 최종 제출 6항목 자동 검증 PASS (<code>runs/cycle4/submission/cycle4_submission.csv</code>)</b><br>
+  ① <code>8,760 × 5</code> 일치 · ② <code>forecast_id</code>/<code>forecast_kst_dtm</code> 완전 일치 · ③ NaN/Inf <code>0건</code> · ④ 물리 범위 <code>[0, C_g]</code> 준수 · ⑤ 2025년 평균 이용률 <code>G1 0.4357 / G2 0.4579 / G3 0.4112</code> (Cycle 3 대비 상관 <code>0.9934 / 0.9942 / 0.9928</code>) · ⑥ 월별/성분별 리포트 및 선택적 R2 후보(<code>cycle4_submission_avail.csv</code>) 생성 완료.
+</div>
+</body></html>

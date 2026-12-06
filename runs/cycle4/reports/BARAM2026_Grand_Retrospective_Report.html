@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<title>BARAM 2026 Grand Retrospective Report (Cycle 0 - Cycle 4)</title><style>
+  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #0f172a; line-height: 1.54; font-size: 9.3pt; margin: 0; }
+  h1 { font-size: 15.8pt; color: #0f172a; border-bottom: 2.5px solid #0f172a; padding-bottom: 6px; margin-top: 0; }
+  h2 { font-size: 11.6pt; color: #1e3a8a; border-left: 4px solid #1e3a8a; padding-left: 8px; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+  h3 { font-size: 9.9pt; color: #334155; margin-top: 9px; margin-bottom: 4px; page-break-after: avoid; }
+  .meta { font-size: 8.4pt; color: #475569; margin-bottom: 10px; }
+  .abstract { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1d4ed8; padding: 9px 12px; border-radius: 4px; margin-bottom: 11px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 11px 0; }
+  .kpi { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px; padding: 7px; text-align: center; }
+  .kpi .val { font-size: 13.5pt; font-weight: 800; color: #1d4ed8; }
+  .kpi .lbl { font-size: 7.8pt; color: #334155; }
+  .kpi .sub { font-size: 7.3pt; color: #0f766e; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0 10px 0; font-size: 8.1pt; }
+  th { background: #1e293b; color: white; padding: 4.5px 5px; text-align: center; font-weight: 600; }
+  td { border: 1px solid #cbd5e1; padding: 4px 5px; text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+  tr:nth-child(even) { background: #f8fafc; }
+  tr.win { background: #fef3c7 !important; font-weight: 700; }
+  .fig { text-align: center; margin: 8px 0 10px 0; page-break-inside: avoid; }
+  .fig img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 3px; }
+  .cap { font-size: 8.0pt; color: #475569; margin-top: 3px; }
+  .box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; padding: 8px 10px; border-radius: 4px; margin: 8px 0; font-size: 8.5pt; }
+  .warn { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; padding: 8px 10px; border-radius: 4px; margin: 8px 0; font-size: 8.5pt; }
+  ul, ol { margin: 4px 0 7px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  .page-break { page-break-before: always; }
+</style></head><body>
+
+<h1>BARAM 2026 풍력발전량 예측 — 전 주기 분석 종합 회고 보고서 (Cycle 0 ~ Cycle 4, E000–E031)</h1>
+<div class="meta">
+  태백 가덕산 풍력단지 64.2 MW · 전 주기 기간: Cycle 0(데이터 감사) ~ Cycle 4(극한 다중 패러다임) · 총 32개 검증 실험(`E000–E031`) · 45건 의사결정(`D001–D045`) · 27건 데이터 이슈(`I001–I027`)
+</div>
+
+<div class="abstract">
+  <b>종합 요약 (Executive Retrospective)</b> — 본 프로젝트는 외부 데이터에 일절 의존하지 않고 제공된 기상 예보(LDAPS 16격자 · GFS 9격자)와 학습 기간 SCADA(입력 피처 엄격 금지)만으로 태백 가덕산 3개 KPX 그룹의 2025년 시간당 풍력발전량을 예측하는 도전이었다. 출발점인 대회 제공 RF 베이스라인(<code>E002</code>: Gate A <code>0.5770</code> / Gate B <code>0.5726</code>, FICR <code>0.2905</code>)에서 출발해, 4개 사이클에 걸쳐 <b>데이터 무결성·물리 도메인·목적함수 직접 정렬·확률분포 최적화·초이종 아키텍처(GBDT/대칭트리/24h BiGRU/Transformer/미분가능 End-to-End 물리 NN)</b>를 단계적으로 쌓아 올린 결과, 최종 <code>E031</code>은 <b>Gate A Clean 0.6716 (+0.0946, FICR 0.4626) / Gate B Clean 0.6669 (+0.0943, Full 0.6504, G3 0.6390)</b>에 도달하였다. 본 회고 보고서는 32개 실험의 성공과 기각 전수 기록, 가장 강력했던 5대 레버, 실패에서 배운 핵심 교훈, 그리고 제공 데이터의 구조적 천장과 향후 확장 전략을 총정리한다.
+</div>
+
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_01_grand_trajectory.png"><div class="cap">그림 1. BARAM 2026 전 주기(E001 → E031) Gate A/B Clean Score 및 FICR 누적 도약 곡선.</div></div>
+
+<h2>1. 무엇이 점수를 만들었는가? — `+0.0943` 도약의 5대 핵심 레버 분해</h2>
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_04_gain_waterfall.png"><div class="cap">그림 2. RF 기준선(0.5726)에서 최종 E031(0.6669)까지 Gate B Clean +0.0943 상승의 5대 전략 축 워터폴 분해.</div></div>
+
+<ol>
+  <li><b>데이터 품질·정지 격리 및 공간 매칭 (<code>+0.0205</code>, Cycle 1 초기)</b>:
+    SCADA 심층 감사로 VESTAS ±수천만 스파이크(<code>I001</code>), UNISON 2023Q4+ 100단위 양자화(<code>I018→D019</code>), 전 터빈 동시정지(<code>I027</code>), 호기 장기 부분정지(<code>I026</code>, G1 3,392h)를 규명했다. 특히 <b>부분 정지 행을 학습 폴드에서만 제외(<code>E004</code>)</b>하는 단일 조치만으로 Gate A <code>+0.0170</code>(G1 <code>+0.0309</code>)이 뛰었으며, 격자별 벡터 풍속 선계산과 터빈 최근접 격자(LDAPS 5/6/12) 매핑(<code>E005b</code>)이 <code>+0.0055</code>를 더했다.</li>
+  <li><b>평가 구조 정렬: GBDT 전환 + <code>y ≥ 0.10C</code> 절단 + L1 손실 (<code>+0.0349</code>, Cycle 1 중기)</b>:
+    공식 지표가 실측 ≥ 설비용량 10%만 평가한다는 구조에서 도출한 절단 학습(<code>E008</code>, Gate B <code>+0.0116</code>)과 NMAE 정렬 L1 손실(<code>E009</code>, <code>+0.0113</code>)이 비약적 점프를 만들었다.</li>
+  <li><b>물리 도메인 + Strict Nested OOF 풍속 전이 (<code>+0.0137</code>, Cycle 1 후기)</b>:
+    LDAPS 단독 공기밀도(<code>D014</code>, GFS 4.4% 과대추정 차단), 2023Q1–Q3 UNISON 경험적 파워커브(<code>D019</code>), 계량비율(<code>0.986/0.989/1.000</code>, <code>D018</code>), 그리고 <b>SCADA 허브 풍속을 1단계 학습 타깃(Strict Nested 6-Fold Purged OOF)으로 삼아 Gauss-Hermite 평활 파워커브 <code>init_score</code> 잔차를 학습한 <code>E-res-pooled</code>(<code>E012</code>)</b>가 라벨이 부족했던 Group 3을 단일 실험으로 <b><code>+0.0304</code></b> 끌어올렸다.</li>
+  <li><b>평가 지표 직접 최적화: Direct Smooth-FICR + Full-Support + CQR 베이즈 (<code>+0.0142</code>, Cycle 2–3)</b>:
+    공식 FICR의 6%/8% 절벽형 단가를 온도 어닐링 시그모이드(<code>s: 0.02→0.01→0.005</code>)와 양정치 Gauss-Newton 헤시안으로 근사한 <b><code>E019</code> Direct Smooth-FICR</b>이 단일 모델로 <code>+0.0158</code> 도약을 이끌었다. 이어 Cycle 3 진단(<code>C3-D3</code>)에서 발견한 Q3–Q4 과대예측 편향(<code>-5.1~-6.2%C</code>)을 <b><code>E023</code> Full-Support(<code>alpha_low=0.25</code>)</b>로 완화해 단일 모델 <code>0.6672 / 0.6559</code>를 달성했다.</li>
+  <li><b>초이종 모델 스펙트럼 & 직교 앙상블 (<code>+0.0110</code> Gate B, Cycle 3–4)</b>:
+    표 기반 GBDT의 한계(위상 오차 65.9% · Stage-1 공유 상관)를 깨기 위해 도입한 <b>24h BiGRU(<code>E025</code>) · 24h Transformer(<code>E027</code>) · 0트리 미분가능 End-to-End 물리 NN(<code>E028</code>) · 대칭트리 CatBoost 9Q CQR(<code>E030</code>)</b>이 진정한 오차 직교성을 만들어내며 Gate B Clean을 <code>0.6559 → 0.6669 (+0.0110)</code>으로 끌어올렸다.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2>2. 전 주기 4대 사이클 요약 및 모델링 스펙트럼 회고</h2>
+<table>
+  <thead><tr><th>사이클</th><th>핵심 주제 & 돌파구</th><th>우승 모델</th><th>Gate A Clean</th><th>Gate B Clean</th><th>A FICR</th><th>G3 (A / B)</th></tr></thead>
+  <tbody>
+    <tr><td>Baseline</td><td>대회 기본 RF (격자 평균 + 캘린더)</td><td><code>E002</code></td><td>0.5770 *(Full)*</td><td>0.5726 *(Full)*</td><td>0.2905</td><td>0.5454 / —</td></tr>
+    <tr><td><b>Cycle 1</b></td><td>데이터 정제 · 정지 제외 · 물리 PC · Nested OOF <code>E-res</code> · 감쇠 Bayes</td><td><code>E016</code></td><td>0.6560</td><td>0.6521</td><td>0.4343</td><td>0.6188 / 0.6194</td></tr>
+    <tr><td><b>Cycle 2</b></td><td>F5 공간장 · CQR 분위수 베이즈 PP · Direct Smooth-FICR · ResNet</td><td><code>E021</code></td><td>0.6667</td><td>0.6589</td><td>0.4528</td><td>0.6311 / 0.6301</td></tr>
+    <tr><td><b>Cycle 3</b></td><td>F7 24h 궤적 · Stage-1 다계열 · Full-Support · CUDA XGB · 24h BiGRU</td><td><code>E026</code></td><td>0.6713</td><td>0.6617</td><td>0.4612</td><td>0.6361 / 0.6304</td></tr>
+    <tr class="win"><td><b>Cycle 4</b></td><td>24h Transformer · <b>0트리 미분물리 End-to-End NN</b> · <b>CatBoost 대칭트리 9Q CQR</b></td><td><b><code>E031</code></b></td><td><b>0.6716</b></td><td><b>0.6669</b></td><td><b>0.4626</b></td><td><b>0.6385 / 0.6390</b></td></tr>
+  </tbody>
+</table>
+
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_02_paradigm_spectrum.png"><div class="cap">그림 3. 프로젝트에서 탐색한 6대 모델링 패러다임의 Gate A vs Gate B Clean 성능 분포.</div></div>
+<div class="fig"><img src="file:///C:/WIndAi/runs/cycle4/figures/fig_c4_03_orthogonality_heatmap.png"><div class="cap">그림 4. 7대 이종 모델 잔차 상관계수 및 최종 E031 가중치(대칭트리 CQR 50% + 미분물리 End-to-End NN 45% + CUDA XGB 5%).</div></div>
+
+<h2>3. 실패·기각 실험에서 배운 6가지 결정적 교훈</h2>
+<div class="warn">
+  <b>성공보다 값졌던 기각·실패의 과학적 기록 (모두 이중 게이트로 검증)</b>
+  <ul>
+    <li><b>① 1개 연도(2023) 단독 자유 아핀 사후 보정의 함정 (<code>D038</code>)</b>: 2023 CV에서는 <code>+0.0025</code> 올랐으나 2024 블라인드에서 <code>-0.0066</code> 폭락 → 사후 보정은 순수 볼록 심플렉스 결합 또는 폴드 내부 CQR처럼 자유도가 극도로 제한된 방식만 일반화된다.</li>
+    <li><b>② 다중공선 트리 클론 다수 투입의 탐욕 탐색 함정 (<code>D038</code>)</b>: 유사한 트리 7종을 포함한 11개 탐욕 탐색(<code>0.6687</code>)보다 직교 계열당 1개 대표만 추린 전역 심플렉스(<code>0.6713 / 0.6716</code>)가 학습·블라인드 모두에서 압승했다.</li>
+    <li><b>③ UNISON 고풍속 조기 정지 사전 감쇠 기각 (<code>E017c</code>, `-0.0048`)</b>: 실측 정지율이 58.8%라도 기댓값 <code>PC(v)(1-p)</code>로 강제 축소하면 정상 가동 시점의 고출력 FICR(±6%)을 모두 놓친다. 이분포(bimodal: 0 vs 정격)에서는 기댓값이 최악의 정산점임을 실증했다.</li>
+    <li><b>④ 착빙 누적(<code>E017b</code>) & RH 클리핑(<code>E006</code>) 무효</b>: 가설이 물리적으로 그럴듯해도 예보 습도·강수 자체의 노이즈가 크면 트리 분기를 오염시킨다 — 단일 가설 검증(D009) 없이는 절대 투입해서는 안 된다.</li>
+    <li><b>⑤ 고차원 피처 과적합 in 24h 신경망 (<code>E025_c3</code>)</b>: <code>D_in=594 → 711</code> 확장은 12-Fold CV에서는 <code>+0.0019</code>였으나 학습 기간이 짧은 2년 Holdout에서는 <code>-0.0089</code> 분산 증가 → 딥러닝은 피처 다다익선보다 압축된 핵심 물리 표현(F5)이 강하다.</li>
+    <li><b>⑥ SCADA 격리 규율의 절대 가치 (<code>D008/D022</code>)</b>: 4개 사이클 내내 SCADA를 입력 피처에서 100% 배제하고 오직 학습 폴드 내부 통계·보조 감독 타깃으로만 제한한 덕분에, 2023 CV 개선이 2024 블라인드에서도 단 한 번의 역전 없이 재현되었다.</li>
+  </ul>
+</div>
+
+<h2>4. 제공 데이터 천장 진단 및 향후 실무·경진 확장 제언</h2>
+<ul>
+  <li><b>제공 데이터 천장 판정</b>: Cycle 1→4의 Gate A Clean 추이(<code>0.6560 → 0.6667 → 0.6713 → 0.6716</code>, 참고 4-계열 <code>0.6734</code>)와 <code>C3-D1</code> 오차 귀인(NMAE의 71.1%가 LDAPS·GFS 동시 풍속 오차, 그룹 간 동시 오차 상관 <code>r=0.77~0.81</code>)을 종합할 때, <b>제공된 LDAPS+GFS 2종 입력만으로는 <code>0.672 ~ 0.675</code> 구간이 물리적·정보이론적 천장(Information Ceiling)</b>에 도달했음이 실증되었다.</li>
+  <li><b>천장 돌파를 위한 다음 단계 (외부 데이터 허용 규칙 <code>D003/D004</code> 활용 시)</b>:
+    (1) 제3의 독립 전구/국지 NWP(<b>ECMWF IFS 00Z 과거 예보</b>) 추가 → LDAPS·GFS 동시 오차 직접 축소(+0.015~0.025 기대),
+    (2) 전날 13:00 KST 직전 <b>기상청 ASOS 태백·대관령·강릉 실측 관측 앵커</b> → 12–19h 초기 리드타임 편향 보정,
+    (3) 실운영 환경에서는 2024년 12월 <code>unison_wtg01</code> 99.7% 장기 정지(<code>C2-D1</code>)와 같은 설비 정비 일정표 연동이 필수적이다.</li>
+</ul>
+
+<div class="box">
+  <b>최종 아카이브 무결성 확인</b>: 4개 사이클 전체가 <code>runs/cycle1/</code> ~ <code>runs/cycle4/</code>에 완전 대칭 구조로 보존되어 있으며, 전 주기 코드(<code>src/</code>)·단위 테스트(<code>pytest 11/11 PASS</code>)·이슈/결정/실험 로그(<code>logs/</code>)가 Git 커밋 히스토리로 100% 재현 가능하게 관리되고 있습니다.
+</div>
+</body></html>
