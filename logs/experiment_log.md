@@ -37,14 +37,16 @@
 | E008_lgb_trunc | 2026-12-06 | 평가 대상(`y>=0.1C`) 절단 학습 효과 (Opus 가설) | E007_lgb + 학습 폴드 `target_kwh >= 0.10 * cap` 절단 | **Gate A: 0.6246** [Clean `0.6221`] / **Gate B: 0.6169** [Clean `0.6185`] | — | — | vs E007_lgb **+0.0056** / **+0.0116** (Clean) | **채택 (D028)** | G1/G2/G3 A-Clean: `0.6404 / 0.6628 / 0.5631`. 12-Fold CV에서 특히 큰 폭 상승 |
 | E009_lgb_l1 | 2026-12-06 | L1 손실함수 효과 (NMAE·로버스트 정렬) | E008_lgb_trunc + `objective='regression_l1'` | **Gate A: 0.6326** [Clean **`0.6334`**] / **Gate B: 0.6239** [Clean **`0.6280`**] | — | — | vs E008 **+0.0113** / **+0.0095** (Clean) | **채택 (D029, 현재 최고)** | **vs E002 +0.0556!** G1/G2/G3 A-Clean: `0.6501 / 0.6710 / 0.5790` (G3 +0.0159). Clean>Full로 음의 편향 해소 확인 |
 | E009_lgb_huber | 2026-12-06 | Huber(δ=0.06C) 손실함수 비교 | E008_lgb_trunc + `objective='huber'`, `alpha=0.06C` | **Gate A: 0.6319** [Clean `0.6324`] / **Gate B: 0.6232** [Clean `0.6271`] | — | — | vs E008 +0.0103 / +0.0086 (Clean) | 보류 (앙상블 후보) | G2 A-Clean `0.6727` 최고; Stage 5 블렌딩 다양성 후보 |
+| E010_lgb_f1f2 | 2026-12-06 | F1(LDAPS 밀도·P_exp) + F2(`(t-1h,t]` 시간창) 피처 효과 | E009_lgb_l1 + 18개 물리 피처 (`src/features.py`, `src/stage3_batch2.py`) | **Gate A: 0.6332** [Clean `0.6339`] / **Gate B: 0.6236** [Clean `0.6280`] | — | — | vs E009 +0.0005 / 0.0000 (Clean) | **보조 채택** | G1 +0.0031, LightGBM L1은 `monotone_constraints` 미지원으로 순수 피처 효과만 측정; E011/E012 기반으로 활용 |
+| E011_c_to_a | 2026-12-06 | 통합 CF 모델 → 그룹별 미세조정(C→A) 전이 | 3그룹 통합 CF L1(`w_g γ=0.5`) → `init_score` 그룹별 미세조정 | **Gate A: 0.6337** [Clean `0.6357`] / **Gate B: 0.6232** [Clean `0.6288`] | — | — | vs E009 +0.0023 / +0.0008 (Clean) | 보류 (앙상블 후보) | G3 A-Clean `0.5909`(+0.0119) 상승했으나 G1/G2 소폭 하락(-0.002~-0.003) |
+| E012_eres_pooled | 2026-12-06 | Strict Nested OOF 1단계 풍속 + 평활 파워 커브 잔차 (`E-res-pooled`) | 내부 6-fold Purged 풍속 OOF → `σ̂` 평활 `PC` `init_score` → 통합 L1 잔차 (`src/stage3_batch2.py`) | **Gate A: 0.6437** [Clean **`0.6496`**] / **Gate B: 0.6314** [Clean **`0.6391`**] | — | — | vs E009 **`+0.0162` / `+0.0111`** (Clean) | **채택 (D031, 현재 최고)** | **vs E002 +0.0667(Full)!** FICR `0.4086` 돌파. G1 `0.6631`(+0.0130) / G2 `0.6762`(+0.0052) / **G3 `0.6094`(+0.0304)** 전 그룹 대폭 상승 |
 
 ---
 
-## 예정 실험 (Stage 3 Batch 2 & Stage 4)
+## 예정 실험 (Stage 4: FICR 베이즈 후처리 & 산악 지형 물리 피처 + RTX 5060 CUDA 다양성)
 
 | ID | 가설 | 변경 내용 | 목적 |
 |---|---|---|---|
-| E010 | 물리 사전지식(LDAPS 밀도·시간창 정합)이 G3 보완 | F1(LDAPS 밀도·기대 출력 `P_exp`) + F2(`(t-1h, t]` 시간창 평균) + 단조 제약 | 물리 피처 검증 |
-| E011 | 통합 `init_score` → 그룹별 미세조정(C→A) 전이 | 3그룹 통합 CF 모델 `init_score` + 그룹별 추가 학습 | 그룹 3 양의 전이 확인 |
-| E012 | 1단계 Nested OOF 풍속 + 평활 파워 커브 잔차 (`E-res-pooled`) | Strict Nested OOF 풍속 → 평활 파워 커브 `init_score` 통합 잔차 | 그룹 3 최적 구조 판정 |
-| E013 | FICR 계단 보상 베이즈 최적 점추정 후처리 | 학습 폴드 내부 OOF 잔차 풀 기반 기대 Score 최대화 점추정 | FICR 경계 돌파 |
+| E013 | FICR 계단 보상 베이즈 최적 점추정 후처리 | 학습 폴드 내부 OOF 잔차 풀 기반 `±6%/±8%` 실측 가중 기대 Score 직접 최대화 | FICR 경계 돌파 (0.65+ → 0.66+) |
+| E014 | 산악 지형 특화 피처 (F3 방향별 가속 + F4 안정도 + F6 동역학) | E012 위에 F3/F4/F6 추가 | 풍속·잔차 정밀도 향상 |
+| E015 | RTX 5060 CUDA 가속 다계열 GBDT (XGBoost CUDA + CatBoost GPU) | E012 `E-res-pooled` 구조로 XGBoost CUDA & CatBoost GPU 학습 | Stage 5 앙상블 다양성 확보 |

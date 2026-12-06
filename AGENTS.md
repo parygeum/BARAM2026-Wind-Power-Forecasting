@@ -70,8 +70,10 @@ claude -p --model opus "C:\WIndAi\src\preprocess.py와 logs\decision_log.md를 �
 - **상수·이상치**: `ldaps` `surface_0_lsm` 제외(I019), VESTAS SCADA `< -50` 또는 `> 5,000` NaN(I001), UNISON SCADA `> 840` NaN(D017), UNISON 풍향 `% 360`(I013), UNISON 파워 커브는 **2023Q1–Q3만 사용**(D019, 2023Q4~ 양자화 이슈 I018), 그룹 3 라벨 `> 21,000` 클리핑(I007).
 - **라벨/SCADA 계수(D018)**: 라벨 자체는 보정하지 않으며, SCADA 기반 추정치를 라벨 스케일로 변환할 때만 적용(그룹 1: 0.986, 그룹 2: 0.989, 그룹 3: 1.00).
 
-### 3.4 실험 및 기록 규율 (D009)
+### 3.4 실험 및 기록 규율 (D009, D030)
 - **단일 가설 원칙**: 실험 1회 = 가설 1개 = 변경 1개.
+- **코드 우선·사전 검증 원칙(D030)**: 모든 실험은 `src/*.py` 모듈로 작성하며, 상단에 **작업 흐름(Workflow Map)**을 한눈에 보이게 정리한다. 본 학습 전 반드시 문법 점검 + 단위/누수/스모크 테스트를 통과해야 한다.
+- **CUDA 가속 우선(D030)**: GPU 가속이 유리한 학습(XGBoost/CatBoost/PyTorch 등)은 로컬 CUDA 가용 시 우선 사용한다.
 - **원본 불변**: `train/`, `test/`, `info.xlsx`, `sample_submission.csv`는 읽기 전용으로 취급하며 절대 수정·덮어쓰기 금지.
 - **로그 동기화**:
   - 의사결정 변경 시 → `logs/decision_log.md`
