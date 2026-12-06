@@ -1,0 +1,61 @@
+{
+  "winner": "E026_4family_exact_2023fit",
+  "weights": {
+    "E024_xgb_cuda_c3": 0.4,
+    "E025_seq_bigru": 0.35,
+    "c2_E018_qpp_q9": 0.2,
+    "E023_fullsupport_sficr": 0.05
+  },
+  "seeds": [
+    42,
+    2024,
+    2026
+  ],
+  "smoke": false,
+  "elapsed_sec": 569.6,
+  "component_sec": {
+    "E023": 117.4,
+    "E024": 24.4,
+    "E025": 217.5,
+    "E018": 206.1
+  },
+  "verification": {
+    "checks": {
+      "1_shape_cols": "PASS (8760 x 5)",
+      "2_id_timestamp_match": "PASS (exact match)",
+      "3_finite_no_nan": "PASS (0 NaN, 0 Inf)",
+      "4_range_bounds": "PASS (all in [0, C_g])",
+      "5_cf_sanity": "PASS (all CF in [0.15, 0.55])",
+      "6_report": "PASS (C:\\WIndAi\\runs\\cycle3\\submission\\cycle3_submission_report.md)"
+    },
+    "cf": [
+      {
+        "group": "kpx_group_1",
+        "train_cf": 0.3066,
+        "c1_cf": 0.4174,
+        "c2_cf": 0.4309,
+        "c3_cf": 0.4298,
+        "diff_c3_c2": -0.0011,
+        "corr_c3_c2": 0.9961
+      },
+      {
+        "group": "kpx_group_2",
+        "train_cf": 0.3276,
+        "c1_cf": 0.4451,
+        "c2_cf": 0.4527,
+        "c3_cf": 0.453,
+        "diff_c3_c2": 0.0003,
+        "corr_c3_c2": 0.9964
+      },
+      {
+        "group": "kpx_group_3",
+        "train_cf": 0.2649,
+        "c1_cf": 0.3896,
+        "c2_cf": 0.4004,
+        "c3_cf": 0.3989,
+        "diff_c3_c2": -0.0015,
+        "corr_c3_c2": 0.9946
+      }
+    ]
+  }
+}
