@@ -43,13 +43,6 @@
 | E013_bayes_pp | 2026-12-06 | FICR 베이즈 최적 점추정 후처리 (Opus 2.2절) | E012 + 학습 폴드 내부 6-Fold OOF 잔차 풀 기반 `±6%/±8%` 기대 Score 최대화 (`src/stage4_experiments.py`) | **Gate A: 0.6298** [Clean `0.6481`] / **Gate B: 0.6325** [Clean **`0.6500`**] | — | — | vs E012 `-0.0015` / **`+0.0109`** (Clean) | **부분 채택 (Stage 5 감쇠 블렌딩)** | **Gate B Clean `0.6500` 신기록!** **G3 A-Clean `0.6263`(+0.0169!)**. 100% 시프트(+5%p)가 2024 Full NMAE를 깎아 Stage 5에서 앙상블 위 감쇠 적용 |
 | E014_eres_f346 | 2026-12-06 | 산악 지형 물리 피처(F3+F4+F6) 추가 | E012 + F3(방향별 가속, 폴드 fit) + F4(안정도) + F6(동일 회차 동역학) (`src/stage4_experiments.py`) | **Gate A: 0.6437** [Clean **`0.6496`**] / **Gate B: 0.6333** [Clean **`0.6417`**] | — | — | vs E012 `0.0000` / **`+0.0026`** (Clean) | **채택 (D032, 최고 단일점모델)** | Gate B 3개 그룹 전부 상승(G1 `0.6447`/G2 `0.6540`/G3 `0.6012`), G1 A-Clean `0.6660` |
 | E015_eres_cuda_xgb | 2026-12-06 | RTX 5060 CUDA 가속 XGBoost L1 `E-res-pooled` | E014 피처 + `XGBRegressor(reg:absoluteerror, device='cuda', base_margin=base_kwh)` | **Gate A: 0.6412** [Clean `0.6438`] / **Gate B: 0.6310** [Clean `0.6377`] | — | — | vs E012 `-0.0058` / `-0.0014` (Clean) | **채택 (Stage 5 앙상블)** | RTX 5060 CUDA 정상 가속; G1 `0.6605`/G2 `0.6691`/G3 `0.6018` |
-| E015_eres_cuda_cat | 2026-12-06 | RTX 5060 GPU 가속 CatBoost MAE `E-res-pooled` | E014 피처 + `CatBoostRegressor(MAE, task_type='GPU', baseline=base_kwh)` (2-seed) | **Gate A: 0.6302** [Clean `0.6409`] / **Gate B: 0.6146** [Clean `0.6216`] | — | — | vs E012 `-0.0087` / `-0.0175` (Clean) | **채택 (Stage 5 G3 다양성)** | **G3 A-Clean `0.6189`**로 LGB(`0.6107`)·XGB(`0.6018`) 대폭 상회 — G3 앙상블 핵심 다양성 |
-
----
-
-## 예정 실험 (Stage 5: 다계열 앙상블, 감쇠 Bayes 후처리, 2022–2024 재학습 및 최종 제출)
-
-| ID | 가설 | 변경 내용 | 목적 |
-|---|---|---|---|
-| E016 | 다계열 OOF 앙상블 + 감쇠 FICR Bayes 후처리 | LGB(`E014`/`E012`) + XGB CUDA(`E015`) + Cat GPU(`E015`) + 구조 A/C→A(`E009`/`E011`) 그룹별 가중 블렌딩 + 감쇠 Bayes 후처리 | Gate A & Gate B 동시 최고점 (`0.655+`) |
-| FINAL | 2022–2024 전체 재학습 및 2025년 최종 제출 생성 | 확정 앙상블 + 후처리로 `submissions/final_submission.csv` (8,760행) 생성 및 자동 검증 + 최종 HTML 보고서 갱신 | 대회 최종 제출 완료 |
+| E015_eres_cuda_cat | 2026-12-06 | RTX 5060 GPU 가속 CatBoost MAE `E-res-pooled` | E014 피처 + `CatBoostRegressor(MAE, task_type='GPU', baseline=base_kwh)` (2-seed) | **Gate A: 0.6302** [Clean `0.6409`] / **Gate B: 0.6146** [Clean `0.6216`] | — | — | vs E012 `-0.0087` / `-0.0175` (Clean) | 보류 (G3 다양성 참고) | G3 A-Clean `0.6189` 강점; 2023 블라인드 글로벌 가중치에서는 0.00 부여 |
+| E016_bayes_global | 2026-12-06 | 무누수 다계열 앙상블 + 감쇠 FICR Bayes 후처리 | 2023년 단독 fit: `0.80×LGB(E014) + 0.15×XGB_CUDA(E015) + 0.05×C→A(E011)` + `0.50×Bayes 시프트` (`src/stage5_ensemble.py`) | **Gate A: 0.6447** [Clean **`0.6560`**] / **Gate B: 0.6389** [Clean **`0.6521`**] | — | — | vs E002 **`+0.0677` / `+0.0663`** (Full) | **최종 채택 (D033)** | **전 게이트 최고점!** FICR A-Clean `0.4343` / B-Clean `0.4285`. G1 `0.6723` / G2 `0.6768` / G3 `0.6188` |
+| FINAL | 2026-12-06 | 2022–2024 전체 재학습 및 2025년 최종 제출 생성 | E016 확정 조합 3-시드 전체 재학습 + RTX 5060 CUDA + 6항목 자동 검증 (`src/train_predict.py`) | — (2025 테스트 예측, 102.9s) | 제출 대기 | 제출 대기 | — | **완료 (6/6 PASS)** | `submissions/final_submission.csv` (8,760행, NaN/Inf/범위초과 0건, 리포트 `artifacts/final_submission_report.md`) |
