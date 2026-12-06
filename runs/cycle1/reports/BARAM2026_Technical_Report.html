@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>BARAM 2026 풍력발전량 예측 기술 연구 보고서</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "BARAM 2026 Technical Report — Page " counter(page) " of " counter(pages);
+      font-family: "Malgun Gothic", sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.62;
+    color: #1e293b;
+    max-width: 195mm;
+    margin: 0 auto;
+    background: #ffffff;
+  }
+  /* Paper Title Block */
+  .paper-header {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .paper-kicker {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1d4ed8;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .paper-title {
+    font-size: 17.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    margin: 0 0 8px 0;
+  }
+  .paper-subtitle {
+    font-size: 10.5pt;
+    color: #475569;
+    margin: 0 0 10px 0;
+  }
+  .paper-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #475569;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+  }
+
+  /* Abstract */
+  .abstract {
+    background: #f8fafc;
+    border-left: 4px solid #1d4ed8;
+    padding: 11px 14px;
+    margin-bottom: 16px;
+    border-radius: 0 6px 6px 0;
+    break-inside: avoid;
+  }
+  .abstract h2 {
+    font-size: 10pt;
+    margin: 0 0 5px 0;
+    color: #1e3a8a;
+    border: none;
+    padding: 0;
+  }
+  .abstract p { margin: 0 0 6px 0; font-size: 9pt; text-align: justify; }
+  .keywords { font-size: 8.4pt; color: #475569; }
+
+  /* Headings */
+  h2 {
+    font-size: 12.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin: 20px 0 9px 0;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10.2pt;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 13px 0 5px 0;
+    break-after: avoid;
+  }
+  p { margin: 0 0 7px 0; text-align: justify; }
+  ul, ol { margin: 0 0 8px 0; padding-left: 18px; }
+  li { margin-bottom: 3.5px; }
+
+  /* Math & Code */
+  .eq-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0 10px 0;
+    font-family: "Consolas", "Malgun Gothic", monospace;
+    font-size: 8.9pt;
+    color: #0f172a;
+    break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", monospace;
+    font-size: 8.6pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.3pt;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  tr.hl { background: #ecfdf5; font-weight: 700; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Callout Boxes */
+  .callout {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin: 9px 0 11px 0;
+    font-size: 8.9pt;
+    break-inside: avoid;
+  }
+  .callout.warn {
+    background: #fffbeb;
+    border-color: #fde68a;
+  }
+  .callout b.title { display: block; margin-bottom: 3px; color: #1e3a8a; }
+  .callout.warn b.title { color: #92400e; }
+
+  /* Figures */
+  .fig-block {
+    margin: 12px 0 14px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .fig-block img {
+    width: 100%;
+    max-width: 178mm;
+    height: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+  .fig-cap {
+    font-size: 8.3pt;
+    color: #475569;
+    margin-top: 4px;
+    text-align: left;
+  }
+
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== TITLE & ABSTRACT ==================== -->
+<div class="paper-header">
+  <div class="paper-kicker">Technical Research Report · BARAM 2026 Wind Power Forecasting</div>
+  <h1 class="paper-title">산악 풍력단지의 정산제도 연계 발전량 예측을 위한<br/>이중 게이트 검증, 물리 잔차 전이학습 및 베이즈 FICR 최적화 연구</h1>
+  <div class="paper-subtitle">Physics-Informed Residual Transfer Learning and Bayesian Optimal Point Estimation under Step-Reward Settlement Metrics (Taebaek Gadeoksan Wind Complex, KPX Groups 1–3)</div>
+  <div class="paper-meta">
+    <span><b>수행 체계:</b> Antigravity (Lead) &amp; Claude Opus CLI (Specialist) · D001–D033</span>
+    <span><b>기준일:</b> 2026-12-06 · <b>산출물:</b> <code>submissions/final_submission.csv</code></span>
+  </div>
+</div>
+
+<div class="abstract">
+  <h2>초록 (Abstract)</h2>
+  <p>
+    재생에너지 발전량 예측제도(BARAM 2026)는 실측 발전량이 설비용량의 10% 이상인 시간대만을 평가하며,
+    정규화 평균절대오차(NMAE)와 실측 발전량 가중 계단형 보상비율(FICR: 오차율 ≤6% 단가 4, ≤8% 단가 3, 초과 0)을
+    동일 비중으로 결합한 복합 지표 <code>Score = 0.5×(1−NMAE) + 0.5×FICR</code>를 사용한다.
+    본 연구는 태백가덕산 풍력단지 3개 KPX 그룹(VESTAS V126 12기, UNISON U136 5기; 총 64.2 MW)의 2025년 시간별 발전량을
+    전날 13:00 KST 가용 수치예보(LDAPS 16격자·GFS 9격자)만으로 예측하는 종단간(end-to-end) 파이프라인을 설계·검증하였다.
+    정밀 데이터 감사를 통해 ① 부분 정지 구간(G1 3,392시간, 2024Q4 UNISON 1호기 71% 정지)의 혼합 분포 하향 왜곡,
+    ② GFS 저해상도 지형으로 인한 공기밀도 +4.4% 과대추정 및 그룹별 최근접 LDAPS 격자 분리(5/6/12번),
+    ③ 2022년 라벨이 전량 결측된 그룹 3(UNISON)의 학습 비대칭과 2025년 강풍 시프트라는 핵심 구조적 과제를 규명하였다.
+    이를 해결하기 위해 <b>이중 게이트 검증(2024 Holdout + 2023–2024 Purged ±48h 12-Fold CV)</b> 하에서
+    단일 변경 가설 검증(E000–E016)을 수행한 결과, (1) 학습 폴드 정지 제외 및 평가대상 절단 학습(<code>y ≥ 0.10C</code>),
+    (2) L1 목적함수 정렬, (3) <b>Strict Nested OOF 1단계 허브 풍속 + 옌센 부등식 보정 평활 파워 커브 잔차 학습(<code>E-res-pooled</code>)</b>,
+    (4) 산악 지형 물리 피처(방향별 지형 가속·대기 안정도·동일 회차 동역학),
+    (5) RTX 5060 CUDA 가속 다계열(LightGBM + XGBoost CUDA + C→A) 앙상블 및 감쇠 베이즈 FICR 점추정(<code>α = 0.50</code>)을 결합하여
+    베이스라인(E002: Gate A <code>0.5770</code>, Gate B <code>0.5726</code>) 대비
+    <b>Gate A Clean <code>0.6560</code> (Full <code>0.6447</code>, +0.0677), Gate B Clean <code>0.6521</code> (Full <code>0.6389</code>, +0.0663)</b>으로
+    성능을 대폭 끌어올렸으며, 핵심 병목인 FICR을 <code>0.2905 → 0.4343 (+0.1438)</code>으로 돌파하였다.
+  </p>
+  <div class="keywords"><b>핵심어:</b> 풍력발전량 예측, 재생에너지 예측제도(FICR), 수치예보(LDAPS/GFS), SCADA 전이학습, Strict Nested OOF, 베이즈 최적 점추정</div>
+</div>
+
+<!-- ==================== 1. PROBLEM DEFINITION ==================== -->
+<h2>1. 서론: 문제 정의 및 연구 목표</h2>
+
+<h3>1.1 문제의 배경과 의사결정 구조</h3>
+<p>
+  풍력발전은 변동성과 비선형성(출력 $P \propto \rho v^3$)이 커서 전력 계통 운영 및 재생에너지 발전량 예측제도의 정산금 확보에 직접적인 영향을 미친다.
+  본 과제는 한국전력거래소(KPX)의 하루 전(D-1) 예측 운영 조건을 그대로 반영하여, 매일 <code>09:00 KST</code>에 초기화되고
+  <code>13:00 KST</code>부터 가용한 기상 예보(LDAPS, GFS)만을 입력으로 다음날 <code>01:00 ~ 그다음날 00:00</code>(리드타임 12~35시간)의
+  3개 KPX 그룹별 1시간 발전량(<code>kWh</code>)을 2025년 전체(8,760시간)에 대해 예측하는 <b>다중 그룹 시계열 회귀 문제</b>이다.
+</p>
+<ul>
+  <li><b>예측 대상 설비</b>: 태백가덕산 1·2단계 단지 총 17기 — <code>kpx_group_1</code> (VESTAS V126 3.6 MW × 6기 = 21,600 kWh),
+      <code>kpx_group_2</code> (VESTAS V126 3.6 MW × 6기 = 21,600 kWh), <code>kpx_group_3</code> (UNISON U136 4.2 MW × 5기 = 21,000 kWh).</li>
+  <li><b>누수 경계(D004, D008)</b>: 예측 시점(전날 13:00 KST)에 존재하는 기상 예보 및 정적 설비 정보(<code>info.xlsx</code>)만 입력 피처로 허용되며,
+      SCADA·실측 라벨·사후 재분석 자료는 입력 피처로 절대 사용할 수 없다.</li>
+</ul>
+
+<h3>1.2 공식 성과지표(KPI)의 수학적 해부와 최적화 목표</h3>
+<p>
+  대회 공식 평가 산식(D001)은 3개 그룹 각각에 대해 <b>실측 발전량이 설비용량의 10% 이상인 시간대</b>($y_i \ge \tau_g = 0.10 C_g$;
+  G1·G2 2,160 kWh, G3 2,100 kWh)만을 선별해 NMAE와 FICR을 계산한 뒤 3개 그룹을 단순 평균한다.
+</p>
+<div class="eq-box">
+  Score = 0.5 × (1 − NMAE) + 0.5 × FICR,   where  e_i = |ŷ_i − y_i| / C_g  (evaluated only for y_i ≥ 0.10·C_g)<br/>
+  NMAE_g = mean(e_i),    FICR_g = Σ(y_i · p(e_i)) / Σ(y_i · 4),    p(e_i) = 4 (e_i ≤ 0.06) | 3 (0.06 &lt; e_i ≤ 0.08) | 0 (e_i &gt; 0.08)
+</div>
+<p>
+  시간당 점수 기여도를 손실 함수 형태로 분해하면, 평가 시간 수 $N$과 평가 실측 합 $S = \sum y_i \approx N \cdot 0.5 C$에 대해
+  $\ell_i \propto 1\{y_i \ge \tau\} \cdot [0.5| \hat{y}_i - y_i | + y_i(0.25 \cdot 1\{e_i > 6\%\} + 0.75 \cdot 1\{e_i > 8\%\})]$가 된다.
+  예를 들어 $y = 0.5C$에서 오차율이 8%를 초과할 때 L1 손실 항은 $0.04C$인 반면 FICR 계단 손실 항은 $0.375C$로 <b>약 10배 크다</b>.
+  실제로 대회 제공 RandomForest 베이스라인(<code>E000</code>)의 리더보드 점수는 Public <code>0.5883</code>(<code>1−NMAE 0.8637</code> / <b><code>FICR 0.3130</code></b>),
+  Private <code>0.5815</code>(<code>0.8648</code> / <code>0.2982</code>)로, <b>고출력 시간대의 6%/8% 오차율 경계 돌파</b>가 본 연구의 최우선 목표임을 확인하였다.
+</p>
+
+<!-- ==================== 2. DATA AUDIT ==================== -->
+<h2>2. 정밀 데이터 진단 및 도메인 특성 발견</h2>
+
+<p>
+  모델링에 앞서 모든 원천 데이터(LDAPS 420,864행·35컬럼, GFS 236,736행·40컬럼, 라벨 26,304행, VESTAS SCADA 157,819행,
+  UNISON SCADA 105,264행, <code>info.xlsx</code> 17기, 2025 테스트 8,760시간)를 기상청 공식 문서(<code>um_var_inf.pdf</code>) 및
+  gribstream GFS 카탈로그와 교차 감사하여 총 27건의 데이터 이슈(<code>I001–I027</code>)를 규명하였다.
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:17%">진단 영역</th><th style="width:39%">실측으로 규명한 데이터 특성 및 오류</th><th style="width:24%">정량 근거</th><th style="width:20%">설계 반영 (결정 ID)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>시간 정렬·단위</b></td>
+      <td>라벨 <code>t</code>는 구간 <code>(t−1h, t]</code> 합계이며, SCADA 1시간 환산은 10분 값 6개의 합(평균 아님). 리드타임 16~39h 오기를 12~35h로 정정</td>
+      <td>우측 구간 상관 <code>0.9966</code> vs 좌측 <code>0.949</code>; 정제 후 SCADA–라벨 상관 <code>0.99984 / 0.99982 / 0.99722</code></td>
+      <td>종료 시각 매칭(D002), 6개 완전 시 합산(D007)</td>
+    </tr>
+    <tr>
+      <td><b>공식 명세 오기 및 NWP 물리 격차</b></td>
+      <td>명세 오류 3건 정정(<code>XBLWS/YBLWS</code>=바람 응력 N/m², <code>snol</code>=대규모 강설량, <code>VRATE</code>=환기율 m²/s). GFS는 저해상도 지형으로 지표 기압을 과대추정(~950 vs LDAPS ~907 hPa)</td>
+      <td>GFS 기반 공기밀도 <b>+4.4% 과대추정</b>; 실측 허브 풍속 상관 <b>LDAPS 10m <code>0.807</code></b> vs GFS 100m <code>0.668</code></td>
+      <td>공기밀도 LDAPS 전용(D014), GFS 리셋 변수 원본 유지(D013)</td>
+    </tr>
+    <tr>
+      <td><b>터빈·SCADA 이상 및 양자화</b></td>
+      <td>VESTAS ±수천만 이상치(868건)가 상관을 0으로 파괴. UNISON 출력은 2023Q4부터 100단위 양자화(2024Q2~ 100%). UNISON ≥20 m/s에서 조기 정지</td>
+      <td>VESTAS 이상치 0.046%, UNISON &gt;840 2건, ≥20 m/s 출력 0 비율 60%(I017), G1/G2 라벨/SCADA 비 <code>0.986/0.989</code></td>
+      <td>이상치 NaN(I001, D017), UNISON PC는 2023Q1–Q3만(D019), 계수(D018)</td>
+    </tr>
+    <tr>
+      <td><b>공간 매핑(D5)</b></td>
+      <td><code>info.xlsx</code> 17기 DMS 좌표 파싱 결과 3개 그룹이 능선을 따라 분리되어 서로 다른 LDAPS 최근접 격자에 대응</td>
+      <td>G1→LDAPS <b>5번</b>(0.78km), G2→<b>6번</b>(0.82km), G3→<b>12번</b>(0.57km); GFS 공통 5번</td>
+      <td>그룹별 최근접 격자 + 평균 결합(D026)</td>
+    </tr>
+    <tr>
+      <td><b>정지 구간 및 검증 왜곡</b></td>
+      <td>G1 부분 정지 3,392h(전체의 ~13%), G2 1,804h, G3 1,702h. 특히 검증 연도 <b>2024Q4 UNISON 1호기 71% 정지(I026)</b> 및 전 터빈 동시 정지 2건(I027)</td>
+      <td>E002 평가 구간 편향 G1 <code>−6.64%p</code>, G3 <code>−7.90%p</code>; G1과 G2 간 0.041 점수 격차의 주원인</td>
+      <td>학습 폴드 전체·부분 정지 제외(D024, D025) + Clean 이중 보고</td>
+    </tr>
+    <tr>
+      <td><b>그룹 3 비대칭 및 2025 시프트</b></td>
+      <td>그룹 3은 2022년 라벨 전량 결측(8,759건)으로 2024 검증 시 1년만 학습. 반면 <b>2025년 테스트는 2023–24보다 바람이 강해 2022년과 가장 유사</b></td>
+      <td><code>ldaps_ws10</code> 평균: 2022 <code>4.98</code> / 2023 <code>4.74</code> / 2024 <code>4.79</code> / <b>2025 <code>5.11</code> m/s</b></td>
+      <td>3년치 바람 정보의 그룹 3 전이 구조 필수(D021, D031)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== 3. PREPROCESSING & VALIDATION ==================== -->
+<div class="page-break"></div>
+<h2>3. 전처리 아키텍처 및 이중 게이트 검증 설계</h2>
+
+<h3>3.1 누수 없는 Long-Format 전처리 구조 (<code>src/preprocess.py</code>)</h3>
+<p>
+  어떠한 모델 구조(그룹별·통합·2단계 잔차)도 동일 기반 위에서 공정 비교할 수 있도록
+  행 단위를 <code>(forecast_kst_dtm × group_id)</code>로 통일한 Long-format 테이블(학습 78,912행, 테스트 26,280행)을 구축하였다.
+  핵심 누수 차단 장치로 ① <code>scada_hourly_wind.parquet</code> 및 <code>outage_flags.parquet</code>를 입력 테이블과 물리적으로 분리 저장하고,
+  ② <code>src/validate.py</code>가 모델 함수에 전달하는 검증 프레임에서 <code>target_kwh</code>·<code>capacity_factor</code> 컬럼을 강제 제거하며,
+  ③ 결측 중앙값·공기밀도 평균·파워 커브·1단계 풍속 모델 등 모든 통계량은 예외 없이 각 폴드의 학습 구간(<code>train_idx</code>) 내부에서만 fit하도록 강제하였다.
+  또한 상수 컬럼 <code>surface_0_lsm</code> 제거(I019), 그룹 3 라벨 21,000 kWh 클리핑(I007), 리드타임 <code>[12, 35]h</code> 자동 검증 및 11개 단위·누수 테스트(<code>pytest</code>)를 통과시켰다.
+</p>
+
+<h3>3.2 이중 게이트 검증 체계(D020)와 Clean 보고의 통계적 당위성</h3>
+<p>
+  단일 2024년 Holdout만 사용할 경우 그룹 3은 2023년 1년 학습 + 2024Q4 부분 정지(I026)로 인해 실질적으로 9개월만 깨끗하게 평가되는 한계가 존재한다.
+  반면 단순 월 블록 CV는 월 경계에서 기상 전선 통과(24~48시간 자기상관)로 인한 경계 누수 위험이 있다.
+  따라서 본 연구는 다음 두 검증 축을 동급으로 채택한 <b>이중 게이트(Dual-Gate)</b>를 구축하였다.
+</p>
+<ul>
+  <li><b>Gate A (2024 Chronological Holdout)</b>: 2022–2023 학습 → 2024 검증. 실제 미래 예측 및 리더보드 방향성 검증용(실제로 <code>E002</code> Gate A <code>0.5770</code>은 Private LB <code>0.5815</code>와 0.0045 이내로 정합).</li>
+  <li><b>Gate B (2023–2024 Purged ±48h 12-Fold 월 블록 CV)</b>: 2023–2024년 24개월을 2개월 단위 12블록으로 나누고 각 검증 블록 양쪽 <b>±48시간 버퍼(Purge)</b>를 학습에서 제거하여 기상 자기상관 누수를 차단하면서 그룹 3의 전 계절 안정성을 평가.</li>
+  <li><b>이중 보고(Full vs Clean)</b>: 검증 시 정지 행을 임의로 삭제하지 않은 <b>Full 점수</b>와, 부분 정지로 인해 과소예측 모델이 우연히 유리해지는 편향(R1)을 제거한 <b>Clean 점수(<code>excl_partial_outage</code>)</b>를 함께 판정 기준으로 사용하였다.</li>
+</ul>
+
+<h3>3.3 단일 변경 전처리 실험 결과 (<code>E003–E006</code>)</h3>
+<p>
+  동일한 <code>E002</code> RF 모델 위에서 전처리 규칙을 하나씩만 변경해 인과적 효과를 검증한 결과,
+  <b>부분 정지 학습 제외(<code>E004</code>) 단일 변경만으로 Gate A가 <code>0.5770 → 0.5940 (+0.0170)</code>, Gate B가 <code>0.5726 → 0.5878 (+0.0152)</code> 급등</b>하였다.
+  이는 부분 정지가 혼입된 혼합 분포 $p(y|x) = (1-\pi)f_{\text{정상}} + \pi f_{\text{정지}}$의 평균을 예측하던 모델이 두 봉우리 어느 쪽의 ±6% 창에도 들지 못하다가,
+  정지 행 제거로 정상 봉우리로 이동하며 FICR이 급상승한 결과이다(특히 G1은 <code>0.5724 → 0.6033, +0.0309</code>).
+  이와 함께 전체 정지 제외(<code>E003</code>, +0.0025), 격자별 벡터 풍속 선계산(<code>E005a</code>, +0.0042) 및 터빈 최근접 격자(<code>E005b</code>, +0.0055, G3 +0.0087)를 모두 채택(<code>D024–D026</code>)하고,
+  영향이 미미한 LDAPS 상대습도 100% 클리핑(<code>E006</code>, +0.0001)은 기각(<code>D027</code>)하였다.
+</p>
+
+<!-- ==================== 4. MODELING & PIPELINE ==================== -->
+<h2>4. 모델 아키텍처, 물리 피처 및 FICR 최적화 파이프라인</h2>
+
+<p>
+  Stage 3–5에서는 확정 전처리(<code>D024–D026</code>, 146피처) 통합 기준선(<code>E007_ref_rf</code>: Gate A Full <code>0.6080</code> / Clean <code>0.5986</code>)에서 출발해
+  6개의 핵심 가설을 순차 검증하였다. 모든 실험은 <code>D030</code> 원칙(모듈 코드 작성 → <code>py_compile</code>·<code>pytest</code>·<code>--smoke</code> 사전 검증 통과 후 본 학습)을 준수하였다.
+</p>
+
+<div class="callout">
+  <b class="title">핵심 아키텍처 돌파구: Strict Nested OOF 기반 물리 잔차 학습 (<code>E012_eres_pooled</code>, D031)</b>
+  그룹 3(UNISON)의 2022년 라벨 결측을 보완하면서 3개 그룹의 상이한 출력 곡선을 존중하기 위해,
+  (1) <b>1단계(공유 물리: 예보 → 허브 풍속)</b>에서 각 외부 학습 폴드 내부에 <b>6-Fold Purged(±48h) CV</b>를 돌려 VESTAS+UNISON 통합 SCADA 풍속 모델의
+  내부 OOF 예측 $\hat{v}$를 생성하고(검증/테스트에는 내부 6개 모델 평균 $\hat{v}$ 적용하여 입력 분포 일치),
+  (2) <b>옌센 부등식 보정 평활 파워 커브</b> $\tilde{P}C_g(\hat{v}_{\text{eq}}, \hat{\sigma}) = \int PC_g(u)\,\phi((u-\hat{v}_{\text{eq}})/\hat{\sigma})/\hat{\sigma}\,du$
+  (7점 가우스-에르미트 구적법, D018 계수 및 D019 UNISON 2023Q1–Q3 제한 엄수)를 <code>init_score</code>로 투입한 뒤,
+  (3) <b>2단계(통합 L1 잔차 GBDT)</b>가 그룹 가중치 $w_g = (N_{\max}/N_g)^{0.5}$로 잔차를 학습하도록 설계하였다.
+  독립 누수 감사 결과 데이터·SCADA·타깃 누수 <b>0건(PASS)</b>을 검증하였다.
+</div>
+
+<ol>
+  <li><b>H1·H2·H3 — GBDT 전환, 평가대상 절단 학습(D028) 및 L1 정렬(D029)</b>:
+      LightGBM 전환(<code>E007</code>, A-Clean <code>+0.0179</code>) 후, 공식 평가 대상에 맞춰 학습 행을 <code>y ≥ 0.10C</code>로 절단(<code>E008</code>)하자
+      Gate B Clean이 <code>+0.0116</code> 급상승하였다. 이어 목적함수를 L2에서 L1(<code>regression_l1</code>, <code>E009</code>)으로 전환하자
+      Gate A Clean <code>0.6334 (+0.0113)</code>, Gate B Clean <code>0.6280 (+0.0095)</code>에 도달하며 초기 음의 편향 구조가 해소되기 시작하였다.</li>
+  <li><b>H4 — <code>E-res-pooled</code> 물리 잔차 전이(<code>E012</code>, D031)</b>:
+      <code>E009</code> 대비 Gate A Clean <b><code>+0.0162 (0.6496)</code></b>, Gate B Clean <b><code>+0.0111 (0.6391)</code></b>을 기록하며
+      단일 아키텍처 전환으로 가장 큰 도약을 이루었다. 특히 <b>그룹 3가 <code>0.5790 → 0.6094 (+0.0304)</code></b>로 급등하였고,
+      G1(<code>+0.0130</code>)·G2(<code>+0.0052</code>) 모두 동반 상승하여 음의 전이가 전혀 없음을 입증하였다.</li>
+  <li><b>H5 — 태백가덕산 산악 지형 특화 물리 피처(<code>E014</code>, D032)</b>:
+      <code>F1</code>(LDAPS 공기밀도 보정 풍속)·<code>F2</code>(<code>(t−1h, t]</code> 시간창 정합)에 더해
+      <b><code>F3</code>(풍향 30° 12구간별 지형 가속 계수, 폴드 전용 fit)</b>, <b><code>F4</code>(대기 안정도 $\Delta\theta = \theta_{850}-\theta_2$, 연직 시어, 50m 돌풍폭, <code>log VRATE</code>)</b>,
+      <b><code>F6</code>(동일 <code>data_available_kst_dtm</code> 회차 내부 3h/5h 이동평균·기울기·기압변화)</b>를 추가한 결과
+      Gate B Clean <b><code>0.6417 (+0.0026)</code></b>로 3개 그룹 모두 일관 개선되었다.</li>
+  <li><b>H6 — RTX 5060 CUDA 다계열 앙상블 및 감쇠 베이즈 FICR 후처리(<code>E013, E015, E016</code>, D033)</b>:
+      로컬 <b>NVIDIA RTX 5060 (8 GB) CUDA</b> 가속으로 동일 <code>E-res-pooled</code> 구조의 <code>XGBoost CUDA</code>(<code>reg:absoluteerror</code>, <code>base_margin</code>)와
+      <code>CatBoost GPU</code>(<code>MAE</code>, <code>baseline</code>)를 학습하였다. 한편, 실측 가중 조건부 분포의 최빈값($\hat{y}^* \approx \mu + \sigma^2/\mu$)을
+      학습 폴드 내부 6-Fold OOF 잔차 풀로 추정하는 베이즈 후처리(<code>E013</code>)는 단독 적용 시 Gate B Clean <b><code>0.6500 (+0.0109)</code></b>과
+      G3 Clean <b><code>0.6263 (+0.0169)</code></b>을 달성했으나 100% 시프트가 NMAE를 일부 희생시켰다.
+      이에 <b>2023년 CV 데이터만으로 단독 fit</b>하여 2024년 Holdout에 블라인드 검증한 결과,
+      <b><code>0.80×LGB(E014) + 0.15×XGB_CUDA(E015) + 0.05×C→A(E011)</code> + <code>0.50×감쇠 Bayes 시프트</code></b>(<code>E016</code>)가
+      Gate A Clean <b><code>0.6560</code></b>, Gate B Clean <b><code>0.6521</code></b>로 모든 게이트에서 최고점을 경신하였다.</li>
+</ol>
+
+<!-- ==================== 5. EMPIRICAL RESULTS ==================== -->
+<div class="page-break"></div>
+<h2>5. 실험 결과 종합 및 오차 구조 변화 분석</h2>
+
+<h3>5.1 전체 실험 궤적 요약 (<code>E000 – E016</code>)</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:15%">실험 ID</th>
+      <th style="width:31%">핵심 단일 변경 내용</th>
+      <th class="num" style="width:9%">A Full</th>
+      <th class="num" style="width:9%">A Clean</th>
+      <th class="num" style="width:9%">B Full</th>
+      <th class="num" style="width:9%">B Clean</th>
+      <th style="width:18%">G1 / G2 / G3 (A-Cln)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>E001</code></td><td>단순 기준선 (그룹별 월×시 평균)</td><td class="num">0.4336</td><td class="num">—</td><td class="num">0.4299</td><td class="num">—</td><td>0.436 / 0.432 / 0.433*</td></tr>
+    <tr><td><code>E002</code></td><td>RF 베이스라인 미러 (폴드 내 Imputer)</td><td class="num">0.5770</td><td class="num">—</td><td class="num">0.5726</td><td class="num">—</td><td>0.572 / 0.613 / 0.545*</td></tr>
+    <tr><td><code>E003</code></td><td>+ 전체 정지 학습 제외 (D024)</td><td class="num">0.5794</td><td class="num">—</td><td class="num">0.5749</td><td class="num">—</td><td>0.575 / 0.615 / 0.548*</td></tr>
+    <tr><td><code>E004</code></td><td>+ 부분 정지 학습 제외 (D025)</td><td class="num">0.5940</td><td class="num">—</td><td class="num">0.5878</td><td class="num">—</td><td>0.603 / 0.622 / 0.556*</td></tr>
+    <tr><td><code>E005b</code></td><td>+ 터빈 최근접 격자 LDAPS 5/6/12 (D026)</td><td class="num">0.5825</td><td class="num">—</td><td class="num">0.5758</td><td class="num">—</td><td>0.577 / 0.617 / 0.554*</td></tr>
+    <tr><td><code>E007_ref_rf</code></td><td>RF + 확정 전처리(D024–26) 통합 146피처</td><td class="num">0.6080</td><td class="num">0.5986</td><td class="num">0.5967</td><td class="num">0.5931</td><td>0.608 / 0.640 / 0.548</td></tr>
+    <tr><td><code>E007_lgb</code></td><td>RF → LightGBM L2 (3-seed 평균)</td><td class="num">0.6199</td><td class="num">0.6165</td><td class="num">0.6065</td><td class="num">0.6069</td><td>0.630 / 0.662 / 0.558</td></tr>
+    <tr><td><code>E008_trunc</code></td><td>+ 평가 대상 절단 학습 <code>y ≥ 0.10C</code> (D028)</td><td class="num">0.6246</td><td class="num">0.6221</td><td class="num">0.6169</td><td class="num">0.6185</td><td>0.640 / 0.663 / 0.563</td></tr>
+    <tr><td><code>E009_lgb_l1</code></td><td>+ L1 목적함수 <code>regression_l1</code> (D029)</td><td class="num">0.6326</td><td class="num">0.6334</td><td class="num">0.6239</td><td class="num">0.6280</td><td>0.650 / 0.671 / 0.579</td></tr>
+    <tr><td><code>E011_c_to_a</code></td><td>구조 <code>C→A</code> (통합 CF → 그룹 미세조정)</td><td class="num">0.6337</td><td class="num">0.6357</td><td class="num">0.6232</td><td class="num">0.6288</td><td>0.648 / 0.668 / 0.591</td></tr>
+    <tr><td><code>E012_eres</code></td><td><b>Strict Nested OOF + 평활 PC 잔차 (D031)</b></td><td class="num">0.6437</td><td class="num">0.6496</td><td class="num">0.6314</td><td class="num">0.6391</td><td>0.663 / 0.676 / 0.609</td></tr>
+    <tr><td><code>E013_bayes</code></td><td>E012 + FICR 베이즈 최적 점추정 (α=1.0)</td><td class="num">0.6298</td><td class="num">0.6481</td><td class="num">0.6325</td><td class="num">0.6500</td><td>0.661 / 0.657 / <b>0.626</b></td></tr>
+    <tr><td><code>E014_f346</code></td><td>E012 + F3 방향가속·F4 안정도·F6 동역학 (D032)</td><td class="num">0.6437</td><td class="num">0.6496</td><td class="num">0.6333</td><td class="num">0.6417</td><td>0.666 / 0.672 / 0.611</td></tr>
+    <tr><td><code>E015_xgb</code></td><td>RTX 5060 CUDA XGBoost L1 <code>E-res</code></td><td class="num">0.6412</td><td class="num">0.6438</td><td class="num">0.6310</td><td class="num">0.6377</td><td>0.661 / 0.669 / 0.602</td></tr>
+    <tr><td><code>E015_cat</code></td><td>RTX 5060 GPU CatBoost MAE <code>E-res</code></td><td class="num">0.6302</td><td class="num">0.6409</td><td class="num">0.6146</td><td class="num">0.6216</td><td>0.639 / 0.665 / 0.619</td></tr>
+    <tr class="hl"><td><code>E016_final</code></td><td><b>0.80·E014 + 0.15·XGB + 0.05·C→A + 0.50·Bayes</b></td><td class="num"><b>0.6447</b></td><td class="num"><b>0.6560</b></td><td class="num"><b>0.6389</b></td><td class="num"><b>0.6521</b></td><td><b>0.672 / 0.677 / 0.619</b></td></tr>
+  </tbody>
+</table>
+<p style="font-size:8pt;color:#64748b;margin-top:-6px;">* E001–E005b의 그룹별 수치는 Gate A Full 기준. E016 가중치·α=0.50은 2023년 CV 단독으로 선택 후 2024년 Holdout에 블라인드 평가함.</p>
+
+<div class="fig-block">
+  <img src="file:///C:/WIndAi/artifacts/report_figs/fig1_progression.png" alt="Figure 1" />
+  <div class="fig-cap"><b>Figure 1.</b> 단일 변경 실험(E001→E016)에 따른 이중 게이트 Score 상승 궤적. Gate A와 Gate B가 전 구간에서 동일한 방향으로 동반 상승하며 과적합 없이 일반화 성능이 향상되었음을 보여준다.</div>
+</div>
+
+<h3>5.2 오차 분포 변화와 2025년 최종 제출 검증</h3>
+<p>
+  Figure 2에서 확인되듯, <code>E002</code>는 평가 대상(≥10% Clean)에서 강한 음의 편향(G1 <code>−6.64%p</code>, G2 <code>−3.89%p</code>, G3 <code>−7.90%p</code>;
+  G1·G3 중앙값이 이미 −6% 경계 바깥)을 보였으나, <code>E016</code>은 실측 가중 FICR의 이론적 최적점($\mu + \sigma^2/\mu$) 방향인
+  <b>+3.3 ~ +5.2%p</b>로 분포 중심을 이동시키며 <b>±6% (단가 4원) 적중률을 G1 <code>27.3% → 37.7% (+10.4%p)</code>, G2 <code>30.6% → 36.6% (+6.0%p)</code>, G3 <code>25.3% → 32.7% (+7.4%p)</code></b>로
+  대폭 끌어올렸다. Figure 3은 이러한 변화가 전 그룹의 FICR을 <code>0.2905 → 0.4343 (+0.1438)</code>으로 견인했음을 보여준다.
+</p>
+
+<div class="fig-block">
+  <img src="file:///C:/WIndAi/artifacts/report_figs/fig2_error_dist.png" alt="Figure 2" />
+  <div class="fig-cap"><b>Figure 2.</b> 평가 대상(≥10% Clean) 오차율 분포 비교(E002 vs E016). E002의 심각한 과소예측 편향이 해소되고 ±6% FICR 4원 구간(파란 음영) 내 질량이 전 그룹에서 크게 증가하였다.</div>
+</div>
+
+<div class="fig-block">
+  <img src="file:///C:/WIndAi/artifacts/report_figs/fig3_group_ficr.png" alt="Figure 3" />
+  <div class="fig-cap"><b>Figure 3.</b> 그룹별 Score(좌) 및 핵심 병목 FICR(우)의 단계별 개선. 특히 그룹 3은 E012(E-res 전이)와 E016(앙상블+감쇠 Bayes)을 거치며 Score 0.545→0.619(+0.073), FICR 0.243→0.368(+0.125)로 도약하였다.</div>
+</div>
+
+<p>
+  최종 <code>src/train_predict.py</code>는 2022–2024 전체 데이터(3-시드, RTX 5060 CUDA 가속 102.9초)로 재학습해
+  <code>submissions/final_submission.csv</code>(8,760행 × 5열)를 생성하였고, 6항목 자동 무결성 검증(행 수·ID/시각 100% 일치, 결측/Inf/음수/설비용량 초과 0건)을
+  전부 통과하였다. Figure 4는 2025년 최종 예측이 동절기 강풍·하절기 약풍 계절성과 그룹 간 물리적 서열(<code>G2 0.445 &gt; G1 0.417 &gt; G3 0.390</code>)을 일관되게 보존함을 보여준다.
+</p>
+
+<div class="fig-block">
+  <img src="file:///C:/WIndAi/artifacts/report_figs/fig4_submission_monthly.png" alt="Figure 4" />
+  <div class="fig-cap"><b>Figure 4.</b> 2025년 최종 제출(E016) vs 베이스라인 vs 2022–2024 실측의 월별 이용률 계절성 비교. 2025년 강풍 시프트(평균 풍속 5.11 m/s)와 평가대상 절단+감쇠 Bayes 시프트가 반영된 합리적 수준을 유지한다.</div>
+</div>
+
+<!-- ==================== 6. LIMITATIONS & FUTURE WORK ==================== -->
+<div class="page-break"></div>
+<h2>6. 한계점 및 후속 연구 과제 (추가해서 살펴보아야 할 점)</h2>
+
+<p>
+  본 1차 완주 연구는 이중 게이트 기준 <code>+0.0677</code>의 구조적 성능 향상을 입증했으나, 실전 리더보드 일반화와 추가 <code>0.67+</code> 도약을 위해
+  다음 <b>6가지 잔여 한계점과 후속 검증 과제</b>를 반드시 추가로 점검해야 한다.
+</p>
+
+<div class="callout warn">
+  <b class="title">1차 완주에서 식별된 6대 후속 점검 과제 (Prioritized Follow-Up Roadmap)</b>
+  <ol>
+    <li><b>2025년 미관측 부분 정지(가용률 리스크, R2)</b>: 학습 기간 G1 부분 정지(3,392h)와 2024Q4 UNISON 1호기 71% 정지(I026)가 2025년 초까지 연장되었을 가능성이 있다. <code>is_partial_outage</code>의 호기별·월별 종료 타임라인을 정밀 추적하고, Public LB 피드백에서 정상 가정 제출과 가용률 보정 제출의 차이를 검증해야 한다.</li>
+    <li><b>2025년 강풍 상위 꼬리 Covariate Shift 및 조기 정지 곡선</b>: 2025년 GFS 100m p90 풍속(<code>7.74 m/s</code>)은 2023–2024(<code>6.88–7.07</code>)보다 높다. Adversarial Validation으로 2025년 분포 이동 변수를 식별하고, UNISON ≥20 m/s 조기 정지 확률 곡선 $P(\text{stop}|v)$를 2023–2024 전체 SCADA로 추정해 고풍속 외삽 정밀도를 보강할 필요가 있다.</li>
+    <li><b>분위수 회귀(19-Quantile) 기반 2단계 베이즈 후처리 및 Direct Smooth-FICR 손실</b>: 현재 <code>E013/E016</code>의 잔차 부트스트랩 풀은 버킷 평균 분산만 반영한다. 조건부 19-분위수(<code>α ∈ {0.05..0.95}</code>) 분포 예측으로 시간대별 비대칭 불확실성을 직접 추정하거나, 매끄러운 시그모이드 근사 FICR 커스텀 목적함수를 적용하면 추가 FICR 상승이 기대된다.</li>
+    <li><b>미적용 공간장(F5)·착빙 누적(F8)·호기별 IDW 보간 피처</b>: 본 1차 파이프라인은 최근접 격자(5/6/12)와 16격자 평균만 사용하였다. 풍향 반대쪽 상류 격자 풍속, 16격자 해면기압 평면 적합 기반 지균풍($V_g$), 16격자 PCA 성분, 호기별 IDW 가중 보간, 24/48h 착빙 누적 지수(F8)를 추가 Ablation할 여지가 남아 있다.</li>
+    <li><b>비트리(Neural) 계열 다양성 및 2022년 G3 의사 라벨 검토</b>: 현재 앙상블은 GBDT 계열(LightGBM + XGBoost CUDA)로 구성되어 있다. RTX 5060 CUDA 기반 PyTorch Tabular ResNet/MLP를 추가해 모델 계열 다양성을 확보하고, (별도 의사결정 승인 시) 2022년 VESTAS 실측 풍속→UNISON 파워 커브 기반 저가중치 의사 라벨의 G3 보완 효과를 검증할 수 있다.</li>
+    <li><b>실제 Public LB 피드백 기반 감쇠 계수(<code>α</code>) 미세 조정</b>: 현재 <code>α = 0.50</code>은 2023년 CV 기준 최적값이다. <code>final_submission.csv</code>의 첫 Public LB 점수(특히 NMAE vs FICR 분해)를 확인한 뒤, <code>α ∈ {0.35, 0.50, 0.65}</code> 및 그룹별 <code>α_g</code> 미세 조정을 수행하는 것이 가장 안전한 최종 튜닝 경로이다.</li>
+  </ol>
+</div>
+
+<!-- ==================== 7. CONCLUSION & REPRODUCIBILITY ==================== -->
+<h2>7. 결론 및 재현성 명세</h2>
+
+<p>
+  본 연구는 태백가덕산 풍력발전량 예측 과제를 단순 회귀 문제가 아닌 <b>정산제도(<code>y ≥ 10%</code> 절단 + 실측 가중 6%/8% 계단형 FICR) 최적화 및 산악 지형 물리 전이 문제</b>로 재정의하였다.
+  철저한 데이터 품질 감사(27건 이슈, 33건 결정 로그)와 무누수 이중 게이트 검증 위에서,
+  부분 정지 제외(<code>+0.0170</code>), 평가대상 절단·L1 정렬(<code>+0.0386</code>), Strict Nested OOF 물리 잔차 전이(<code>+0.0162</code>, G3 <code>+0.0304</code>),
+  산악 지형 물리 피처 및 RTX 5060 CUDA 다계열 앙상블·감쇠 베이즈 후처리(<code>+0.0064 / CV +0.0130</code>)를 단계적으로 누적하여
+  최종 <b>Gate A Clean <code>0.6560</code> (Full <code>0.6447</code>), Gate B Clean <code>0.6521</code> (Full <code>0.6389</code>)</b>을 달성하고
+  검증된 2025년 최종 제출 파일(<code>submissions/final_submission.csv</code>)을 완성하였다.
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:24%">재현성 항목</th><th style="width:76%">검증된 경로 및 실행 명령 (D030 준수)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>실행 환경</b></td><td>Python 3.14.3 (<code>C:\WIndAi\.venv</code>), LightGBM 4.7.0, XGBoost 3.4.1 (CUDA), CatBoost 1.2.10 (GPU), NVIDIA RTX 5060 Laptop GPU (8 GB)</td></tr>
+    <tr><td><b>단위·누수 테스트</b></td><td><code>.venv\Scripts\python.exe -m pytest -v</code> → <b>11 / 11 PASSED</b> (<code>tests/test_metrics.py</code>, <code>test_validate.py</code>, <code>test_stage3_batch2.py</code>)</td></tr>
+    <tr><td><b>원클릭 최종 재현</b></td><td><code>.venv\Scripts\python.exe -m src.preprocess</code> → <code>.venv\Scripts\python.exe -m src.train_predict</code> (102.9s, 6/6 자동 검증)</td></tr>
+    <tr><td><b>추적 로그 및 기준 문서</b></td><td><code>PROJECT_MASTER.md</code>, <code>logs/decision_log.md</code> (D001–D033), <code>logs/experiment_log.md</code> (E000–E016, FINAL), <code>logs/data_issue_log.md</code> (I001–I027)</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

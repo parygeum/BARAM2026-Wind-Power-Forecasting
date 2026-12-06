@@ -1,0 +1,3525 @@
+{
+  "C2_D1": {
+    "definition": {
+      "stop": "power <= 1.0 kWh/10m",
+      "high_wind": "ws >= 6.0 m/s (own anemometer; 'ref' = manufacturer site median)",
+      "long_stop": "stop_pct_ref >= 50.0 (n_high_ref >= 36) or longest run >= 72.0 h",
+      "elevated": "stop_pct_own >= 20.0 (n_high_own >= 36)",
+      "month_rule": "period(kst_dtm - 1s) (10-min interval end convention, D002)"
+    },
+    "n_power_nulled": {
+      "vestas": 868,
+      "unison": 2
+    },
+    "focus_months": [
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "focus_table": [
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg01",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 907,
+        "stop_pct_own": 0.6615214994487321,
+        "n_high_ref": 881,
+        "stop_pct_ref": 2.383654937570942,
+        "longest_stop_run_h": 47.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg02",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 645,
+        "stop_pct_own": 21.705426356589147,
+        "n_high_ref": 881,
+        "stop_pct_ref": 24.74460839954597,
+        "longest_stop_run_h": 32.0,
+        "flag": "ELEVATED"
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg03",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 934,
+        "stop_pct_own": 0.6423982869379015,
+        "n_high_ref": 881,
+        "stop_pct_ref": 0.7945516458569807,
+        "longest_stop_run_h": 23.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg04",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 896,
+        "stop_pct_own": 2.455357142857143,
+        "n_high_ref": 881,
+        "stop_pct_ref": 3.4052213393870603,
+        "longest_stop_run_h": 25.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg05",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 926,
+        "stop_pct_own": 3.8876889848812093,
+        "n_high_ref": 881,
+        "stop_pct_ref": 2.837684449489217,
+        "longest_stop_run_h": 22.666666666666668,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg01",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.13440860215053763,
+        "n_high_own": 1605,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 0.46635576282478347,
+        "longest_stop_run_h": 17.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg02",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1350,
+        "stop_pct_own": 0.5925925925925926,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 2.598267821452365,
+        "longest_stop_run_h": 12.666666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg03",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1481,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 12.666666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg04",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1564,
+        "stop_pct_own": 1.9820971867007673,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 1.73217854763491,
+        "longest_stop_run_h": 12.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg05",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1478,
+        "stop_pct_own": 0.06765899864682003,
+        "n_high_ref": 1499,
+        "stop_pct_ref": 0.333555703802535,
+        "longest_stop_run_h": 14.166666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg06",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1229,
+        "stop_pct_own": 5.451586655817738,
+        "n_high_ref": 1500,
+        "stop_pct_ref": 5.333333333333333,
+        "longest_stop_run_h": 25.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg07",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1063,
+        "stop_pct_own": 0.18814675446848542,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 6.662225183211192,
+        "longest_stop_run_h": 11.833333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg08",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1336,
+        "stop_pct_own": 1.7964071856287425,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 5.19653564290473,
+        "longest_stop_run_h": 10.666666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg09",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.08960573476702509,
+        "n_high_own": 1476,
+        "stop_pct_own": 4.8102981029810294,
+        "n_high_ref": 1499,
+        "stop_pct_ref": 3.669112741827885,
+        "longest_stop_run_h": 12.333333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg10",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 1828,
+        "stop_pct_own": 4.868708971553611,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 5.2631578947368425,
+        "longest_stop_run_h": 18.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg11",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.31362007168458783,
+        "n_high_own": 1713,
+        "stop_pct_own": 7.122008172796264,
+        "n_high_ref": 1499,
+        "stop_pct_ref": 5.203468979319546,
+        "longest_stop_run_h": 20.833333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg12",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.08960573476702509,
+        "n_high_own": 1138,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 1501,
+        "stop_pct_ref": 0.06662225183211193,
+        "longest_stop_run_h": 10.833333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg01",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1351,
+        "stop_pct_own": 6.14359733530718,
+        "n_high_ref": 1400,
+        "stop_pct_ref": 6.357142857142857,
+        "longest_stop_run_h": 25.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg02",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1107,
+        "stop_pct_own": 0.18066847335140018,
+        "n_high_ref": 1400,
+        "stop_pct_ref": 5.642857142857143,
+        "longest_stop_run_h": 30.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg03",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.32407407407407407,
+        "n_high_own": 1396,
+        "stop_pct_own": 0.9312320916905444,
+        "n_high_ref": 1400,
+        "stop_pct_ref": 0.9285714285714286,
+        "longest_stop_run_h": 30.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg04",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1445,
+        "stop_pct_own": 1.5916955017301038,
+        "n_high_ref": 1400,
+        "stop_pct_ref": 1.7142857142857142,
+        "longest_stop_run_h": 45.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg05",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1486,
+        "stop_pct_own": 0.8075370121130552,
+        "n_high_ref": 1400,
+        "stop_pct_ref": 0.8571428571428571,
+        "longest_stop_run_h": 37.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg01",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1713,
+        "stop_pct_own": 6.246351430239346,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 5.962219598583235,
+        "longest_stop_run_h": 16.166666666666668,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg02",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1685,
+        "stop_pct_own": 1.3056379821958457,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 1.2396694214876034,
+        "longest_stop_run_h": 11.833333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg03",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.046296296296296294,
+        "n_high_own": 1711,
+        "stop_pct_own": 1.5780245470485097,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 1.2396694214876034,
+        "longest_stop_run_h": 15.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg04",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1793,
+        "stop_pct_own": 0.7250418293363079,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 0.7674144037780402,
+        "longest_stop_run_h": 14.333333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg05",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1643,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 18.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg06",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1535,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 11.166666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg07",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.046296296296296294,
+        "n_high_own": 1400,
+        "stop_pct_own": 1.7857142857142858,
+        "n_high_ref": 1692,
+        "stop_pct_ref": 3.7825059101654848,
+        "longest_stop_run_h": 11.666666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg08",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.18518518518518517,
+        "n_high_own": 1630,
+        "stop_pct_own": 11.042944785276074,
+        "n_high_ref": 1686,
+        "stop_pct_ref": 10.73546856465006,
+        "longest_stop_run_h": 31.0,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg09",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1739,
+        "stop_pct_own": 2.3576768257619323,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 1.5348288075560803,
+        "longest_stop_run_h": 13.0,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg10",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1872,
+        "stop_pct_own": 0.9081196581196581,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 1.1806375442739079,
+        "longest_stop_run_h": 13.333333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg11",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1797,
+        "stop_pct_own": 0.8903728436282693,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 0.9445100354191264,
+        "longest_stop_run_h": 19.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg12",
+        "month": "2024-11",
+        "n_rows": 4320,
+        "power_nan_pct": 0.0,
+        "n_high_own": 1659,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 1694,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 13.0,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg01",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 2341,
+        "stop_pct_own": 99.74369927381461,
+        "n_high_ref": 3647,
+        "stop_pct_ref": 99.835481217439,
+        "longest_stop_run_h": 712.3333333333334,
+        "flag": "LONG_STOP"
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg02",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.022401433691756272,
+        "n_high_own": 2756,
+        "stop_pct_own": 2.9027576197387517,
+        "n_high_ref": 3646,
+        "stop_pct_ref": 6.308283049917718,
+        "longest_stop_run_h": 12.0,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg03",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3598,
+        "stop_pct_own": 0.16675931072818231,
+        "n_high_ref": 3647,
+        "stop_pct_ref": 0.16451878256100905,
+        "longest_stop_run_h": 10.833333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg04",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.649641577060932,
+        "n_high_own": 3559,
+        "stop_pct_own": 4.889013767912335,
+        "n_high_ref": 3618,
+        "stop_pct_ref": 7.131011608623549,
+        "longest_stop_run_h": 26.166666666666668,
+        "flag": ""
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg05",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3823,
+        "stop_pct_own": 0.20925974365681402,
+        "n_high_ref": 3647,
+        "stop_pct_ref": 0.16451878256100905,
+        "longest_stop_run_h": 10.333333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg01",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.17921146953405018,
+        "n_high_own": 3607,
+        "stop_pct_own": 5.87746049348489,
+        "n_high_ref": 3970,
+        "stop_pct_ref": 13.57682619647355,
+        "longest_stop_run_h": 91.66666666666667,
+        "flag": "LONG_STOP"
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg02",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 4000,
+        "stop_pct_own": 0.025,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 0.02513826043237808,
+        "longest_stop_run_h": 6.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg03",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 4014,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 8.166666666666666,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg04",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.044802867383512544,
+        "n_high_own": 3900,
+        "stop_pct_own": 1.7179487179487178,
+        "n_high_ref": 3976,
+        "stop_pct_ref": 1.836016096579477,
+        "longest_stop_run_h": 10.833333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg05",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3794,
+        "stop_pct_own": 0.02635740643120717,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 0.1256913021618904,
+        "longest_stop_run_h": 7.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg06",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3718,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 8.5,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg07",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3568,
+        "stop_pct_own": 4.0358744394618835,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 4.57516339869281,
+        "longest_stop_run_h": 23.333333333333332,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg08",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.08960573476702509,
+        "n_high_own": 3889,
+        "stop_pct_own": 2.4427873489328875,
+        "n_high_ref": 3974,
+        "stop_pct_ref": 2.415702063412179,
+        "longest_stop_run_h": 9.333333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg09",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3971,
+        "stop_pct_own": 0.17627801561319567,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 0.10055304172951232,
+        "longest_stop_run_h": 10.333333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg10",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3995,
+        "stop_pct_own": 0.0,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 0.0,
+        "longest_stop_run_h": 7.333333333333333,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg11",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.22401433691756273,
+        "n_high_own": 3932,
+        "stop_pct_own": 4.501525940996948,
+        "n_high_ref": 3968,
+        "stop_pct_ref": 4.586693548387097,
+        "longest_stop_run_h": 11.833333333333334,
+        "flag": ""
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg12",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 3888,
+        "stop_pct_own": 1.2088477366255144,
+        "n_high_ref": 3978,
+        "stop_pct_ref": 1.9356460532931121,
+        "longest_stop_run_h": 7.333333333333333,
+        "flag": ""
+      }
+    ],
+    "focus_flagged": [
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg02",
+        "month": "2024-10",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 645,
+        "stop_pct_own": 21.705426356589147,
+        "n_high_ref": 881,
+        "stop_pct_ref": 24.74460839954597,
+        "longest_stop_run_h": 32.0,
+        "flag": "ELEVATED"
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg01",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.0,
+        "n_high_own": 2341,
+        "stop_pct_own": 99.74369927381461,
+        "n_high_ref": 3647,
+        "stop_pct_ref": 99.835481217439,
+        "longest_stop_run_h": 712.3333333333334,
+        "flag": "LONG_STOP"
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg01",
+        "month": "2024-12",
+        "n_rows": 4464,
+        "power_nan_pct": 0.17921146953405018,
+        "n_high_own": 3607,
+        "stop_pct_own": 5.87746049348489,
+        "n_high_ref": 3970,
+        "stop_pct_ref": 13.57682619647355,
+        "longest_stop_run_h": 91.66666666666667,
+        "flag": "LONG_STOP"
+      }
+    ],
+    "long_stop_all_months": [
+      {
+        "turbine": "unison_wtg01",
+        "month": "2023-02",
+        "stop_pct_own": 11.885245901639344,
+        "stop_pct_ref": 7.667525773195877,
+        "longest_stop_run_h": 78.5
+      },
+      {
+        "turbine": "unison_wtg01",
+        "month": "2024-01",
+        "stop_pct_own": 29.938159330665698,
+        "stop_pct_ref": 27.314814814814813,
+        "longest_stop_run_h": 81.5
+      },
+      {
+        "turbine": "unison_wtg01",
+        "month": "2024-02",
+        "stop_pct_own": 35.30415008527572,
+        "stop_pct_ref": 27.647783251231527,
+        "longest_stop_run_h": 175.16666666666666
+      },
+      {
+        "turbine": "unison_wtg01",
+        "month": "2024-12",
+        "stop_pct_own": 99.74369927381461,
+        "stop_pct_ref": 99.835481217439,
+        "longest_stop_run_h": 712.3333333333334
+      },
+      {
+        "turbine": "unison_wtg02",
+        "month": "2023-01",
+        "stop_pct_own": 27.650822669104205,
+        "stop_pct_ref": 24.42772028849169,
+        "longest_stop_run_h": 95.5
+      },
+      {
+        "turbine": "unison_wtg02",
+        "month": "2023-02",
+        "stop_pct_own": 13.355048859934854,
+        "stop_pct_ref": 9.72938144329897,
+        "longest_stop_run_h": 80.5
+      },
+      {
+        "turbine": "unison_wtg02",
+        "month": "2024-01",
+        "stop_pct_own": 17.348927875243664,
+        "stop_pct_ref": 15.524781341107872,
+        "longest_stop_run_h": 78.33333333333333
+      },
+      {
+        "turbine": "unison_wtg02",
+        "month": "2024-02",
+        "stop_pct_own": 11.378002528445005,
+        "stop_pct_ref": 9.072164948453608,
+        "longest_stop_run_h": 72.16666666666667
+      },
+      {
+        "turbine": "unison_wtg03",
+        "month": "2023-02",
+        "stop_pct_own": 9.020116807268007,
+        "stop_pct_ref": 8.956185567010309,
+        "longest_stop_run_h": 77.83333333333333
+      },
+      {
+        "turbine": "unison_wtg03",
+        "month": "2023-08",
+        "stop_pct_own": 11.745334796926455,
+        "stop_pct_ref": 11.047835990888382,
+        "longest_stop_run_h": 83.33333333333333
+      },
+      {
+        "turbine": "unison_wtg03",
+        "month": "2024-01",
+        "stop_pct_own": 13.028169014084508,
+        "stop_pct_ref": 12.927350427350428,
+        "longest_stop_run_h": 78.16666666666667
+      },
+      {
+        "turbine": "unison_wtg03",
+        "month": "2024-02",
+        "stop_pct_own": 22.380657160570365,
+        "stop_pct_ref": 23.214285714285715,
+        "longest_stop_run_h": 151.5
+      },
+      {
+        "turbine": "unison_wtg04",
+        "month": "2023-10",
+        "stop_pct_own": 27.21347093970668,
+        "stop_pct_ref": 26.5625,
+        "longest_stop_run_h": 97.5
+      },
+      {
+        "turbine": "unison_wtg04",
+        "month": "2024-01",
+        "stop_pct_own": 20.566631689401888,
+        "stop_pct_ref": 20.797720797720796,
+        "longest_stop_run_h": 83.16666666666667
+      },
+      {
+        "turbine": "unison_wtg04",
+        "month": "2024-02",
+        "stop_pct_own": 20.57001239157373,
+        "stop_pct_ref": 23.091133004926107,
+        "longest_stop_run_h": 144.16666666666666
+      },
+      {
+        "turbine": "unison_wtg05",
+        "month": "2023-02",
+        "stop_pct_own": 11.658177702320318,
+        "stop_pct_ref": 12.435567010309278,
+        "longest_stop_run_h": 77.33333333333333
+      },
+      {
+        "turbine": "unison_wtg05",
+        "month": "2023-05",
+        "stop_pct_own": 8.908202064095601,
+        "stop_pct_ref": 8.103241296518608,
+        "longest_stop_run_h": 119.16666666666667
+      },
+      {
+        "turbine": "unison_wtg05",
+        "month": "2023-10",
+        "stop_pct_own": 70.07042253521126,
+        "stop_pct_ref": 78.0625,
+        "longest_stop_run_h": 274.1666666666667
+      },
+      {
+        "turbine": "unison_wtg05",
+        "month": "2024-01",
+        "stop_pct_own": 11.645653616456537,
+        "stop_pct_ref": 13.06980056980057,
+        "longest_stop_run_h": 78.66666666666667
+      },
+      {
+        "turbine": "unison_wtg05",
+        "month": "2024-02",
+        "stop_pct_own": 19.52802359882006,
+        "stop_pct_ref": 23.029556650246306,
+        "longest_stop_run_h": 147.0
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2022-10",
+        "stop_pct_own": 2.7369826435246996,
+        "stop_pct_ref": 2.8236914600550964,
+        "longest_stop_run_h": 85.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2022-12",
+        "stop_pct_own": 66.57894736842105,
+        "stop_pct_ref": 65.97388755662136,
+        "longest_stop_run_h": 294.8333333333333
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2023-02",
+        "stop_pct_own": 5.710240679565833,
+        "stop_pct_ref": 8.092485549132949,
+        "longest_stop_run_h": 90.0
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2024-01",
+        "stop_pct_own": 22.015142690739662,
+        "stop_pct_ref": 22.893982808022923,
+        "longest_stop_run_h": 127.0
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2024-02",
+        "stop_pct_own": 23.26127819548872,
+        "stop_pct_ref": 28.123658222413052,
+        "longest_stop_run_h": 169.66666666666666
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2024-06",
+        "stop_pct_own": 23.03951367781155,
+        "stop_pct_ref": 26.382978723404257,
+        "longest_stop_run_h": 197.66666666666666
+      },
+      {
+        "turbine": "vestas_wtg01",
+        "month": "2024-12",
+        "stop_pct_own": 5.87746049348489,
+        "stop_pct_ref": 13.57682619647355,
+        "longest_stop_run_h": 91.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg02",
+        "month": "2022-10",
+        "stop_pct_own": 10.25089605734767,
+        "stop_pct_ref": 9.848484848484848,
+        "longest_stop_run_h": 84.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg02",
+        "month": "2023-02",
+        "stop_pct_own": 4.236078058067587,
+        "stop_pct_ref": 6.695568400770713,
+        "longest_stop_run_h": 86.0
+      },
+      {
+        "turbine": "vestas_wtg02",
+        "month": "2024-01",
+        "stop_pct_own": 18.800599700149924,
+        "stop_pct_ref": 22.148997134670488,
+        "longest_stop_run_h": 120.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg02",
+        "month": "2024-02",
+        "stop_pct_own": 28.233590733590734,
+        "stop_pct_ref": 32.97552597681408,
+        "longest_stop_run_h": 210.66666666666666
+      },
+      {
+        "turbine": "vestas_wtg02",
+        "month": "2024-07",
+        "stop_pct_own": 13.963181660298714,
+        "stop_pct_ref": 15.083798882681565,
+        "longest_stop_run_h": 77.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg03",
+        "month": "2022-03",
+        "stop_pct_own": 10.608063450099142,
+        "stop_pct_ref": 10.806115357887421,
+        "longest_stop_run_h": 76.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg03",
+        "month": "2022-10",
+        "stop_pct_own": 0.06635700066357,
+        "stop_pct_ref": 0.06887052341597796,
+        "longest_stop_run_h": 85.0
+      },
+      {
+        "turbine": "vestas_wtg03",
+        "month": "2023-02",
+        "stop_pct_own": 6.517857142857143,
+        "stop_pct_ref": 6.8882466281310215,
+        "longest_stop_run_h": 86.5
+      },
+      {
+        "turbine": "vestas_wtg03",
+        "month": "2024-01",
+        "stop_pct_own": 20.023282887077997,
+        "stop_pct_ref": 22.378223495702006,
+        "longest_stop_run_h": 147.33333333333334
+      },
+      {
+        "turbine": "vestas_wtg03",
+        "month": "2024-02",
+        "stop_pct_own": 32.04494382022472,
+        "stop_pct_ref": 34.09188492915414,
+        "longest_stop_run_h": 215.83333333333334
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2022-03",
+        "stop_pct_own": 12.100611828687967,
+        "stop_pct_ref": 12.856150104239054,
+        "longest_stop_run_h": 104.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2022-07",
+        "stop_pct_own": 100.0,
+        "stop_pct_ref": 100.0,
+        "longest_stop_run_h": 744.0
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2022-08",
+        "stop_pct_own": 100.0,
+        "stop_pct_ref": 100.0,
+        "longest_stop_run_h": 744.0
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2022-09",
+        "stop_pct_own": 8.657373440939105,
+        "stop_pct_ref": 24.040165386887182,
+        "longest_stop_run_h": 115.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2022-10",
+        "stop_pct_own": 0.12714558169103624,
+        "stop_pct_ref": 0.06887052341597796,
+        "longest_stop_run_h": 87.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2023-02",
+        "stop_pct_own": 7.6082004555808656,
+        "stop_pct_ref": 7.032755298651252,
+        "longest_stop_run_h": 87.5
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2024-01",
+        "stop_pct_own": 24.62032710280374,
+        "stop_pct_ref": 24.813753581661892,
+        "longest_stop_run_h": 170.5
+      },
+      {
+        "turbine": "vestas_wtg04",
+        "month": "2024-02",
+        "stop_pct_own": 34.66838931955211,
+        "stop_pct_ref": 35.46586517818806,
+        "longest_stop_run_h": 234.33333333333334
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2022-02",
+        "stop_pct_own": null,
+        "stop_pct_ref": 100.0,
+        "longest_stop_run_h": 672.0
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2022-03",
+        "stop_pct_own": 100.0,
+        "stop_pct_ref": 100.0,
+        "longest_stop_run_h": 744.0
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2022-04",
+        "stop_pct_own": 62.37750319556881,
+        "stop_pct_ref": 61.00852272727273,
+        "longest_stop_run_h": 425.5
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2022-10",
+        "stop_pct_own": 12.398523985239853,
+        "stop_pct_ref": 11.32596685082873,
+        "longest_stop_run_h": 144.5
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2022-12",
+        "stop_pct_own": 30.316615298402915,
+        "stop_pct_ref": 29.52,
+        "longest_stop_run_h": 140.0
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2023-02",
+        "stop_pct_own": 12.32876712328767,
+        "stop_pct_ref": 9.585741811175337,
+        "longest_stop_run_h": 96.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2024-01",
+        "stop_pct_own": 26.77925211097708,
+        "stop_pct_ref": 25.12893982808023,
+        "longest_stop_run_h": 93.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg05",
+        "month": "2024-02",
+        "stop_pct_own": 40.02665482007996,
+        "stop_pct_ref": 36.15285530270502,
+        "longest_stop_run_h": 189.16666666666666
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2022-01",
+        "stop_pct_own": 41.86639469658338,
+        "stop_pct_ref": 54.2742205833054,
+        "longest_stop_run_h": 380.0
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2022-03",
+        "stop_pct_own": 17.238595074687122,
+        "stop_pct_ref": 16.34214186369958,
+        "longest_stop_run_h": 99.0
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2022-08",
+        "stop_pct_own": 15.136054421768707,
+        "stop_pct_ref": 13.61992768179992,
+        "longest_stop_run_h": 153.66666666666666
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2022-10",
+        "stop_pct_own": 4.194078947368421,
+        "stop_pct_ref": 4.75206611570248,
+        "longest_stop_run_h": 85.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2023-02",
+        "stop_pct_own": 9.52109464082098,
+        "stop_pct_ref": 8.092485549132949,
+        "longest_stop_run_h": 90.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2024-01",
+        "stop_pct_own": 25.015499070055796,
+        "stop_pct_ref": 23.537844036697248,
+        "longest_stop_run_h": 123.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg06",
+        "month": "2024-02",
+        "stop_pct_own": 35.25821596244131,
+        "stop_pct_ref": 35.895234006011165,
+        "longest_stop_run_h": 232.0
+      },
+      {
+        "turbine": "vestas_wtg07",
+        "month": "2022-02",
+        "stop_pct_own": 37.46987951807229,
+        "stop_pct_ref": 39.08716540837337,
+        "longest_stop_run_h": 236.83333333333334
+      },
+      {
+        "turbine": "vestas_wtg07",
+        "month": "2022-03",
+        "stop_pct_own": 19.63704048394602,
+        "stop_pct_ref": 21.478382147838214,
+        "longest_stop_run_h": 98.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg07",
+        "month": "2022-10",
+        "stop_pct_own": 2.8130671506352085,
+        "stop_pct_ref": 7.09366391184573,
+        "longest_stop_run_h": 87.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg07",
+        "month": "2023-02",
+        "stop_pct_own": 8.846657929226737,
+        "stop_pct_ref": 11.99421965317919,
+        "longest_stop_run_h": 90.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg07",
+        "month": "2024-01",
+        "stop_pct_own": 29.761092150170647,
+        "stop_pct_ref": 27.60894495412844,
+        "longest_stop_run_h": 146.0
+      },
+      {
+        "turbine": "vestas_wtg07",
+        "month": "2024-02",
+        "stop_pct_own": 31.68831168831169,
+        "stop_pct_ref": 34.048948046371834,
+        "longest_stop_run_h": 169.0
+      },
+      {
+        "turbine": "vestas_wtg08",
+        "month": "2022-03",
+        "stop_pct_own": 12.840746054519368,
+        "stop_pct_ref": 11.08408617095205,
+        "longest_stop_run_h": 80.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg08",
+        "month": "2022-10",
+        "stop_pct_own": 0.5797101449275363,
+        "stop_pct_ref": 1.5193370165745856,
+        "longest_stop_run_h": 85.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg08",
+        "month": "2023-02",
+        "stop_pct_own": 12.461059190031152,
+        "stop_pct_ref": 12.909441233140655,
+        "longest_stop_run_h": 90.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg08",
+        "month": "2024-01",
+        "stop_pct_own": 25.967837998808815,
+        "stop_pct_ref": 24.65556831228473,
+        "longest_stop_run_h": 158.33333333333334
+      },
+      {
+        "turbine": "vestas_wtg08",
+        "month": "2024-02",
+        "stop_pct_own": 34.67073702573048,
+        "stop_pct_ref": 34.99355946758266,
+        "longest_stop_run_h": 162.5
+      },
+      {
+        "turbine": "vestas_wtg09",
+        "month": "2022-03",
+        "stop_pct_own": 12.579885637403295,
+        "stop_pct_ref": 11.292564280750522,
+        "longest_stop_run_h": 100.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg09",
+        "month": "2022-10",
+        "stop_pct_own": 0.4618937644341801,
+        "stop_pct_ref": 0.27548209366391185,
+        "longest_stop_run_h": 85.0
+      },
+      {
+        "turbine": "vestas_wtg09",
+        "month": "2023-02",
+        "stop_pct_own": 15.583729529846805,
+        "stop_pct_ref": 14.210019267822736,
+        "longest_stop_run_h": 95.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg09",
+        "month": "2024-01",
+        "stop_pct_own": 26.82852807283763,
+        "stop_pct_ref": 24.040114613180517,
+        "longest_stop_run_h": 160.16666666666666
+      },
+      {
+        "turbine": "vestas_wtg09",
+        "month": "2024-02",
+        "stop_pct_own": 36.31578947368421,
+        "stop_pct_ref": 35.49634722819081,
+        "longest_stop_run_h": 235.16666666666666
+      },
+      {
+        "turbine": "vestas_wtg10",
+        "month": "2022-03",
+        "stop_pct_own": 13.002594033722438,
+        "stop_pct_ref": 11.53979840111227,
+        "longest_stop_run_h": 107.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg10",
+        "month": "2022-10",
+        "stop_pct_own": 0.639386189258312,
+        "stop_pct_ref": 0.27548209366391185,
+        "longest_stop_run_h": 85.0
+      },
+      {
+        "turbine": "vestas_wtg10",
+        "month": "2023-02",
+        "stop_pct_own": 9.567496723460026,
+        "stop_pct_ref": 8.188824662813103,
+        "longest_stop_run_h": 88.5
+      },
+      {
+        "turbine": "vestas_wtg10",
+        "month": "2024-01",
+        "stop_pct_own": 26.79645004294303,
+        "stop_pct_ref": 29.206076239610205,
+        "longest_stop_run_h": 94.5
+      },
+      {
+        "turbine": "vestas_wtg10",
+        "month": "2024-02",
+        "stop_pct_own": 35.0098231827112,
+        "stop_pct_ref": 33.08981521272024,
+        "longest_stop_run_h": 216.33333333333334
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2022-03",
+        "stop_pct_own": 11.776061776061775,
+        "stop_pct_ref": 11.431549687282835,
+        "longest_stop_run_h": 104.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2022-05",
+        "stop_pct_own": 14.609323703217335,
+        "stop_pct_ref": 15.29203539823009,
+        "longest_stop_run_h": 106.5
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2022-06",
+        "stop_pct_own": 12.425328554360812,
+        "stop_pct_ref": 11.956521739130435,
+        "longest_stop_run_h": 86.5
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2022-10",
+        "stop_pct_own": 0.18315018315018314,
+        "stop_pct_ref": 0.13774104683195593,
+        "longest_stop_run_h": 84.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2023-02",
+        "stop_pct_own": 7.349665924276169,
+        "stop_pct_ref": 7.129094412331407,
+        "longest_stop_run_h": 87.83333333333333
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2024-01",
+        "stop_pct_own": 29.544811987560077,
+        "stop_pct_ref": 29.718875502008032,
+        "longest_stop_run_h": 158.16666666666666
+      },
+      {
+        "turbine": "vestas_wtg11",
+        "month": "2024-02",
+        "stop_pct_own": 34.29910524073285,
+        "stop_pct_ref": 35.33705452984113,
+        "longest_stop_run_h": 233.83333333333334
+      },
+      {
+        "turbine": "vestas_wtg12",
+        "month": "2022-02",
+        "stop_pct_own": 65.99583622484386,
+        "stop_pct_ref": 66.66666666666667,
+        "longest_stop_run_h": 505.1666666666667
+      },
+      {
+        "turbine": "vestas_wtg12",
+        "month": "2022-03",
+        "stop_pct_own": 11.118980169971671,
+        "stop_pct_ref": 12.369701181375955,
+        "longest_stop_run_h": 85.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg12",
+        "month": "2022-10",
+        "stop_pct_own": 0.5154639175257731,
+        "stop_pct_ref": 1.3831258644536653,
+        "longest_stop_run_h": 87.66666666666667
+      },
+      {
+        "turbine": "vestas_wtg12",
+        "month": "2023-02",
+        "stop_pct_own": 6.275933609958506,
+        "stop_pct_ref": 7.89980732177264,
+        "longest_stop_run_h": 84.33333333333333
+      },
+      {
+        "turbine": "vestas_wtg12",
+        "month": "2024-01",
+        "stop_pct_own": 11.332357247437775,
+        "stop_pct_ref": 12.041284403669724,
+        "longest_stop_run_h": 86.16666666666667
+      },
+      {
+        "turbine": "vestas_wtg12",
+        "month": "2024-02",
+        "stop_pct_own": 29.682610639248995,
+        "stop_pct_ref": 31.859167024474022,
+        "longest_stop_run_h": 183.66666666666666
+      }
+    ],
+    "tail_status": [
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg01",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg02",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg03",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg04",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg05",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg06",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg07",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg08",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg09",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg10",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg11",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "vestas",
+        "turbine": "vestas_wtg12",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg01",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2024-12-02T07:40:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 712.3333333333334,
+        "tail_high_wind_ref_h": 583.3333333333334,
+        "stopped_at_end": true
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg02",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg03",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg04",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      },
+      {
+        "manufacturer": "unison",
+        "turbine": "unison_wtg05",
+        "data_end": "2025-01-01T00:00:00",
+        "last_productive": "2025-01-01T00:00:00",
+        "last_valid_power": "2025-01-01T00:00:00",
+        "tail_stop_h": 0.0,
+        "tail_high_wind_ref_h": 0.0,
+        "stopped_at_end": false
+      }
+    ],
+    "group_availability_by_month": [
+      {
+        "month": "2022-01",
+        "kpx_group_1": 0.8440241565988734,
+        "kpx_group_2": 0.9288025889967638,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-02",
+        "kpx_group_1": 0.8292733213690155,
+        "kpx_group_2": 0.8231720539947321,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-03",
+        "kpx_group_1": 0.738209693262085,
+        "kpx_group_2": 0.8680065302178136,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-04",
+        "kpx_group_1": 0.8750165501268898,
+        "kpx_group_2": 0.9554057251005442,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-05",
+        "kpx_group_1": 0.9683637239980852,
+        "kpx_group_2": 0.9435905029536178,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-06",
+        "kpx_group_1": 0.9604905531527429,
+        "kpx_group_2": 0.9578985507246377,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-07",
+        "kpx_group_1": 0.8052509139248919,
+        "kpx_group_2": 0.9316643549205863,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-08",
+        "kpx_group_1": 0.7987803889721664,
+        "kpx_group_2": 0.9782857003842228,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-09",
+        "kpx_group_1": 0.9473544413363202,
+        "kpx_group_2": 0.9895831012897909,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-10",
+        "kpx_group_1": 0.9518534161301614,
+        "kpx_group_2": 0.9821919466216104,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-11",
+        "kpx_group_1": 0.974635295154625,
+        "kpx_group_2": 0.9572444913273648,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2022-12",
+        "kpx_group_1": 0.8320461262768685,
+        "kpx_group_2": 0.9710171416461583,
+        "kpx_group_3": null
+      },
+      {
+        "month": "2023-01",
+        "kpx_group_1": 0.9698299160805094,
+        "kpx_group_2": 0.961280146505847,
+        "kpx_group_3": 0.8571558305563917
+      },
+      {
+        "month": "2023-02",
+        "kpx_group_1": 0.9226878612716763,
+        "kpx_group_2": 0.8961143224149004,
+        "kpx_group_3": 0.9006443298969072
+      },
+      {
+        "month": "2023-03",
+        "kpx_group_1": 0.9982262245872562,
+        "kpx_group_2": 0.9770091417655887,
+        "kpx_group_3": 0.9405774278215222
+      },
+      {
+        "month": "2023-04",
+        "kpx_group_1": 0.9955736432893375,
+        "kpx_group_2": 0.9826688656419734,
+        "kpx_group_3": 0.917141564902759
+      },
+      {
+        "month": "2023-05",
+        "kpx_group_1": 0.9958460825998888,
+        "kpx_group_2": 0.9842328014833504,
+        "kpx_group_3": 0.9267707082833134
+      },
+      {
+        "month": "2023-06",
+        "kpx_group_1": 0.9942471353238248,
+        "kpx_group_2": 0.9791468045090093,
+        "kpx_group_3": 0.9478046927877284
+      },
+      {
+        "month": "2023-07",
+        "kpx_group_1": 0.9787351832427881,
+        "kpx_group_2": 0.9758428438765082,
+        "kpx_group_3": 0.9738469886055345
+      },
+      {
+        "month": "2023-08",
+        "kpx_group_1": 0.9682934554144712,
+        "kpx_group_2": 0.9774837323769665,
+        "kpx_group_3": 0.9758542141230068
+      },
+      {
+        "month": "2023-09",
+        "kpx_group_1": 0.9931581828133552,
+        "kpx_group_2": 0.9798584954163826,
+        "kpx_group_3": 0.96592082616179
+      },
+      {
+        "month": "2023-10",
+        "kpx_group_1": 0.9925684114996912,
+        "kpx_group_2": 0.9909128366703536,
+        "kpx_group_3": 0.7731250000000001
+      },
+      {
+        "month": "2023-11",
+        "kpx_group_1": 0.9853459986017348,
+        "kpx_group_2": 0.9755374762813557,
+        "kpx_group_3": 0.9406152703358668
+      },
+      {
+        "month": "2023-12",
+        "kpx_group_1": 0.9409287345925978,
+        "kpx_group_2": 0.9621127119012297,
+        "kpx_group_3": 0.9225560178510734
+      },
+      {
+        "month": "2024-01",
+        "kpx_group_1": 0.7651637651919421,
+        "kpx_group_2": 0.7545485599585305,
+        "kpx_group_3": 0.820731064098411
+      },
+      {
+        "month": "2024-02",
+        "kpx_group_1": 0.6621582939745242,
+        "kpx_group_2": 0.6586251808180322,
+        "kpx_group_3": 0.7878901528617135
+      },
+      {
+        "month": "2024-03",
+        "kpx_group_1": 0.987908549868803,
+        "kpx_group_2": 0.9487839380709353,
+        "kpx_group_3": 0.961471264367816
+      },
+      {
+        "month": "2024-04",
+        "kpx_group_1": 0.99121010411333,
+        "kpx_group_2": 0.9716611338608329,
+        "kpx_group_3": 0.9801292407108239
+      },
+      {
+        "month": "2024-05",
+        "kpx_group_1": 0.9870377816197061,
+        "kpx_group_2": 0.9860400636626189,
+        "kpx_group_3": 0.921616423300361
+      },
+      {
+        "month": "2024-06",
+        "kpx_group_1": 0.9388043346965539,
+        "kpx_group_2": 0.9910840932117528,
+        "kpx_group_3": 0.9586327782646802
+      },
+      {
+        "month": "2024-07",
+        "kpx_group_1": 0.9336630770735712,
+        "kpx_group_2": 0.9767887829789436,
+        "kpx_group_3": 0.9627570015353971
+      },
+      {
+        "month": "2024-08",
+        "kpx_group_1": 0.9683333333333334,
+        "kpx_group_2": 0.983050918196995,
+        "kpx_group_3": 0.9715698393077874
+      },
+      {
+        "month": "2024-09",
+        "kpx_group_1": 0.991348233597693,
+        "kpx_group_2": 0.9865416967075222,
+        "kpx_group_3": 0.9677165354330709
+      },
+      {
+        "month": "2024-10",
+        "kpx_group_1": 0.9825605147182536,
+        "kpx_group_2": 0.9565647955102795,
+        "kpx_group_3": 0.9316685584562997
+      },
+      {
+        "month": "2024-11",
+        "kpx_group_1": 0.9846517119244392,
+        "kpx_group_2": 0.9697034152298922,
+        "kpx_group_3": 0.969
+      },
+      {
+        "month": "2024-12",
+        "kpx_group_1": 0.9740605469072546,
+        "kpx_group_2": 0.9773104031574755,
+        "kpx_group_3": 0.7727923731177955
+      }
+    ],
+    "stop_pct_own_pivot": {
+      "unison_wtg01": {
+        "2022-01": null,
+        "2022-02": null,
+        "2022-03": null,
+        "2022-04": null,
+        "2022-05": null,
+        "2022-06": null,
+        "2022-07": null,
+        "2022-08": null,
+        "2022-09": null,
+        "2022-10": null,
+        "2022-11": null,
+        "2022-12": null,
+        "2023-01": 7.220573689416419,
+        "2023-02": 11.885245901639344,
+        "2023-03": 2.9906542056074765,
+        "2023-04": 7.522759942501198,
+        "2023-05": 8.270158511371468,
+        "2023-06": 5.509181969949917,
+        "2023-07": 0.9866511897852582,
+        "2023-08": 0.0,
+        "2023-09": 3.0721966205837172,
+        "2023-10": 4.674945215485756,
+        "2023-11": 4.080895630191405,
+        "2023-12": 8.67579908675799,
+        "2024-01": 29.938159330665698,
+        "2024-02": 35.30415008527572,
+        "2024-03": 5.599603567888999,
+        "2024-04": 0.24330900243309003,
+        "2024-05": 3.45489443378119,
+        "2024-06": 0.9879253567508233,
+        "2024-07": 1.0885885885885886,
+        "2024-08": 0.26143790849673204,
+        "2024-09": 0.5082592121982211,
+        "2024-10": 0.6615214994487321,
+        "2024-11": 6.14359733530718,
+        "2024-12": 99.74369927381461
+      },
+      "unison_wtg02": {
+        "2022-01": null,
+        "2022-02": null,
+        "2022-03": null,
+        "2022-04": null,
+        "2022-05": null,
+        "2022-06": null,
+        "2022-07": null,
+        "2022-08": null,
+        "2022-09": null,
+        "2022-10": null,
+        "2022-11": null,
+        "2022-12": null,
+        "2023-01": 27.650822669104205,
+        "2023-02": 13.355048859934854,
+        "2023-03": 14.961185603387438,
+        "2023-04": 12.272727272727273,
+        "2023-05": 0.9015777610818934,
+        "2023-06": 7.516339869281046,
+        "2023-07": 1.4465408805031446,
+        "2023-08": 0.0,
+        "2023-09": 8.602150537634408,
+        "2023-10": 1.5873015873015872,
+        "2023-11": 11.42109851787271,
+        "2023-12": 12.715105162523901,
+        "2024-01": 17.348927875243664,
+        "2024-02": 11.378002528445005,
+        "2024-03": 6.161673261729791,
+        "2024-04": 2.9315960912052117,
+        "2024-05": 0.9364548494983278,
+        "2024-06": 2.127659574468085,
+        "2024-07": 3.6877206747744213,
+        "2024-08": 0.8726003490401396,
+        "2024-09": 0.6134969325153374,
+        "2024-10": 21.705426356589147,
+        "2024-11": 0.18066847335140018,
+        "2024-12": 2.9027576197387517
+      },
+      "unison_wtg03": {
+        "2022-01": null,
+        "2022-02": null,
+        "2022-03": null,
+        "2022-04": null,
+        "2022-05": null,
+        "2022-06": null,
+        "2022-07": null,
+        "2022-08": null,
+        "2022-09": null,
+        "2022-10": null,
+        "2022-11": null,
+        "2022-12": null,
+        "2023-01": 12.449043587331452,
+        "2023-02": 9.020116807268007,
+        "2023-03": 8.881922675026123,
+        "2023-04": 12.573231185218567,
+        "2023-05": 10.463733650416172,
+        "2023-06": 3.5688793718772307,
+        "2023-07": 0.96,
+        "2023-08": 11.745334796926455,
+        "2023-09": 0.0,
+        "2023-10": 1.7964071856287425,
+        "2023-11": 6.1548867095028745,
+        "2023-12": 4.732435384055333,
+        "2024-01": 13.028169014084508,
+        "2024-02": 22.380657160570365,
+        "2024-03": 3.0247479376718607,
+        "2024-04": 0.4022526146419952,
+        "2024-05": 1.0416666666666667,
+        "2024-06": 2.943650126156434,
+        "2024-07": 4.918032786885246,
+        "2024-08": 1.3205282112845138,
+        "2024-09": 1.1811023622047243,
+        "2024-10": 0.6423982869379015,
+        "2024-11": 0.9312320916905444,
+        "2024-12": 0.16675931072818231
+      },
+      "unison_wtg04": {
+        "2022-01": null,
+        "2022-02": null,
+        "2022-03": null,
+        "2022-04": null,
+        "2022-05": null,
+        "2022-06": null,
+        "2022-07": null,
+        "2022-08": null,
+        "2022-09": null,
+        "2022-10": null,
+        "2022-11": null,
+        "2022-12": null,
+        "2023-01": 19.3730407523511,
+        "2023-02": 10.705445544554456,
+        "2023-03": 3.513909224011713,
+        "2023-04": 5.877154220061865,
+        "2023-05": 9.588268471517203,
+        "2023-06": 4.667609618104668,
+        "2023-07": 3.615702479338843,
+        "2023-08": 0.0,
+        "2023-09": 9.178743961352657,
+        "2023-10": 27.21347093970668,
+        "2023-11": 3.5023348899266176,
+        "2023-12": 6.931776723823422,
+        "2024-01": 20.566631689401888,
+        "2024-02": 20.57001239157373,
+        "2024-03": 0.44642857142857145,
+        "2024-04": 2.5078369905956115,
+        "2024-05": 6.3877642825011245,
+        "2024-06": 0.4025764895330113,
+        "2024-07": 7.081850533807829,
+        "2024-08": 1.062573789846517,
+        "2024-09": 7.742782152230971,
+        "2024-10": 2.455357142857143,
+        "2024-11": 1.5916955017301038,
+        "2024-12": 4.889013767912335
+      },
+      "unison_wtg05": {
+        "2022-01": null,
+        "2022-02": null,
+        "2022-03": null,
+        "2022-04": null,
+        "2022-05": null,
+        "2022-06": null,
+        "2022-07": null,
+        "2022-08": null,
+        "2022-09": null,
+        "2022-10": null,
+        "2022-11": null,
+        "2022-12": null,
+        "2023-01": 7.21917412647993,
+        "2023-02": 11.658177702320318,
+        "2023-03": 1.6621743036837378,
+        "2023-04": 5.734616994558393,
+        "2023-05": 8.908202064095601,
+        "2023-06": 3.7796284433055733,
+        "2023-07": 6.32183908045977,
+        "2023-08": 0.31347962382445144,
+        "2023-09": 0.0,
+        "2023-10": 70.07042253521126,
+        "2023-11": 4.027281584930172,
+        "2023-12": 6.34162973065121,
+        "2024-01": 11.645653616456537,
+        "2024-02": 19.52802359882006,
+        "2024-03": 0.46044370029300963,
+        "2024-04": 0.1392757660167131,
+        "2024-05": 14.013015184381779,
+        "2024-06": 0.293470286133529,
+        "2024-07": 0.4198740377886634,
+        "2024-08": 0.21739130434782608,
+        "2024-09": 0.12804097311139565,
+        "2024-10": 3.8876889848812093,
+        "2024-11": 0.8075370121130552,
+        "2024-12": 0.20925974365681402
+      },
+      "vestas_wtg01": {
+        "2022-01": 4.203093476798924,
+        "2022-02": 1.004352192835621,
+        "2022-03": 7.627416520210896,
+        "2022-04": 0.21676300578034682,
+        "2022-05": 0.8801624915368991,
+        "2022-06": 1.3562386980108498,
+        "2022-07": 0.0,
+        "2022-08": 2.4881516587677726,
+        "2022-09": 0.05537098560354374,
+        "2022-10": 2.7369826435246996,
+        "2022-11": 13.222486144101346,
+        "2022-12": 66.57894736842105,
+        "2023-01": 2.07667731629393,
+        "2023-02": 5.710240679565833,
+        "2023-03": 0.0,
+        "2023-04": 0.0,
+        "2023-05": 0.0,
+        "2023-06": 0.0,
+        "2023-07": 0.047619047619047616,
+        "2023-08": 0.0,
+        "2023-09": 0.41562759767248547,
+        "2023-10": 0.0,
+        "2023-11": 1.20863309352518,
+        "2023-12": 1.437607820586544,
+        "2024-01": 22.015142690739662,
+        "2024-02": 23.26127819548872,
+        "2024-03": 0.273972602739726,
+        "2024-04": 0.10351966873706005,
+        "2024-05": 0.1841620626151013,
+        "2024-06": 23.03951367781155,
+        "2024-07": 13.172226004084411,
+        "2024-08": 9.489051094890511,
+        "2024-09": 0.8878127522195319,
+        "2024-10": 0.0,
+        "2024-11": 6.246351430239346,
+        "2024-12": 5.87746049348489
+      },
+      "vestas_wtg02": {
+        "2022-01": 2.640374331550802,
+        "2022-02": 0.06805035726437564,
+        "2022-03": 5.963791267305644,
+        "2022-04": 2.7989821882951653,
+        "2022-05": 1.4930555555555556,
+        "2022-06": 2.8323435358611238,
+        "2022-07": 0.0,
+        "2022-08": 3.750493485984998,
+        "2022-09": 1.9808743169398908,
+        "2022-10": 10.25089605734767,
+        "2022-11": 0.0,
+        "2022-12": 0.42283298097251587,
+        "2023-01": 2.1253699219800914,
+        "2023-02": 4.236078058067587,
+        "2023-03": 0.0,
+        "2023-04": 0.0,
+        "2023-05": 1.2012012012012012,
+        "2023-06": 0.0,
+        "2023-07": 4.654510556621881,
+        "2023-08": 1.7319277108433735,
+        "2023-09": 0.31185031185031187,
+        "2023-10": 1.5803336259877085,
+        "2023-11": 0.7439198855507868,
+        "2023-12": 2.682215743440233,
+        "2024-01": 18.800599700149924,
+        "2024-02": 28.233590733590734,
+        "2024-03": 1.266255989048597,
+        "2024-04": 0.0,
+        "2024-05": 4.622157006603081,
+        "2024-06": 0.0,
+        "2024-07": 13.963181660298714,
+        "2024-08": 5.141843971631205,
+        "2024-09": 1.7094017094017093,
+        "2024-10": 0.5925925925925926,
+        "2024-11": 1.3056379821958457,
+        "2024-12": 0.025
+      },
+      "vestas_wtg03": {
+        "2022-01": 6.0275729400448865,
+        "2022-02": 0.03309066843150232,
+        "2022-03": 10.608063450099142,
+        "2022-04": 1.0006901311249137,
+        "2022-05": 2.680692229385816,
+        "2022-06": 2.668416447944007,
+        "2022-07": 14.066496163682864,
+        "2022-08": 0.038328861632809505,
+        "2022-09": 0.18404907975460122,
+        "2022-10": 0.06635700066357,
+        "2022-11": 0.039525691699604744,
+        "2022-12": 1.8138170178714323,
+        "2023-01": 2.4157154234138574,
+        "2023-02": 6.517857142857143,
+        "2023-03": 0.0,
+        "2023-04": 1.4417744916820703,
+        "2023-05": 1.2612612612612613,
+        "2023-06": 2.8229665071770333,
+        "2023-07": 0.13374944271065536,
+        "2023-08": 7.800421644413212,
+        "2023-09": 0.2014098690835851,
+        "2023-10": 0.0,
+        "2023-11": 0.0,
+        "2023-12": 3.1189083820662766,
+        "2024-01": 20.023282887077997,
+        "2024-02": 32.04494382022472,
+        "2024-03": 0.8887425938117183,
+        "2024-04": 0.10946907498631636,
+        "2024-05": 1.338366506520247,
+        "2024-06": 0.0,
+        "2024-07": 7.7073170731707314,
+        "2024-08": 0.33585222502099077,
+        "2024-09": 0.08305647840531562,
+        "2024-10": 0.0,
+        "2024-11": 1.5780245470485097,
+        "2024-12": 0.0
+      },
+      "vestas_wtg04": {
+        "2022-01": 8.050032071840924,
+        "2022-02": 0.03352329869259135,
+        "2022-03": 12.100611828687967,
+        "2022-04": 4.1445270988310305,
+        "2022-05": 0.07204610951008646,
+        "2022-06": 3.616557734204793,
+        "2022-07": 100.0,
+        "2022-08": 100.0,
+        "2022-09": 8.657373440939105,
+        "2022-10": 0.12714558169103624,
+        "2022-11": 0.7739307535641547,
+        "2022-12": 0.5874499332443258,
+        "2023-01": 1.2910468706146505,
+        "2023-02": 7.6082004555808656,
+        "2023-03": 0.0,
+        "2023-04": 0.0,
+        "2023-05": 0.0,
+        "2023-06": 0.0,
+        "2023-07": 0.26833631484794274,
+        "2023-08": 0.0,
+        "2023-09": 0.0,
+        "2023-10": 0.0,
+        "2023-11": 0.23074704355350448,
+        "2023-12": 11.267201834862385,
+        "2024-01": 24.62032710280374,
+        "2024-02": 34.66838931955211,
+        "2024-03": 2.0006668889629875,
+        "2024-04": 0.0,
+        "2024-05": 0.2177858439201452,
+        "2024-06": 0.05927682276229994,
+        "2024-07": 0.35853976531942633,
+        "2024-08": 0.0,
+        "2024-09": 0.0,
+        "2024-10": 1.9820971867007673,
+        "2024-11": 0.7250418293363079,
+        "2024-12": 1.7179487179487178
+      },
+      "vestas_wtg05": {
+        "2022-01": 7.735849056603773,
+        "2022-02": null,
+        "2022-03": 100.0,
+        "2022-04": 62.37750319556881,
+        "2022-05": 4.263758056519584,
+        "2022-06": 10.152284263959391,
+        "2022-07": 0.0,
+        "2022-08": 0.7565643079661771,
+        "2022-09": 4.696132596685083,
+        "2022-10": 12.398523985239853,
+        "2022-11": 0.9778692743180648,
+        "2022-12": 30.316615298402915,
+        "2023-01": 1.7942583732057416,
+        "2023-02": 12.32876712328767,
+        "2023-03": 0.19083969465648856,
+        "2023-04": 0.0,
+        "2023-05": 0.0,
+        "2023-06": 0.06978367062107467,
+        "2023-07": 0.23228803716608595,
+        "2023-08": 4.477611940298507,
+        "2023-09": 0.0,
+        "2023-10": 2.3844282238442824,
+        "2023-11": 2.3883374689826304,
+        "2023-12": 8.974739970282318,
+        "2024-01": 26.77925211097708,
+        "2024-02": 40.02665482007996,
+        "2024-03": 1.401696790852084,
+        "2024-04": 0.0,
+        "2024-05": 0.0,
+        "2024-06": 0.0,
+        "2024-07": 0.4084663943557371,
+        "2024-08": 0.0,
+        "2024-09": 0.0,
+        "2024-10": 0.06765899864682003,
+        "2024-11": 0.0,
+        "2024-12": 0.02635740643120717
+      },
+      "vestas_wtg06": {
+        "2022-01": 41.86639469658338,
+        "2022-02": 0.0,
+        "2022-03": 17.238595074687122,
+        "2022-04": 3.3359497645211933,
+        "2022-05": 1.3496415014761705,
+        "2022-06": 0.0,
+        "2022-07": 0.0,
+        "2022-08": 15.136054421768707,
+        "2022-09": 0.1837109614206981,
+        "2022-10": 4.194078947368421,
+        "2022-11": 0.14184397163120568,
+        "2022-12": 1.0014306151645207,
+        "2023-01": 8.147713950762016,
+        "2023-02": 9.52109464082098,
+        "2023-03": 0.5958291956305859,
+        "2023-04": 0.8595988538681948,
+        "2023-05": 0.0,
+        "2023-06": 0.0,
+        "2023-07": 0.4456824512534819,
+        "2023-08": 3.278688524590164,
+        "2023-09": 0.0,
+        "2023-10": 0.17699115044247787,
+        "2023-11": 4.027909927053599,
+        "2023-12": 7.304075235109718,
+        "2024-01": 25.015499070055796,
+        "2024-02": 35.25821596244131,
+        "2024-03": 0.9009009009009009,
+        "2024-04": 5.170316301703163,
+        "2024-05": 0.0,
+        "2024-06": 0.0,
+        "2024-07": 2.2545959070412764,
+        "2024-08": 1.3623978201634876,
+        "2024-09": 1.4579759862778732,
+        "2024-10": 5.451586655817738,
+        "2024-11": 0.0,
+        "2024-12": 0.0
+      },
+      "vestas_wtg07": {
+        "2022-01": 9.723939019365472,
+        "2022-02": 37.46987951807229,
+        "2022-03": 19.63704048394602,
+        "2022-04": 2.0361990950226243,
+        "2022-05": 0.0,
+        "2022-06": 0.1078167115902965,
+        "2022-07": 0.18726591760299627,
+        "2022-08": 1.0676156583629892,
+        "2022-09": 0.317208564631245,
+        "2022-10": 2.8130671506352085,
+        "2022-11": 14.021927293710329,
+        "2022-12": 1.3513513513513513,
+        "2023-01": 2.178030303030303,
+        "2023-02": 8.846657929226737,
+        "2023-03": 0.11560693641618497,
+        "2023-04": 0.09107468123861566,
+        "2023-05": 0.445859872611465,
+        "2023-06": 1.5567765567765568,
+        "2023-07": 1.8946121965660154,
+        "2023-08": 0.0,
+        "2023-09": 0.0,
+        "2023-10": 0.0,
+        "2023-11": 1.1908699966920278,
+        "2023-12": 10.487144790257105,
+        "2024-01": 29.761092150170647,
+        "2024-02": 31.68831168831169,
+        "2024-03": 0.892458723784025,
+        "2024-04": 0.2751031636863824,
+        "2024-05": 0.8418254319893664,
+        "2024-06": 0.1998001998001998,
+        "2024-07": 0.5845816587504568,
+        "2024-08": 0.0,
+        "2024-09": 2.7938342967244703,
+        "2024-10": 0.18814675446848542,
+        "2024-11": 1.7857142857142858,
+        "2024-12": 4.0358744394618835
+      },
+      "vestas_wtg08": {
+        "2022-01": 6.358792184724689,
+        "2022-02": 0.03527336860670194,
+        "2022-03": 12.840746054519368,
+        "2022-04": 1.539039039039039,
+        "2022-05": 0.19342359767891681,
+        "2022-06": 4.13855150697256,
+        "2022-07": 0.22346368715083798,
+        "2022-08": 0.0,
+        "2022-09": 0.0,
+        "2022-10": 0.5797101449275363,
+        "2022-11": 3.0963802878325337,
+        "2022-12": 9.297752808988765,
+        "2023-01": 1.1904761904761905,
+        "2023-02": 12.461059190031152,
+        "2023-03": 0.0,
+        "2023-04": 0.7474429583005507,
+        "2023-05": 0.5660377358490566,
+        "2023-06": 0.23242300987797793,
+        "2023-07": 0.0,
+        "2023-08": 3.8629737609329444,
+        "2023-09": 0.0,
+        "2023-10": 0.0,
+        "2023-11": 2.800608828006088,
+        "2023-12": 1.6029593094944512,
+        "2024-01": 25.967837998808815,
+        "2024-02": 34.67073702573048,
+        "2024-03": 5.836018617973505,
+        "2024-04": 0.05485463521667581,
+        "2024-05": 0.11115227862171174,
+        "2024-06": 0.26024723487312945,
+        "2024-07": 0.5942555298778475,
+        "2024-08": 0.25996533795493937,
+        "2024-09": 1.1940298507462686,
+        "2024-10": 1.7964071856287425,
+        "2024-11": 11.042944785276074,
+        "2024-12": 2.4427873489328875
+      },
+      "vestas_wtg09": {
+        "2022-01": 8.739159439626418,
+        "2022-02": 0.10309278350515463,
+        "2022-03": 12.579885637403295,
+        "2022-04": 5.241521068859198,
+        "2022-05": 0.4198740377886634,
+        "2022-06": 1.4919011082693947,
+        "2022-07": 3.512396694214876,
+        "2022-08": 1.268931641424478,
+        "2022-09": 0.2986857825567503,
+        "2022-10": 0.4618937644341801,
+        "2022-11": 0.7763221737020863,
+        "2022-12": 0.3897550111358575,
+        "2023-01": 0.16992353440951571,
+        "2023-02": 15.583729529846805,
+        "2023-03": 4.032997250229148,
+        "2023-04": 1.9607843137254901,
+        "2023-05": 1.1143410852713178,
+        "2023-06": 0.2247191011235955,
+        "2023-07": 0.41899441340782123,
+        "2023-08": 1.0541110330288124,
+        "2023-09": 0.2358490566037736,
+        "2023-10": 0.0,
+        "2023-11": 1.0091743119266054,
+        "2023-12": 3.2615384615384615,
+        "2024-01": 26.82852807283763,
+        "2024-02": 36.31578947368421,
+        "2024-03": 6.105610561056106,
+        "2024-04": 1.8230563002680966,
+        "2024-05": 0.07339449541284404,
+        "2024-06": 0.7498295841854125,
+        "2024-07": 0.6030150753768844,
+        "2024-08": 0.4428697962798937,
+        "2024-09": 0.28328611898017,
+        "2024-10": 4.8102981029810294,
+        "2024-11": 2.3576768257619323,
+        "2024-12": 0.17627801561319567
+      },
+      "vestas_wtg10": {
+        "2022-01": 7.786357786357787,
+        "2022-02": 0.10026737967914438,
+        "2022-03": 13.002594033722438,
+        "2022-04": 7.849604221635884,
+        "2022-05": 9.56320317670417,
+        "2022-06": 0.0,
+        "2022-07": 10.311750599520384,
+        "2022-08": 4.367469879518072,
+        "2022-09": 0.1040582726326743,
+        "2022-10": 0.639386189258312,
+        "2022-11": 0.15606710885680844,
+        "2022-12": 0.3186404673393521,
+        "2023-01": 0.9176717357105402,
+        "2023-02": 9.567496723460026,
+        "2023-03": 0.0,
+        "2023-04": 0.034722222222222224,
+        "2023-05": 0.12335526315789473,
+        "2023-06": 0.0,
+        "2023-07": 0.04068348250610252,
+        "2023-08": 0.0,
+        "2023-09": 0.0,
+        "2023-10": 0.0,
+        "2023-11": 5.002826455624647,
+        "2023-12": 1.7955801104972375,
+        "2024-01": 26.79645004294303,
+        "2024-02": 35.0098231827112,
+        "2024-03": 3.3781670315921177,
+        "2024-04": 3.1818181818181817,
+        "2024-05": 2.5518883974140865,
+        "2024-06": 0.5246589716684156,
+        "2024-07": 8.671824629271438,
+        "2024-08": 1.4992503748125936,
+        "2024-09": 0.8933889219773675,
+        "2024-10": 4.868708971553611,
+        "2024-11": 0.9081196581196581,
+        "2024-12": 0.0
+      },
+      "vestas_wtg11": {
+        "2022-01": 4.953361209392088,
+        "2022-02": 0.066006600660066,
+        "2022-03": 11.776061776061775,
+        "2022-04": 3.180574555403557,
+        "2022-05": 14.609323703217335,
+        "2022-06": 12.425328554360812,
+        "2022-07": 8.849557522123893,
+        "2022-08": 1.5861027190332326,
+        "2022-09": 1.0515773660490737,
+        "2022-10": 0.18315018315018314,
+        "2022-11": 0.8092485549132948,
+        "2022-12": 0.18612071257644244,
+        "2023-01": 0.7876082961407194,
+        "2023-02": 7.349665924276169,
+        "2023-03": 3.7771842808088514,
+        "2023-04": 5.311942959001782,
+        "2023-05": 3.6222509702457955,
+        "2023-06": 0.0,
+        "2023-07": 10.36761668731929,
+        "2023-08": 5.324675324675325,
+        "2023-09": 1.0737294201861132,
+        "2023-10": 0.0,
+        "2023-11": 0.5057600449564484,
+        "2023-12": 1.4643762320473106,
+        "2024-01": 29.544811987560077,
+        "2024-02": 34.29910524073285,
+        "2024-03": 8.238276299112801,
+        "2024-04": 1.4371812702828002,
+        "2024-05": 0.5305978068623983,
+        "2024-06": 0.0,
+        "2024-07": 0.2571520411443266,
+        "2024-08": 0.44609665427509293,
+        "2024-09": 2.4096385542168677,
+        "2024-10": 7.122008172796264,
+        "2024-11": 0.8903728436282693,
+        "2024-12": 4.501525940996948
+      },
+      "vestas_wtg12": {
+        "2022-01": 2.642559109874826,
+        "2022-02": 65.99583622484386,
+        "2022-03": 11.118980169971671,
+        "2022-04": 0.8403361344537815,
+        "2022-05": 0.0,
+        "2022-06": 2.402135231316726,
+        "2022-07": 0.0,
+        "2022-08": 0.0,
+        "2022-09": 1.4800514800514801,
+        "2022-10": 0.5154639175257731,
+        "2022-11": 2.0390455531453364,
+        "2022-12": 0.11261261261261261,
+        "2023-01": 16.1962181419567,
+        "2023-02": 6.275933609958506,
+        "2023-03": 0.9970918155380141,
+        "2023-04": 0.0,
+        "2023-05": 0.780107264748903,
+        "2023-06": 0.1652892561983471,
+        "2023-07": 0.04568296025582458,
+        "2023-08": 0.684931506849315,
+        "2023-09": 8.587570621468927,
+        "2023-10": 0.0,
+        "2023-11": 2.401874633860574,
+        "2023-12": 1.6676961087090796,
+        "2024-01": 11.332357247437775,
+        "2024-02": 29.682610639248995,
+        "2024-03": 0.34782608695652173,
+        "2024-04": 4.470588235294118,
+        "2024-05": 0.0392618767177071,
+        "2024-06": 0.0,
+        "2024-07": 1.2296444001329345,
+        "2024-08": 4.75266731328807,
+        "2024-09": 0.0,
+        "2024-10": 0.0,
+        "2024-11": 0.0,
+        "2024-12": 1.2088477366255144
+      }
+    }
+  },
+  "C2_D2": {
+    "rep_group": "kpx_group_1",
+    "n_train": 26304,
+    "n_test": 8760,
+    "n_features": 67,
+    "n_ldaps_features": 29,
+    "n_gfs_features": 38,
+    "split": "StratifiedGroupKFold(5, shuffle, seed=42), group=day block",
+    "n_estimators": 400,
+    "warnings": [],
+    "auc_all": 0.70947099734471,
+    "fold_auc_all": [
+      0.6957702829729712,
+      0.7082416790030789,
+      0.6949388782899995,
+      0.7346896836515844,
+      0.7143133440017236
+    ],
+    "fold_auc_std_all": 0.01455858516858839,
+    "auc_ldaps_only": 0.6475997712728727,
+    "auc_gfs_only": 0.7078252548009087,
+    "auc_ref_2024_vs_2022_23": 0.7368277913973933,
+    "auc_excess_over_ref": -0.02735679405268332,
+    "gain_share_by_source": {
+      "LDAPS": 0.2503931722639185,
+      "GFS": 0.7496068277360814
+    },
+    "mean_oof_p_test_by_train_year": {
+      "2022": 0.18065513891441443,
+      "2023": 0.19136706625710123,
+      "2024": 0.17360601146631086
+    },
+    "most_2025_like_train_year": 2023,
+    "top_features": [
+      {
+        "rank": 1,
+        "feature": "gfs_surface_0_tp_mean",
+        "source": "GFS",
+        "gain_share": 0.06722684072293157,
+        "train_mean": 2.3261655388280618,
+        "test_mean": 1.8469320776255709,
+        "train_p90": 6.375,
+        "test_p90": 5.112500000000004,
+        "smd": -0.08360694255504954,
+        "ks": 0.02758776205712765
+      },
+      {
+        "rank": 2,
+        "feature": "gfs_isobaricInhPa_500_gh_mean",
+        "source": "GFS",
+        "gain_share": 0.06188125394368769,
+        "train_mean": 5662.886422573247,
+        "test_mean": 5653.418149372146,
+        "train_p90": 5858.652401111111,
+        "test_p90": 5883.123084444444,
+        "smd": -0.05552417634662641,
+        "ks": 0.06774843348998433
+      },
+      {
+        "rank": 3,
+        "feature": "gfs_isobaricInhPa_850_t_mean",
+        "source": "GFS",
+        "gain_share": 0.05351336162504923,
+        "train_mean": 279.1217123456931,
+        "test_mean": 279.0057380210553,
+        "train_p90": 291.797996,
+        "test_p90": 292.80376711111114,
+        "smd": -0.01112167495706869,
+        "ks": 0.04655711512182115
+      },
+      {
+        "rank": 4,
+        "feature": "gfs_isobaricInhPa_500_t_mean",
+        "source": "GFS",
+        "gain_share": 0.0530894917208476,
+        "train_mean": 257.2519832848405,
+        "test_mean": 257.00906000481984,
+        "train_p90": 269.40950266666664,
+        "test_p90": 269.55121333333335,
+        "smd": -0.025648627040769676,
+        "ks": 0.06862897043628968
+      },
+      {
+        "rank": 5,
+        "feature": "gfs_isobaricInhPa_500_u_mean",
+        "source": "GFS",
+        "gain_share": 0.05128053242740732,
+        "train_mean": 17.260607034472297,
+        "test_mean": 18.14101117340522,
+        "train_p90": 32.45681080000001,
+        "test_p90": 32.69231102222223,
+        "smd": 0.07863416769524734,
+        "ks": 0.04707008465820084
+      },
+      {
+        "rank": 6,
+        "feature": "gfs_isobaricInhPa_700_t_mean",
+        "source": "GFS",
+        "gain_share": 0.04753569661595352,
+        "train_mean": 272.1421482950206,
+        "test_mean": 271.85545505530183,
+        "train_p90": 284.00632766666666,
+        "test_p90": 284.40139100000005,
+        "smd": -0.0299045407267233,
+        "ks": 0.04485895160483952
+      },
+      {
+        "rank": 7,
+        "feature": "ldaps_surface_0_sp_mean",
+        "source": "LDAPS",
+        "gain_share": 0.04215128344680723,
+        "train_mean": 90673.49186373746,
+        "test_mean": 90614.3700779091,
+        "train_p90": 91325.737425,
+        "test_p90": 91289.30115,
+        "smd": -0.10795219170197538,
+        "ks": 0.043957599822123536
+      },
+      {
+        "rank": 8,
+        "feature": "gfs_isobaricInhPa_700_u_mean",
+        "source": "GFS",
+        "gain_share": 0.034457016579630156,
+        "train_mean": 9.16016341392022,
+        "test_mean": 10.107407519680525,
+        "train_p90": 19.935963588888892,
+        "test_p90": 21.040762444444447,
+        "smd": 0.12205485061528686,
+        "ks": 0.057076479852014805
+      },
+      {
+        "rank": 9,
+        "feature": "gfs_surface_0_sp_mean",
+        "source": "GFS",
+        "gain_share": 0.030760138819955974,
+        "train_mean": 95444.0770418652,
+        "test_mean": 95381.73453096145,
+        "train_p90": 96240.46392222222,
+        "test_p90": 96189.82582222222,
+        "smd": -0.10023518594646622,
+        "ks": 0.04872106539346066
+      },
+      {
+        "rank": 10,
+        "feature": "ldaps_heightAboveGround_5_XBLWS_mean",
+        "source": "LDAPS",
+        "gain_share": 0.030420304809658596,
+        "train_mean": 0.0249017757050547,
+        "test_mean": 0.028033779126922377,
+        "train_p90": 0.10726217053125,
+        "test_p90": 0.11941677963125008,
+        "smd": 0.037384295872219094,
+        "ks": 0.0423888861113888
+      },
+      {
+        "rank": 11,
+        "feature": "gfs_meanSea_0_prmsl_mean",
+        "source": "GFS",
+        "gain_share": 0.0290147424598826,
+        "train_mean": 101635.37755867295,
+        "test_mean": 101572.39023975139,
+        "train_p90": 102660.91377777778,
+        "test_p90": 102614.34968888888,
+        "smd": -0.08024063557455308,
+        "ks": 0.05319676365696757
+      },
+      {
+        "rank": 12,
+        "feature": "gfs_isobaricInhPa_700_v_mean",
+        "source": "GFS",
+        "gain_share": 0.027872348340549497,
+        "train_mean": -1.2562164671362082,
+        "test_mean": -1.3903913684245564,
+        "train_p90": 6.741150107777779,
+        "test_p90": 6.292994644444451,
+        "smd": -0.020799253188288642,
+        "ks": 0.018980601939806108
+      },
+      {
+        "rank": 13,
+        "feature": "gfs_isobaricInhPa_500_v_mean",
+        "source": "GFS",
+        "gain_share": 0.02754333651175058,
+        "train_mean": -0.8885161632829283,
+        "test_mean": -0.6780420952347777,
+        "train_p90": 9.09387437777778,
+        "test_p90": 9.179353062222223,
+        "smd": 0.02553799915273486,
+        "ks": 0.013687693730626949
+      },
+      {
+        "rank": 14,
+        "feature": "ldaps_meanSea_0_prmsl_mean",
+        "source": "LDAPS",
+        "gain_share": 0.02665044783657529,
+        "train_mean": 101454.27011576662,
+        "test_mean": 101398.86636421576,
+        "train_p90": 102426.529725,
+        "test_p90": 102442.63827499999,
+        "smd": -0.07177143316606771,
+        "ks": 0.05906042892484764
+      },
+      {
+        "rank": 15,
+        "feature": "gfs_heightAboveGround_2_2d_mean",
+        "source": "GFS",
+        "gain_share": 0.023246491235421347,
+        "train_mean": 277.6538833734202,
+        "test_mean": 277.70848451598175,
+        "train_p90": 293.0231773333333,
+        "test_p90": 292.90120811111115,
+        "smd": 0.004632098500121381,
+        "ks": 0.05670203812952035
+      }
+    ],
+    "wind_by_year": [
+      {
+        "year": 2022,
+        "n_hours": 8760,
+        "ldaps_ws10_mean_p50": 4.4469075202941895,
+        "ldaps_ws10_mean_p90": 8.575869941711426,
+        "gfs_ws100_mean_p50": 3.205266833305359,
+        "gfs_ws100_mean_p90": 7.273128414154054
+      },
+      {
+        "year": 2023,
+        "n_hours": 8760,
+        "ldaps_ws10_mean_p50": 4.246339797973633,
+        "ldaps_ws10_mean_p90": 8.243012142181398,
+        "gfs_ws100_mean_p50": 3.132712960243225,
+        "gfs_ws100_mean_p90": 6.877716684341432
+      },
+      {
+        "year": 2024,
+        "n_hours": 8784,
+        "ldaps_ws10_mean_p50": 4.244969606399536,
+        "ldaps_ws10_mean_p90": 8.317351150512694,
+        "gfs_ws100_mean_p50": 3.1432862281799316,
+        "gfs_ws100_mean_p90": 7.071548271179199
+      },
+      {
+        "year": 2025,
+        "n_hours": 8760,
+        "ldaps_ws10_mean_p50": 4.693363666534424,
+        "ldaps_ws10_mean_p90": 8.639133644104005,
+        "gfs_ws100_mean_p50": 3.3850367069244385,
+        "gfs_ws100_mean_p90": 7.7383954524993905
+      }
+    ],
+    "verdict": "moderate shift: check extrapolation of top features in E017 (0.60 < AUC <= 0.75)"
+  },
+  "C2_D3": {
+    "period": "UNISON 2023-01-01 00:10 .. 2025-01-01 00:00 (10-min records)",
+    "stop_def": "power <= 1.0 kWh/10m",
+    "bins": "1 m/s, [14, 26)",
+    "n_excluded": {
+      "I026": 12030,
+      "I027": 4032,
+      "maint_turbine_days_rows": 12456
+    },
+    "curves": {
+      "all": [
+        {
+          "bin": "[14,15)",
+          "v_mid": 14.5,
+          "n": 6827,
+          "n_stop": 777,
+          "p_stop": 0.11381280210927201,
+          "ci_lo": 0.1064954323874923,
+          "ci_hi": 0.12156454780587071
+        },
+        {
+          "bin": "[15,16)",
+          "v_mid": 15.5,
+          "n": 4612,
+          "n_stop": 504,
+          "p_stop": 0.10928013876843018,
+          "ci_lo": 0.10059884139790992,
+          "ci_hi": 0.11861180049240105
+        },
+        {
+          "bin": "[16,17)",
+          "v_mid": 16.5,
+          "n": 2913,
+          "n_stop": 387,
+          "p_stop": 0.13285272914521112,
+          "ci_lo": 0.12100904154537928,
+          "ci_hi": 0.1456635127681632
+        },
+        {
+          "bin": "[17,18)",
+          "v_mid": 17.5,
+          "n": 1897,
+          "n_stop": 288,
+          "p_stop": 0.1518186610437533,
+          "ci_lo": 0.1363749277251658,
+          "ci_hi": 0.1686697430143635
+        },
+        {
+          "bin": "[18,19)",
+          "v_mid": 18.5,
+          "n": 1195,
+          "n_stop": 226,
+          "p_stop": 0.1891213389121339,
+          "ci_lo": 0.1679273148398559,
+          "ci_hi": 0.2123077387318586
+        },
+        {
+          "bin": "[19,20)",
+          "v_mid": 19.5,
+          "n": 703,
+          "n_stop": 143,
+          "p_stop": 0.2034139402560455,
+          "ci_lo": 0.1753063534089298,
+          "ci_hi": 0.2347453470003274
+        },
+        {
+          "bin": "[20,21)",
+          "v_mid": 20.5,
+          "n": 378,
+          "n_stop": 139,
+          "p_stop": 0.36772486772486773,
+          "ci_lo": 0.3206725891124035,
+          "ci_hi": 0.417438711489731
+        },
+        {
+          "bin": "[21,22)",
+          "v_mid": 21.5,
+          "n": 220,
+          "n_stop": 131,
+          "p_stop": 0.5954545454545455,
+          "ci_lo": 0.5294980414851153,
+          "ci_hi": 0.6581346416265136
+        },
+        {
+          "bin": "[22,23)",
+          "v_mid": 22.5,
+          "n": 126,
+          "n_stop": 120,
+          "p_stop": 0.9523809523809523,
+          "ci_lo": 0.8999970658645753,
+          "ci_hi": 0.9779958116107486
+        },
+        {
+          "bin": "[23,24)",
+          "v_mid": 23.5,
+          "n": 65,
+          "n_stop": 65,
+          "p_stop": 1.0,
+          "ci_lo": 0.9441965323292892,
+          "ci_hi": 0.9999999999999999
+        },
+        {
+          "bin": "[24,25)",
+          "v_mid": 24.5,
+          "n": 32,
+          "n_stop": 32,
+          "p_stop": 1.0,
+          "ci_lo": 0.8928172849426366,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[25,26)",
+          "v_mid": 25.5,
+          "n": 11,
+          "n_stop": 11,
+          "p_stop": 1.0,
+          "ci_lo": 0.7411599827511859,
+          "ci_hi": 1.0
+        }
+      ],
+      "excl_I026": [
+        {
+          "bin": "[14,15)",
+          "v_mid": 14.5,
+          "n": 6737,
+          "n_stop": 728,
+          "p_stop": 0.10805996734451537,
+          "ci_lo": 0.1008685855079465,
+          "ci_hi": 0.1156980817758538
+        },
+        {
+          "bin": "[15,16)",
+          "v_mid": 15.5,
+          "n": 4567,
+          "n_stop": 476,
+          "p_stop": 0.10422596890737902,
+          "ci_lo": 0.09569416319477489,
+          "ci_hi": 0.11342303745378837
+        },
+        {
+          "bin": "[16,17)",
+          "v_mid": 16.5,
+          "n": 2897,
+          "n_stop": 376,
+          "p_stop": 0.1297894373489817,
+          "ci_lo": 0.1180399014756513,
+          "ci_hi": 0.14251951686694286
+        },
+        {
+          "bin": "[17,18)",
+          "v_mid": 17.5,
+          "n": 1893,
+          "n_stop": 284,
+          "p_stop": 0.15002641310089804,
+          "ci_lo": 0.13464916217125272,
+          "ci_hi": 0.16682123999622395
+        },
+        {
+          "bin": "[18,19)",
+          "v_mid": 18.5,
+          "n": 1195,
+          "n_stop": 226,
+          "p_stop": 0.1891213389121339,
+          "ci_lo": 0.1679273148398559,
+          "ci_hi": 0.2123077387318586
+        },
+        {
+          "bin": "[19,20)",
+          "v_mid": 19.5,
+          "n": 703,
+          "n_stop": 143,
+          "p_stop": 0.2034139402560455,
+          "ci_lo": 0.1753063534089298,
+          "ci_hi": 0.2347453470003274
+        },
+        {
+          "bin": "[20,21)",
+          "v_mid": 20.5,
+          "n": 378,
+          "n_stop": 139,
+          "p_stop": 0.36772486772486773,
+          "ci_lo": 0.3206725891124035,
+          "ci_hi": 0.417438711489731
+        },
+        {
+          "bin": "[21,22)",
+          "v_mid": 21.5,
+          "n": 220,
+          "n_stop": 131,
+          "p_stop": 0.5954545454545455,
+          "ci_lo": 0.5294980414851153,
+          "ci_hi": 0.6581346416265136
+        },
+        {
+          "bin": "[22,23)",
+          "v_mid": 22.5,
+          "n": 126,
+          "n_stop": 120,
+          "p_stop": 0.9523809523809523,
+          "ci_lo": 0.8999970658645753,
+          "ci_hi": 0.9779958116107486
+        },
+        {
+          "bin": "[23,24)",
+          "v_mid": 23.5,
+          "n": 65,
+          "n_stop": 65,
+          "p_stop": 1.0,
+          "ci_lo": 0.9441965323292892,
+          "ci_hi": 0.9999999999999999
+        },
+        {
+          "bin": "[24,25)",
+          "v_mid": 24.5,
+          "n": 32,
+          "n_stop": 32,
+          "p_stop": 1.0,
+          "ci_lo": 0.8928172849426366,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[25,26)",
+          "v_mid": 25.5,
+          "n": 11,
+          "n_stop": 11,
+          "p_stop": 1.0,
+          "ci_lo": 0.7411599827511859,
+          "ci_hi": 1.0
+        }
+      ],
+      "excl_I026_I027_maint": [
+        {
+          "bin": "[14,15)",
+          "v_mid": 14.5,
+          "n": 6473,
+          "n_stop": 567,
+          "p_stop": 0.08759462382202997,
+          "ci_lo": 0.08094983975966741,
+          "ci_hi": 0.09472862673239563
+        },
+        {
+          "bin": "[15,16)",
+          "v_mid": 15.5,
+          "n": 4430,
+          "n_stop": 403,
+          "p_stop": 0.0909706546275395,
+          "ci_lo": 0.08285304952476806,
+          "ci_hi": 0.09979704785354156
+        },
+        {
+          "bin": "[16,17)",
+          "v_mid": 16.5,
+          "n": 2794,
+          "n_stop": 331,
+          "p_stop": 0.11846814602720114,
+          "ci_lo": 0.10700586720112507,
+          "ci_hi": 0.13097815591154863
+        },
+        {
+          "bin": "[17,18)",
+          "v_mid": 17.5,
+          "n": 1808,
+          "n_stop": 262,
+          "p_stop": 0.14491150442477876,
+          "ci_lo": 0.12943803644943006,
+          "ci_hi": 0.16189074196033823
+        },
+        {
+          "bin": "[18,19)",
+          "v_mid": 18.5,
+          "n": 1129,
+          "n_stop": 208,
+          "p_stop": 0.18423383525243578,
+          "ci_lo": 0.16270366973805425,
+          "ci_hi": 0.2079056016728826
+        },
+        {
+          "bin": "[19,20)",
+          "v_mid": 19.5,
+          "n": 648,
+          "n_stop": 122,
+          "p_stop": 0.1882716049382716,
+          "ci_lo": 0.16004142130134036,
+          "ci_hi": 0.2201761039379202
+        },
+        {
+          "bin": "[20,21)",
+          "v_mid": 20.5,
+          "n": 357,
+          "n_stop": 128,
+          "p_stop": 0.3585434173669468,
+          "ci_lo": 0.3105439102488004,
+          "ci_hi": 0.4095548810213859
+        },
+        {
+          "bin": "[21,22)",
+          "v_mid": 21.5,
+          "n": 209,
+          "n_stop": 122,
+          "p_stop": 0.583732057416268,
+          "ci_lo": 0.5159786637605305,
+          "ci_hi": 0.6484628739839707
+        },
+        {
+          "bin": "[22,23)",
+          "v_mid": 22.5,
+          "n": 126,
+          "n_stop": 120,
+          "p_stop": 0.9523809523809523,
+          "ci_lo": 0.8999970658645753,
+          "ci_hi": 0.9779958116107486
+        },
+        {
+          "bin": "[23,24)",
+          "v_mid": 23.5,
+          "n": 55,
+          "n_stop": 55,
+          "p_stop": 1.0,
+          "ci_lo": 0.9347128562105721,
+          "ci_hi": 0.9999999999999999
+        },
+        {
+          "bin": "[24,25)",
+          "v_mid": 24.5,
+          "n": 29,
+          "n_stop": 29,
+          "p_stop": 1.0,
+          "ci_lo": 0.8830264055344442,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[25,26)",
+          "v_mid": 25.5,
+          "n": 6,
+          "n_stop": 6,
+          "p_stop": 1.0,
+          "ci_lo": 0.6096569663469354,
+          "ci_hi": 0.9999999999999999
+        }
+      ]
+    },
+    "logistic": {
+      "all": {
+        "b0": -6.758238409359796,
+        "b1": 0.3054075685969118,
+        "v50": 22.128588497030893,
+        "n": 18979,
+        "p_at_20": 0.3429699239105121,
+        "p_at_22": 0.49018328658912286
+      },
+      "excl_I026": {
+        "b0": -7.004823529213155,
+        "b1": 0.31806720989136833,
+        "v50": 22.023092325692925,
+        "n": 18824,
+        "p_at_20": 0.34446045583038154,
+        "p_at_22": 0.4981637803542194
+      },
+      "excl_I026_I027_maint": {
+        "b0": -7.746734579501634,
+        "b1": 0.354623866285811,
+        "v50": 21.8449329444119,
+        "n": 18064,
+        "p_at_20": 0.3420308172039804,
+        "p_at_22": 0.5137441563977927
+      }
+    },
+    "ge20_main": {
+      "n": 782,
+      "n_stop": 460,
+      "p_stop": 0.5882352941176471,
+      "ci_lo": 0.55339093491368,
+      "ci_hi": 0.622216973855721,
+      "e017c_trigger": true
+    },
+    "i018_split": {
+      "2023Q1-Q3": [
+        {
+          "bin": "[14,15)",
+          "v_mid": 14.5,
+          "n": 1899,
+          "n_stop": 346,
+          "p_stop": 0.18220115850447605,
+          "ci_lo": 0.16548672009408588,
+          "ci_hi": 0.2001987894091749
+        },
+        {
+          "bin": "[15,16)",
+          "v_mid": 15.5,
+          "n": 1104,
+          "n_stop": 232,
+          "p_stop": 0.21014492753623187,
+          "ci_lo": 0.18713788302209708,
+          "ci_hi": 0.23516220031111587
+        },
+        {
+          "bin": "[16,17)",
+          "v_mid": 16.5,
+          "n": 648,
+          "n_stop": 174,
+          "p_stop": 0.26851851851851855,
+          "ci_lo": 0.23583230931111399,
+          "ci_hi": 0.303933179727941
+        },
+        {
+          "bin": "[17,18)",
+          "v_mid": 17.5,
+          "n": 486,
+          "n_stop": 140,
+          "p_stop": 0.2880658436213992,
+          "ci_lo": 0.24958893134709936,
+          "ci_hi": 0.329866958066948
+        },
+        {
+          "bin": "[18,19)",
+          "v_mid": 18.5,
+          "n": 294,
+          "n_stop": 124,
+          "p_stop": 0.4217687074829932,
+          "ci_lo": 0.3666830694153332,
+          "ci_hi": 0.47887242048265305
+        },
+        {
+          "bin": "[19,20)",
+          "v_mid": 19.5,
+          "n": 163,
+          "n_stop": 64,
+          "p_stop": 0.39263803680981596,
+          "ci_lo": 0.3209679017640399,
+          "ci_hi": 0.4692522831298954
+        },
+        {
+          "bin": "[20,21)",
+          "v_mid": 20.5,
+          "n": 80,
+          "n_stop": 47,
+          "p_stop": 0.5875,
+          "ci_lo": 0.4780384112688303,
+          "ci_hi": 0.6889431348848691
+        },
+        {
+          "bin": "[21,22)",
+          "v_mid": 21.5,
+          "n": 42,
+          "n_stop": 29,
+          "p_stop": 0.6904761904761905,
+          "ci_lo": 0.5397372223365942,
+          "ci_hi": 0.8092907348027727
+        },
+        {
+          "bin": "[22,23)",
+          "v_mid": 22.5,
+          "n": 10,
+          "n_stop": 9,
+          "p_stop": 0.9,
+          "ci_lo": 0.5958436145024278,
+          "ci_hi": 0.9821242504842788
+        },
+        {
+          "bin": "[23,24)",
+          "v_mid": 23.5,
+          "n": 2,
+          "n_stop": 2,
+          "p_stop": 1.0,
+          "ci_lo": 0.34237195288961925,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[24,25)",
+          "v_mid": 24.5,
+          "n": 1,
+          "n_stop": 1,
+          "p_stop": 1.0,
+          "ci_lo": 0.20654329147389294,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[25,26)",
+          "v_mid": 25.5,
+          "n": 0,
+          "n_stop": 0,
+          "p_stop": null,
+          "ci_lo": null,
+          "ci_hi": null
+        }
+      ],
+      "2023Q4-2024": [
+        {
+          "bin": "[14,15)",
+          "v_mid": 14.5,
+          "n": 4574,
+          "n_stop": 221,
+          "p_stop": 0.048316571928290336,
+          "ci_lo": 0.04247222247950073,
+          "ci_hi": 0.054919002240900246
+        },
+        {
+          "bin": "[15,16)",
+          "v_mid": 15.5,
+          "n": 3326,
+          "n_stop": 171,
+          "p_stop": 0.05141310883944678,
+          "ci_lo": 0.04441179564857521,
+          "ci_hi": 0.05944948111606127
+        },
+        {
+          "bin": "[16,17)",
+          "v_mid": 16.5,
+          "n": 2146,
+          "n_stop": 157,
+          "p_stop": 0.07315936626281454,
+          "ci_lo": 0.06288816179103557,
+          "ci_hi": 0.08495603286963152
+        },
+        {
+          "bin": "[17,18)",
+          "v_mid": 17.5,
+          "n": 1322,
+          "n_stop": 122,
+          "p_stop": 0.09228441754916793,
+          "ci_lo": 0.07784169014372329,
+          "ci_hi": 0.10908984074201751
+        },
+        {
+          "bin": "[18,19)",
+          "v_mid": 18.5,
+          "n": 835,
+          "n_stop": 84,
+          "p_stop": 0.10059880239520957,
+          "ci_lo": 0.08199005597411788,
+          "ci_hi": 0.12286578331663736
+        },
+        {
+          "bin": "[19,20)",
+          "v_mid": 19.5,
+          "n": 485,
+          "n_stop": 58,
+          "p_stop": 0.11958762886597939,
+          "ci_lo": 0.09365760728436318,
+          "ci_hi": 0.15149665127301004
+        },
+        {
+          "bin": "[20,21)",
+          "v_mid": 20.5,
+          "n": 277,
+          "n_stop": 81,
+          "p_stop": 0.2924187725631769,
+          "ci_lo": 0.24198197954145884,
+          "ci_hi": 0.3485345251359109
+        },
+        {
+          "bin": "[21,22)",
+          "v_mid": 21.5,
+          "n": 167,
+          "n_stop": 93,
+          "p_stop": 0.5568862275449101,
+          "ci_lo": 0.4811057151490509,
+          "ci_hi": 0.6301084153671699
+        },
+        {
+          "bin": "[22,23)",
+          "v_mid": 22.5,
+          "n": 116,
+          "n_stop": 111,
+          "p_stop": 0.9568965517241379,
+          "ci_lo": 0.9030501672966321,
+          "ci_hi": 0.9814507071910249
+        },
+        {
+          "bin": "[23,24)",
+          "v_mid": 23.5,
+          "n": 53,
+          "n_stop": 53,
+          "p_stop": 1.0,
+          "ci_lo": 0.9324156955469234,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[24,25)",
+          "v_mid": 24.5,
+          "n": 28,
+          "n_stop": 28,
+          "p_stop": 1.0,
+          "ci_lo": 0.8793527963418923,
+          "ci_hi": 1.0
+        },
+        {
+          "bin": "[25,26)",
+          "v_mid": 25.5,
+          "n": 6,
+          "n_stop": 6,
+          "p_stop": 1.0,
+          "ci_lo": 0.6096569663469354,
+          "ci_hi": 0.9999999999999999
+        }
+      ]
+    },
+    "curve_by_site_ref_ws": [
+      {
+        "bin": "[14,15)",
+        "v_mid": 14.5,
+        "n": 6546,
+        "n_stop": 604,
+        "p_stop": 0.09227008860372747,
+        "ci_lo": 0.085496257458901,
+        "ci_hi": 0.09952220161345275
+      },
+      {
+        "bin": "[15,16)",
+        "v_mid": 15.5,
+        "n": 4532,
+        "n_stop": 500,
+        "p_stop": 0.11032656663724624,
+        "ci_lo": 0.10153298564434134,
+        "ci_hi": 0.11978021012510527
+      },
+      {
+        "bin": "[16,17)",
+        "v_mid": 16.5,
+        "n": 2602,
+        "n_stop": 329,
+        "p_stop": 0.1264411990776326,
+        "ci_lo": 0.11421939180299262,
+        "ci_hi": 0.13976442670692757
+      },
+      {
+        "bin": "[17,18)",
+        "v_mid": 17.5,
+        "n": 1385,
+        "n_stop": 218,
+        "p_stop": 0.15740072202166064,
+        "ci_lo": 0.13917163835642768,
+        "ci_hi": 0.1775250965340018
+      },
+      {
+        "bin": "[18,19)",
+        "v_mid": 18.5,
+        "n": 802,
+        "n_stop": 255,
+        "p_stop": 0.3179551122194514,
+        "ci_lo": 0.28665831048166807,
+        "ci_hi": 0.35098759908666405
+      },
+      {
+        "bin": "[19,20)",
+        "v_mid": 19.5,
+        "n": 528,
+        "n_stop": 183,
+        "p_stop": 0.3465909090909091,
+        "ci_lo": 0.30723872085261983,
+        "ci_hi": 0.3881593074324937
+      },
+      {
+        "bin": "[20,21)",
+        "v_mid": 20.5,
+        "n": 317,
+        "n_stop": 161,
+        "p_stop": 0.5078864353312302,
+        "ci_lo": 0.4530869649199128,
+        "ci_hi": 0.5624970491231537
+      },
+      {
+        "bin": "[21,22)",
+        "v_mid": 21.5,
+        "n": 122,
+        "n_stop": 85,
+        "p_stop": 0.6967213114754098,
+        "ci_lo": 0.610177150456982,
+        "ci_hi": 0.771254744878106
+      },
+      {
+        "bin": "[22,23)",
+        "v_mid": 22.5,
+        "n": 69,
+        "n_stop": 55,
+        "p_stop": 0.7971014492753623,
+        "ci_lo": 0.6877573759423549,
+        "ci_hi": 0.875107800001062
+      },
+      {
+        "bin": "[23,24)",
+        "v_mid": 23.5,
+        "n": 25,
+        "n_stop": 23,
+        "p_stop": 0.92,
+        "ci_lo": 0.7503348787704218,
+        "ci_hi": 0.977780066308908
+      },
+      {
+        "bin": "[24,25)",
+        "v_mid": 24.5,
+        "n": 24,
+        "n_stop": 24,
+        "p_stop": 1.0,
+        "ci_lo": 0.8620194241710247,
+        "ci_hi": 1.0
+      },
+      {
+        "bin": "[25,26)",
+        "v_mid": 25.5,
+        "n": 4,
+        "n_stop": 4,
+        "p_stop": 1.0,
+        "ci_lo": 0.5100999795960008,
+        "ci_hi": 1.0
+      }
+    ],
+    "per_turbine_ge20": {
+      "unison_wtg01": {
+        "n_ge20": 9,
+        "p_stop_ge20": 0.2222222222222222
+      },
+      "unison_wtg02": {
+        "n_ge20": 88,
+        "p_stop_ge20": 0.625
+      },
+      "unison_wtg03": {
+        "n_ge20": 144,
+        "p_stop_ge20": 0.7708333333333334
+      },
+      "unison_wtg04": {
+        "n_ge20": 237,
+        "p_stop_ge20": 0.6962025316455697
+      },
+      "unison_wtg05": {
+        "n_ge20": 304,
+        "p_stop_ge20": 0.41776315789473684
+      }
+    },
+    "vestas_reference": [
+      {
+        "bin": "[14,15)",
+        "v_mid": 14.5,
+        "n": 36162,
+        "n_stop": 589,
+        "p_stop": 0.016287815939383884,
+        "ci_lo": 0.015033600727036868,
+        "ci_hi": 0.017644792688256965
+      },
+      {
+        "bin": "[15,16)",
+        "v_mid": 15.5,
+        "n": 26909,
+        "n_stop": 491,
+        "p_stop": 0.018246683265821843,
+        "ci_lo": 0.016714894627714652,
+        "ci_hi": 0.019916005024293852
+      },
+      {
+        "bin": "[16,17)",
+        "v_mid": 16.5,
+        "n": 18773,
+        "n_stop": 314,
+        "p_stop": 0.016726149256911522,
+        "ci_lo": 0.014988019811947959,
+        "ci_hi": 0.01866202706281505
+      },
+      {
+        "bin": "[17,18)",
+        "v_mid": 17.5,
+        "n": 11997,
+        "n_stop": 213,
+        "p_stop": 0.017754438609652413,
+        "ci_lo": 0.015541044971031908,
+        "ci_hi": 0.02027657635312589
+      },
+      {
+        "bin": "[18,19)",
+        "v_mid": 18.5,
+        "n": 7324,
+        "n_stop": 143,
+        "p_stop": 0.019524849808847625,
+        "ci_lo": 0.01659877580728962,
+        "ci_hi": 0.022954699256909364
+      },
+      {
+        "bin": "[19,20)",
+        "v_mid": 19.5,
+        "n": 4243,
+        "n_stop": 82,
+        "p_stop": 0.019325948621258544,
+        "ci_lo": 0.015597459719442555,
+        "ci_hi": 0.0239240519846907
+      },
+      {
+        "bin": "[20,21)",
+        "v_mid": 20.5,
+        "n": 2292,
+        "n_stop": 47,
+        "p_stop": 0.02050610820244328,
+        "ci_lo": 0.015455857742099111,
+        "ci_hi": 0.027161019659198957
+      },
+      {
+        "bin": "[21,22)",
+        "v_mid": 21.5,
+        "n": 1114,
+        "n_stop": 28,
+        "p_stop": 0.025134649910233394,
+        "ci_lo": 0.017446152266734655,
+        "ci_hi": 0.0360870137918554
+      },
+      {
+        "bin": "[22,23)",
+        "v_mid": 22.5,
+        "n": 558,
+        "n_stop": 11,
+        "p_stop": 0.01971326164874552,
+        "ci_lo": 0.011042438992087292,
+        "ci_hi": 0.034952019232437195
+      },
+      {
+        "bin": "[23,24)",
+        "v_mid": 23.5,
+        "n": 270,
+        "n_stop": 2,
+        "p_stop": 0.007407407407407408,
+        "ci_lo": 0.002033691697358238,
+        "ci_hi": 0.026601840668797967
+      },
+      {
+        "bin": "[24,25)",
+        "v_mid": 24.5,
+        "n": 146,
+        "n_stop": 4,
+        "p_stop": 0.0273972602739726,
+        "ci_lo": 0.010704549974353546,
+        "ci_hi": 0.06832290301600426
+      },
+      {
+        "bin": "[25,26)",
+        "v_mid": 25.5,
+        "n": 56,
+        "n_stop": 3,
+        "p_stop": 0.05357142857142857,
+        "ci_lo": 0.01838544792866792,
+        "ci_hi": 0.14607539536429218
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-06 15:37:08",
+    "elapsed_s": 87.58398365974426,
+    "smoke": false,
+    "only": [
+      "D1",
+      "D2",
+      "D3"
+    ]
+  }
+}

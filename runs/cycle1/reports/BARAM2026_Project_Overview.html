@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BARAM 2026 풍력발전량 예측 — 전체 현황 & 로드맵</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 28px 20px 56px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+  .hero p { color: #cbd5e1; font-size: 14px; margin-top: 6px; }
+  .badge-now {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .badge-now span { display: block; color: #93c5fd; font-size: 11px; font-weight: 600; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin: 4px 0; letter-spacing: -0.5px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .kpi.blue .val { color: var(--blue); }
+  .kpi.green .val { color: var(--green); }
+  .kpi.amber .val { color: var(--amber); }
+  .kpi.purple .val { color: var(--purple); }
+
+  /* Section Card */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .sec-head h2 { font-size: 18px; font-weight: 800; }
+  .sec-head .tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* 6-Stage Pipeline Grid */
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .st {
+    border-radius: 12px;
+    padding: 14px 12px;
+    border: 1.5px solid var(--line);
+    position: relative;
+    background: #f8fafc;
+  }
+  .st.done { background: var(--green-soft); border-color: #6ee7b7; }
+  .st.active {
+    background: var(--blue-soft);
+    border: 2px solid var(--blue);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16);
+  }
+  .st.todo { background: #f8fafc; border-style: dashed; border-color: #cbd5e1; }
+  .st .st-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .st .st-num { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+  .st.done .st-num { color: var(--green); }
+  .st.active .st-num { color: var(--blue); }
+  .st .pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .st.done .pill { background: var(--green); color: #fff; }
+  .st.active .pill { background: var(--blue); color: #fff; }
+  .st.todo .pill { background: #e2e8f0; color: #475569; }
+  .st h3 { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+  .st ul { padding-left: 15px; font-size: 11.5px; color: #334155; }
+  .st li { margin-bottom: 4px; }
+
+  /* Two-column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+  }
+  .two-col-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .svg-box { width: 100%; overflow-x: auto; }
+  svg { display: block; max-width: 100%; height: auto; }
+
+  /* Next action cards */
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .ncard {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 14px;
+    background: #fcfdff;
+  }
+  .ncard .step-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .ncard.c1 .step-tag { background: var(--blue-soft); color: var(--blue); }
+  .ncard.c2 .step-tag { background: var(--purple-soft); color: var(--purple); }
+  .ncard.c3 .step-tag { background: var(--amber-soft); color: var(--amber); }
+  .ncard.c4 .step-tag { background: var(--green-soft); color: var(--green); }
+  .ncard h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+  .ncard p { font-size: 12px; color: var(--muted); }
+  .ncard .gain {
+    margin-top: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .print-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .print-btn:hover { background: rgba(255,255,255,0.28); }
+
+  @media (max-width: 980px) {
+    .kpi-grid, .next-grid { grid-template-columns: repeat(2, 1fr); }
+    .stages { grid-template-columns: repeat(2, 1fr); }
+    .two-col, .two-col-eq { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .print-btn { display: none; }
+    .section, .hero, .kpi { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <h1>BARAM 2026 풍력발전량 예측 — 전체 현황 & 로드맵</h1>
+      <p>태백가덕산 3개 KPX 그룹(2025년 시간별 kWh) 예측 · 지금까지 한 일과 앞으로 할 일을 그림으로 한눈에 정리</p>
+    </div>
+    <div class="badge-now">
+      <span>최종 완료 시점: 2026-12-06 · Stage 0~5 전 단계 완료</span>
+      ✅ 프로젝트 완주: E016 (0.6560) → 2025년 최종 제출 생성 완료
+      <div><button class="print-btn" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button></div>
+    </div>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi green">
+      <div class="lbl">최종 앙상블 점수 (E016 무누수)</div>
+      <div class="val">0.6560</div>
+      <div class="sub">Gate A Clean (Full 0.6447 / CV Clean 0.6521)</div>
+    </div>
+    <div class="kpi blue">
+      <div class="lbl">베이스라인(E002) 대비 상승폭</div>
+      <div class="val">+0.0677</div>
+      <div class="sub">Full 0.5770→0.6447 · FICR 0.2905→0.4343 (+0.144)</div>
+    </div>
+    <div class="kpi amber">
+      <div class="lbl">최종 2025년 제출 파일</div>
+      <div class="val">6/6 PASS</div>
+      <div class="sub">submissions/final_submission.csv (8,760행, NaN 0)</div>
+    </div>
+    <div class="kpi purple">
+      <div class="lbl">에이전트 협업 체계</div>
+      <div class="val">2-Agent</div>
+      <div class="sub">Antigravity(메인) + Claude Opus CLI(코드·분석)</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: 6-STAGE FLOWCHART -->
+  <div class="section">
+    <div class="sec-head">
+      <h2>1. 전체 6단계 진행 지도 (전 단계 100% 완주)</h2>
+      <span class="tag">진행률: 6 / 6 단계 완료 ✓</span>
+    </div>
+
+    <!-- Progress Arrow SVG -->
+    <div class="svg-box" style="margin-bottom: 10px;">
+      <svg viewBox="0 0 1160 56" width="1160" height="56">
+        <defs>
+          <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+          </marker>
+          <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <!-- Nodes -->
+        <rect x="6" y="10" width="166" height="36" rx="18" fill="#059669"/>
+        <text x="89" y="33" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Stage 0 · 환경/문서 ✓</text>
+        <line x1="176" y1="28" x2="198" y2="28" stroke="#059669" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+        <rect x="202" y="10" width="166" height="36" rx="18" fill="#059669"/>
+        <text x="285" y="33" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Stage 1 · 검증 하네스 ✓</text>
+        <line x1="372" y1="28" x2="394" y2="28" stroke="#059669" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+        <rect x="398" y="10" width="166" height="36" rx="18" fill="#059669"/>
+        <text x="481" y="33" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Stage 2 · EDA/전처리 ✓</text>
+        <line x1="568" y1="28" x2="590" y2="28" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrB)"/>
+
+        <rect x="594" y="10" width="166" height="36" rx="18" fill="#059669"/>
+        <text x="677" y="33" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Stage 3 · 모델/구조 ✓</text>
+        <line x1="764" y1="28" x2="786" y2="28" stroke="#059669" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+        <rect x="790" y="10" width="166" height="36" rx="18" fill="#059669"/>
+        <text x="873" y="33" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Stage 4 · FICR/CUDA ✓</text>
+        <line x1="960" y1="28" x2="982" y2="28" stroke="#059669" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+        <rect x="986" y="6" width="168" height="44" rx="22" fill="#059669"/>
+        <text x="1070" y="25" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">✅ 최종 완료</text>
+        <text x="1070" y="41" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Stage 5 · 앙상블/제출</text>
+      </svg>
+    </div>
+
+    <div class="stages">
+      <div class="st done">
+        <div class="st-top"><span class="st-num">Stage 0</span><span class="pill">완료</span></div>
+        <h3>환경·문서 통합</h3>
+        <ul>
+          <li>16개 문서를 <b>PROJECT_MASTER.md</b>로 통합</li>
+          <li><b>.venv</b> 구축 (LGB/XGB/Cat/Optuna)</li>
+          <li>Git 초기화 & 핵심 결정 D020~D023 확정</li>
+        </ul>
+      </div>
+      <div class="st done">
+        <div class="st-top"><span class="st-num">Stage 1</span><span class="pill">완료</span></div>
+        <h3>전처리·검증 하네스</h3>
+        <ul>
+          <li><b>이중 게이트</b> 검증 구축 (2024 + 12-Fold Purged CV)</li>
+          <li>공식 Score/FICR 단위 테스트 8/8 통과</li>
+          <li>베이스라인 측정: <b>E002 = 0.5770</b></li>
+        </ul>
+      </div>
+      <div class="st done">
+        <div class="st-top"><span class="st-num">Stage 2</span><span class="pill">완료</span></div>
+        <h3>EDA·전처리 확정</h3>
+        <ul>
+          <li><b>부분 정지 제외(E004)</b>만으로 +0.0170 급등</li>
+          <li>그룹별 최근접 LDAPS 격자(5/6/12) 발견</li>
+          <li>D024~D027 확정 · Opus 심층 전략 수립</li>
+        </ul>
+      </div>
+      <div class="st done">
+        <div class="st-top"><span class="st-num">Stage 3</span><span class="pill">완료</span></div>
+        <h3>GBDT·물리·구조</h3>
+        <ul>
+          <li>LGB L2 → 절단(y≥10%) → L1 (<b>0.6334</b>)</li>
+          <li><b>E012 E-res-pooled</b>: Nested OOF 풍속 + 평활 PC 잔차 (<b>0.6496</b>, G3 +0.0304)</li>
+          <li>독립 누수 감사 <b>PASS</b> (D031 확정)</li>
+        </ul>
+      </div>
+      <div class="st done">
+        <div class="st-top"><span class="st-num">Stage 4</span><span class="pill">완료</span></div>
+        <h3>FICR·물리·CUDA</h3>
+        <ul>
+          <li><b>E013 Bayes PP</b>: Gate B Clean <b>0.6500</b> (+0.0109), G3 0.6263</li>
+          <li><b>E014 F3+F4+F6</b>: Gate B Clean 0.6417 (전 그룹 상승)</li>
+          <li><b>E015 RTX 5060 CUDA</b>: XGB(0.6438) & Cat(G3 0.6189)</li>
+        </ul>
+      </div>
+      <div class="st done">
+        <div class="st-top"><span class="st-num">Stage 5</span><span class="pill">완료</span></div>
+        <h3>앙상블·최종 제출</h3>
+        <ul>
+          <li><b>E016 무누수 앙상블</b>: Gate A Clean <b>0.6560</b> / CV <b>0.6521</b></li>
+          <li>2022–2024 3-시드 재학습 (102.9초, CUDA 가속)</li>
+          <li><b>final_submission.csv</b> 6/6 자동 검증 PASS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: REAL SCORE CHARTS -->
+  <div class="section">
+    <div class="sec-head">
+      <h2>2. 최종 점수 상승 추이 (E001 → E016 무누수 앙상블 실측)</h2>
+      <span class="tag">E001(0.4336) → E002(0.5770) → E012(0.6496) → E016(0.6560)</span>
+    </div>
+
+    <div class="two-col">
+      <!-- Left: Score progression chart -->
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">실험별 Score 상승 계단 (Gate A 2024 Holdout 기준, 막대=Full / 점=Clean)</div>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 310" width="680" height="310">
+            <!-- Grid lines: y from 0.40 to 0.70 -> 240px height (y=260 is 0.40, y=20 is 0.70, 8px per 0.01) -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="52" y1="260" x2="660" y2="260"/>
+              <line x1="52" y1="220" x2="660" y2="220"/>
+              <line x1="52" y1="180" x2="660" y2="180"/>
+              <line x1="52" y1="140" x2="660" y2="140"/>
+              <line x1="52" y1="100" x2="660" y2="100"/>
+              <line x1="52" y1="60"  x2="660" y2="60"/>
+              <line x1="52" y1="20"  x2="660" y2="20"/>
+            </g>
+            <!-- Y axis labels -->
+            <g fill="#64748b" font-size="11" text-anchor="end">
+              <text x="45" y="264">0.40</text>
+              <text x="45" y="224">0.45</text>
+              <text x="45" y="184">0.50</text>
+              <text x="45" y="144">0.55</text>
+              <text x="45" y="104">0.60</text>
+              <text x="45" y="64">0.65</text>
+              <text x="45" y="24">0.70</text>
+            </g>
+            <!-- Public LB reference line (0.5883 -> y = 260 - (0.5883-0.40)*800 = 109.4) -->
+            <line x1="52" y1="109.4" x2="660" y2="109.4" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="656" y="104" text-anchor="end" fill="#b45309" font-size="10.5" font-weight="700">기존 리더보드 Public 0.5883</text>
+
+            <!-- Bars: y = 260 - (val - 0.40)*800 -->
+            <!-- E001: 0.4336 -> h=26.9, y=233.1 -->
+            <rect x="68" y="233.1" width="54" height="26.9" rx="5" fill="#cbd5e1"/>
+            <text x="95" y="227" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">0.4336</text>
+            <text x="95" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E001</text>
+            <text x="95" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">월·시 평균</text>
+
+            <!-- E002: 0.5770 -> y=118.4, h=141.6 -->
+            <rect x="142" y="118.4" width="54" height="141.6" rx="5" fill="#94a3b8"/>
+            <text x="169" y="112" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">0.5770</text>
+            <text x="169" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E002</text>
+            <text x="169" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">RF 기준선</text>
+
+            <!-- E004: 0.5940 -> y=104.8, h=155.2 -->
+            <rect x="216" y="104.8" width="54" height="155.2" rx="5" fill="#60a5fa"/>
+            <text x="243" y="99" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">0.5940</text>
+            <text x="243" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E004</text>
+            <text x="243" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">부분정지제외</text>
+
+            <!-- E007_ref: 0.6080 -> y=93.6, h=166.4 -->
+            <rect x="290" y="93.6" width="54" height="166.4" rx="5" fill="#3b82f6"/>
+            <text x="317" y="88" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">0.6080</text>
+            <text x="317" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E007-ref</text>
+            <text x="317" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">전처리 통합</text>
+
+            <!-- E007_lgb: 0.6199 -> y=84.1, h=175.9 -->
+            <rect x="364" y="84.1" width="54" height="175.9" rx="5" fill="#2563eb"/>
+            <text x="391" y="78" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">0.6199</text>
+            <text x="391" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E007</text>
+            <text x="391" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">LGB L2</text>
+
+            <!-- E008: 0.6246 -> y=80.3, h=179.7 -->
+            <rect x="438" y="80.3" width="54" height="179.7" rx="5" fill="#1d4ed8"/>
+            <text x="465" y="74" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="700">0.6246</text>
+            <text x="465" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E008</text>
+            <text x="465" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">y≥10% 절단</text>
+
+            <!-- E009_l1: 0.6334 -> y=73.3, h=186.7 -->
+            <rect x="512" y="73.3" width="54" height="186.7" rx="5" fill="#1d4ed8"/>
+            <text x="539" y="67" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="700">0.6334</text>
+            <text x="539" y="278" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">E009</text>
+            <text x="539" y="292" text-anchor="middle" fill="#64748b" font-size="9.5">LGB L1</text>
+
+            <!-- E016 Final Ensemble: Clean 0.6560 -> y=55.2, h=204.8 -->
+            <rect x="586" y="55.2" width="58" height="204.8" rx="5" fill="#059669"/>
+            <text x="615" y="48" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="800">0.6560 ★</text>
+            <text x="615" y="35" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="800">(CV .6521)</text>
+            <text x="615" y="278" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">E016 최종</text>
+            <text x="615" y="292" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700">앙상블+Bayes</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: Group-by-group comparison -->
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">그룹별 성능 변화 (E002 기준선 vs E016 최종 앙상블)</div>
+        <div class="svg-box">
+          <svg viewBox="0 0 430 310" width="430" height="310">
+            <!-- Group 1 -->
+            <text x="10" y="34" fill="#0f172a" font-size="13" font-weight="800">그룹 1 (VESTAS 1–6호기)</text>
+            <text x="420" y="34" text-anchor="end" fill="#059669" font-size="12.5" font-weight="800">+0.0999 ↑</text>
+            <rect x="10" y="44" width="410" height="18" rx="6" fill="#f1f5f9"/>
+            <rect x="10" y="44" width="235" height="18" rx="6" fill="#94a3b8"/>
+            <text x="250" y="57" fill="#475569" font-size="11" font-weight="700">E002: 0.5724</text>
+            <rect x="10" y="66" width="410" height="20" rx="6" fill="#ecfdf5"/>
+            <rect x="10" y="66" width="305" height="20" rx="6" fill="#059669"/>
+            <text x="320" y="80" fill="#065f46" font-size="11.5" font-weight="800">E016: 0.6723</text>
+
+            <!-- Group 2 -->
+            <text x="10" y="122" fill="#0f172a" font-size="13" font-weight="800">그룹 2 (VESTAS 7–12호기)</text>
+            <text x="420" y="122" text-anchor="end" fill="#059669" font-size="12.5" font-weight="800">+0.0637 ↑</text>
+            <rect x="10" y="132" width="410" height="18" rx="6" fill="#f1f5f9"/>
+            <rect x="10" y="132" width="251" height="18" rx="6" fill="#94a3b8"/>
+            <text x="266" y="145" fill="#475569" font-size="11" font-weight="700">E002: 0.6131</text>
+            <rect x="10" y="154" width="410" height="20" rx="6" fill="#eff6ff"/>
+            <rect x="10" y="154" width="312" height="20" rx="6" fill="#2563eb"/>
+            <text x="328" y="168" fill="#1e40af" font-size="11.5" font-weight="800">E016: 0.6768</text>
+
+            <!-- Group 3 -->
+            <text x="10" y="210" fill="#0f172a" font-size="13" font-weight="800">그룹 3 (UNISON 1–5호기) ✅ 전이 성공</text>
+            <text x="420" y="210" text-anchor="end" fill="#059669" font-size="12.5" font-weight="800">+0.0734 ↑</text>
+            <rect x="10" y="220" width="410" height="18" rx="6" fill="#f1f5f9"/>
+            <rect x="10" y="220" width="224" height="18" rx="6" fill="#94a3b8"/>
+            <text x="239" y="233" fill="#475569" font-size="11" font-weight="700">E002: 0.5454</text>
+            <rect x="10" y="242" width="410" height="20" rx="6" fill="#fffbeb"/>
+            <rect x="10" y="242" width="276" height="20" rx="6" fill="#d97706"/>
+            <text x="292" y="256" fill="#92400e" font-size="11.5" font-weight="800">E016: 0.6188</text>
+
+            <!-- Callout -->
+            <rect x="10" y="274" width="410" height="30" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+            <text x="20" y="293" fill="#065f46" font-size="11" font-weight="700">결과: G1 +0.100, G2 +0.064, G3 +0.073 — 3개 그룹 모두 대폭 개선!</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: ARCHITECTURE & LEAKAGE BOUNDARY -->
+  <div class="section">
+    <div class="sec-head">
+      <h2>3. 시스템 구조 한눈에 보기 (데이터 흐름 · 누수 차단 · 2-Agent 협업)</h2>
+      <span class="tag">Zero-Leakage + Disjoint Ownership</span>
+    </div>
+
+    <div class="two-col-eq">
+      <!-- Data Pipeline Diagram -->
+      <div class="svg-box">
+        <svg viewBox="0 0 560 285" width="560" height="285">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+            </marker>
+          </defs>
+          <text x="8" y="18" fill="#0f172a" font-size="13" font-weight="800">A. 데이터 흐름 & 누수 방지 경계</text>
+
+          <!-- Inputs -->
+          <rect x="10" y="34" width="150" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="85" y="55" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="800">기상 예보 (입력 ✓)</text>
+          <text x="85" y="72" text-anchor="middle" fill="#334155" font-size="10.5">LDAPS 16격자 · GFS 9격자</text>
+          <text x="85" y="85" text-anchor="middle" fill="#64748b" font-size="9.5">전날 13:00 가용 (12~35h)</text>
+
+          <rect x="10" y="106" width="150" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="85" y="125" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">설비 메타 (info.xlsx)</text>
+          <text x="85" y="140" text-anchor="middle" fill="#64748b" font-size="10">17기 좌표 · 최근접 격자 5/6/12</text>
+
+          <!-- SCADA Forbidden Zone -->
+          <rect x="10" y="172" width="150" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="85" y="192" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="800">🚫 SCADA (입력 금지)</text>
+          <text x="85" y="210" text-anchor="middle" fill="#7f1d1d" font-size="10">학습 폴드 내부에서만:</text>
+          <text x="85" y="225" text-anchor="middle" fill="#7f1d1d" font-size="10">① 정지 행 제외(D024/25)</text>
+          <text x="85" y="240" text-anchor="middle" fill="#7f1d1d" font-size="10">② 실측 파워 커브 추정</text>
+          <text x="85" y="255" text-anchor="middle" fill="#7f1d1d" font-size="10">③ Nested OOF 풍속 타깃</text>
+
+          <!-- Middle: Preprocess & Features -->
+          <line x1="164" y1="63" x2="196" y2="95" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+          <line x1="164" y1="128" x2="196" y2="112" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+          <line x1="164" y1="220" x2="196" y2="190" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+
+          <rect x="200" y="54" width="160" height="162" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="280" y="76" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800">전처리 & 피처 생성</text>
+          <text x="280" y="98" text-anchor="middle" fill="#334155" font-size="10.5">• 격자별 벡터 풍속 선계산</text>
+          <text x="280" y="116" text-anchor="middle" fill="#334155" font-size="10.5">• 최근접 + 평균 결합(146개)</text>
+          <text x="280" y="134" text-anchor="middle" fill="#334155" font-size="10.5">• 학습폴드 정지 제외+절단</text>
+          <line x1="216" y1="146" x2="344" y2="146" stroke="#cbd5e1"/>
+          <text x="280" y="164" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700">[예정 E010~E012]</text>
+          <text x="280" y="181" text-anchor="middle" fill="#475569" font-size="10">• LDAPS 공기밀도·기대출력</text>
+          <text x="280" y="197" text-anchor="middle" fill="#475569" font-size="10">• (t−1, t] 시간창 정합</text>
+
+          <!-- Right: Dual-Gate Validation & Output -->
+          <line x1="364" y1="135" x2="394" y2="135" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+          <rect x="398" y="42" width="152" height="104" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="474" y="64" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800">이중 게이트 검증</text>
+          <text x="474" y="84" text-anchor="middle" fill="#334155" font-size="10.5">Gate A: 2024 Holdout</text>
+          <text x="474" y="101" text-anchor="middle" fill="#334155" font-size="10.5">Gate B: 12-Fold Purged CV</text>
+          <text x="474" y="118" text-anchor="middle" fill="#059669" font-size="10" font-weight="700">Full + Clean 동시 채점</text>
+          <text x="474" y="134" text-anchor="middle" fill="#64748b" font-size="9.5">(±48h 버퍼 · 폴드 내부 fit)</text>
+
+          <line x1="474" y1="150" x2="474" y2="176" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+          <rect x="398" y="180" width="152" height="84" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <text x="474" y="201" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">후처리 & 최종 제출</text>
+          <text x="474" y="220" text-anchor="middle" fill="#334155" font-size="10.5">• 베이즈 FICR 점추정</text>
+          <text x="474" y="236" text-anchor="middle" fill="#334155" font-size="10.5">• 다계열 앙상블 블렌딩</text>
+          <text x="474" y="252" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">→ 2025년 8,760행 CSV</text>
+        </svg>
+      </div>
+
+      <!-- 2-Agent Collaboration Diagram -->
+      <div class="svg-box">
+        <svg viewBox="0 0 560 285" width="560" height="285">
+          <defs>
+            <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+            </marker>
+            <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+            </marker>
+          </defs>
+          <text x="8" y="18" fill="#0f172a" font-size="13" font-weight="800">B. Antigravity + Claude Opus CLI 협업 구조</text>
+
+          <!-- User -->
+          <rect x="195" y="32" width="170" height="36" rx="18" fill="#0f172a"/>
+          <text x="280" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">👤 사용자 (최종 승인·지시)</text>
+          <line x1="280" y1="68" x2="280" y2="92" stroke="#334155" stroke-width="1.8" marker-end="url(#ab)"/>
+
+          <!-- Antigravity -->
+          <rect x="20" y="96" width="235" height="172" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="137" y="120" text-anchor="middle" fill="#1d4ed8" font-size="13.5" font-weight="800">Antigravity (메인 리드)</text>
+          <text x="36" y="144" fill="#1e293b" font-size="11">• 전체 전략·아키텍처·단계 관리</text>
+          <text x="36" y="164" fill="#1e293b" font-size="11">• 비충돌 파일 소유권 배정</text>
+          <text x="36" y="184" fill="#1e293b" font-size="11">• .venv 실행·이중 게이트 검증</text>
+          <text x="36" y="204" fill="#1e293b" font-size="11">• 누수 최종 감사 & 채택 판정</text>
+          <text x="36" y="224" fill="#1e293b" font-size="11">• logs/ · PROJECT_MASTER 갱신</text>
+          <text x="36" y="244" fill="#1e293b" font-size="11">• Git 커밋 & 사용자 보고</text>
+
+          <!-- Claude Opus CLI -->
+          <rect x="305" y="96" width="235" height="172" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="422" y="120" text-anchor="middle" fill="#6d28d9" font-size="13.5" font-weight="800">Claude Opus CLI (전문 실행)</text>
+          <text x="321" y="144" fill="#1e293b" font-size="11">• 배정된 격리 파일 직접 작성·수정</text>
+          <text x="321" y="164" fill="#1e293b" font-size="11">  (예: src/stage3_experiments.py)</text>
+          <text x="321" y="184" fill="#1e293b" font-size="11">• --resume로 인터랙티브 반복 수정</text>
+          <text x="321" y="204" fill="#1e293b" font-size="11">• 물리·통계·FICR 심층 분석 보고</text>
+          <text x="321" y="224" fill="#1e293b" font-size="11">• Gate 누수·엣지케이스 교차 리뷰</text>
+          <text x="321" y="244" fill="#6d28d9" font-size="10.5" font-weight="700">✓ 배정 외 파일·원본·로그 수정 금지</text>
+
+          <!-- Bidirectional Arrows -->
+          <line x1="258" y1="154" x2="300" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+          <text x="279" y="146" text-anchor="middle" fill="#1d4ed8" font-size="9.5" font-weight="700">위임</text>
+
+          <line x1="302" y1="204" x2="260" y2="204" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+          <text x="279" y="220" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="700">코드/분석</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: FINAL ENSEMBLE & SUBMISSION SUMMARY -->
+  <div class="section">
+    <div class="sec-head">
+      <h2>4. 최종 채택 모델 & 2025년 제출 검증 요약 (Stage 5 완료)</h2>
+      <span class="tag">submissions/final_submission.csv · 6/6 PASS</span>
+    </div>
+    <div class="next-grid">
+      <div class="ncard c1">
+        <span class="step-tag">WEIGHT 80% · LGB</span>
+        <h4>LightGBM E014 (E-res + F3/F4/F6)</h4>
+        <p>Strict Nested OOF 1단계 풍속 + 평활 파워 커브 init_score + 방향별 지형 가속(F3)·안정도(F4)·동역학(F6) 통합 L1 잔차 모델.</p>
+        <div class="gain">단일 최고: CV Clean 0.6417</div>
+      </div>
+      <div class="ncard c2">
+        <span class="step-tag">WEIGHT 15% · CUDA</span>
+        <h4>XGBoost CUDA E015 (RTX 5060)</h4>
+        <p>동일 E-res-pooled + F1~F6 피처셋에 RTX 5060 CUDA 가속 `reg:absoluteerror` + `base_margin` 잔차 학습 (11.8초 완주).</p>
+        <div class="gain">CUDA 다양성: Clean 0.6438</div>
+      </div>
+      <div class="ncard c3">
+        <span class="step-tag">WEIGHT 5% + BAYES 0.5</span>
+        <h4>C→A 전이 + 감쇠 Bayes FICR PP</h4>
+        <p>통합 CF→그룹별 미세조정(E011) 5% 결합 후, 2022–2024 내부 OOF 잔차 풀 기반 기대 Score 최대화 시프트를 α=0.50 감쇠 적용.</p>
+        <div class="gain">최종: A-Cln 0.6560 / B-Cln 0.6521</div>
+      </div>
+      <div class="ncard c4">
+        <span class="step-tag">FINAL SUBMISSION ✓</span>
+        <h4>2025년 최종 제출 검증 완료</h4>
+        <p>8,760행 × 5열, ID/시각 100% 일치, 결측/Inf/범위초과 0건. 평균 이용률 G1 0.417 / G2 0.445 / G3 0.390 (물리 순서 일치).</p>
+        <div class="gain">submissions/final_submission.csv</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    BARAM 2026 Wind Power Forecasting · 최종 산출물: <code>C:\WIndAi\submissions\final_submission.csv</code> · 기준 문서: <code>C:\WIndAi\PROJECT_MASTER.md</code> (2026-12-06)
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,263 @@
+{
+  "groups": {
+    "kpx_group_1": {
+      "centroid_lat": 37.287127,
+      "centroid_lon": 128.952021,
+      "n_turbines": 6,
+      "ldaps_top3": [
+        {
+          "grid_id": 5,
+          "dist_km": 0.778,
+          "elev_m": 997.6
+        },
+        {
+          "grid_id": 6,
+          "dist_km": 0.816,
+          "elev_m": 1001.2
+        },
+        {
+          "grid_id": 10,
+          "dist_km": 1.519,
+          "elev_m": 966.7
+        }
+      ],
+      "gfs_top3": [
+        {
+          "grid_id": 5,
+          "dist_km": 5.922
+        },
+        {
+          "grid_id": 4,
+          "dist_km": 18.347
+        },
+        {
+          "grid_id": 2,
+          "dist_km": 24.047
+        }
+      ],
+      "ldaps_nearest_id": 5,
+      "gfs_nearest_id": 5
+    },
+    "kpx_group_2": {
+      "centroid_lat": 37.282255,
+      "centroid_lon": 128.965148,
+      "n_turbines": 6,
+      "ldaps_top3": [
+        {
+          "grid_id": 6,
+          "dist_km": 0.815,
+          "elev_m": 1001.2
+        },
+        {
+          "grid_id": 11,
+          "dist_km": 0.909,
+          "elev_m": 999.1
+        },
+        {
+          "grid_id": 7,
+          "dist_km": 1.351,
+          "elev_m": 934.4
+        }
+      ],
+      "gfs_top3": [
+        {
+          "grid_id": 5,
+          "dist_km": 4.73
+        },
+        {
+          "grid_id": 4,
+          "dist_km": 19.374
+        },
+        {
+          "grid_id": 2,
+          "dist_km": 24.407
+        }
+      ],
+      "ldaps_nearest_id": 6,
+      "gfs_nearest_id": 5
+    },
+    "kpx_group_3": {
+      "centroid_lat": 37.275199,
+      "centroid_lon": 128.971444,
+      "n_turbines": 5,
+      "ldaps_top3": [
+        {
+          "grid_id": 12,
+          "dist_km": 0.568,
+          "elev_m": 959.8
+        },
+        {
+          "grid_id": 11,
+          "dist_km": 0.977,
+          "elev_m": 999.1
+        },
+        {
+          "grid_id": 7,
+          "dist_km": 1.581,
+          "elev_m": 934.4
+        }
+      ],
+      "gfs_top3": [
+        {
+          "grid_id": 5,
+          "dist_km": 3.773
+        },
+        {
+          "grid_id": 4,
+          "dist_km": 19.796
+        },
+        {
+          "grid_id": 6,
+          "dist_km": 24.81
+        }
+      ],
+      "ldaps_nearest_id": 12,
+      "gfs_nearest_id": 5
+    }
+  },
+  "ldaps_grids": [
+    {
+      "grid_id": 1,
+      "latitude": 37.3032,
+      "longitude": 128.9443,
+      "surface_0_h": 992.625
+    },
+    {
+      "grid_id": 2,
+      "latitude": 37.3027,
+      "longitude": 128.9617,
+      "surface_0_h": 936.5625
+    },
+    {
+      "grid_id": 3,
+      "latitude": 37.3022,
+      "longitude": 128.979,
+      "surface_0_h": 868.8125
+    },
+    {
+      "grid_id": 4,
+      "latitude": 37.2899,
+      "longitude": 128.9263,
+      "surface_0_h": 926.5
+    },
+    {
+      "grid_id": 5,
+      "latitude": 37.2894,
+      "longitude": 128.9437,
+      "surface_0_h": 997.625
+    },
+    {
+      "grid_id": 6,
+      "latitude": 37.2888,
+      "longitude": 128.961,
+      "surface_0_h": 1001.25
+    },
+    {
+      "grid_id": 7,
+      "latitude": 37.2883,
+      "longitude": 128.9784,
+      "surface_0_h": 934.4375
+    },
+    {
+      "grid_id": 8,
+      "latitude": 37.2878,
+      "longitude": 128.9958,
+      "surface_0_h": 869.4375
+    },
+    {
+      "grid_id": 9,
+      "latitude": 37.276,
+      "longitude": 128.9257,
+      "surface_0_h": 889.1875
+    },
+    {
+      "grid_id": 10,
+      "latitude": 37.2755,
+      "longitude": 128.943,
+      "surface_0_h": 966.6875
+    },
+    {
+      "grid_id": 11,
+      "latitude": 37.275,
+      "longitude": 128.9604,
+      "surface_0_h": 999.0625
+    },
+    {
+      "grid_id": 12,
+      "latitude": 37.2745,
+      "longitude": 128.9778,
+      "surface_0_h": 959.75
+    },
+    {
+      "grid_id": 13,
+      "latitude": 37.274,
+      "longitude": 128.9951,
+      "surface_0_h": 896.25
+    },
+    {
+      "grid_id": 14,
+      "latitude": 37.2617,
+      "longitude": 128.9424,
+      "surface_0_h": 956.625
+    },
+    {
+      "grid_id": 15,
+      "latitude": 37.2612,
+      "longitude": 128.9598,
+      "surface_0_h": 967.875
+    },
+    {
+      "grid_id": 16,
+      "latitude": 37.2607,
+      "longitude": 128.9771,
+      "surface_0_h": 933.75
+    }
+  ],
+  "gfs_grids": [
+    {
+      "grid_id": 1,
+      "latitude": 37.5,
+      "longitude": 128.75
+    },
+    {
+      "grid_id": 2,
+      "latitude": 37.5,
+      "longitude": 129.0
+    },
+    {
+      "grid_id": 3,
+      "latitude": 37.5,
+      "longitude": 129.25
+    },
+    {
+      "grid_id": 4,
+      "latitude": 37.25,
+      "longitude": 128.75
+    },
+    {
+      "grid_id": 5,
+      "latitude": 37.25,
+      "longitude": 129.0
+    },
+    {
+      "grid_id": 6,
+      "latitude": 37.25,
+      "longitude": 129.25
+    },
+    {
+      "grid_id": 7,
+      "latitude": 37.0,
+      "longitude": 128.75
+    },
+    {
+      "grid_id": 8,
+      "latitude": 37.0,
+      "longitude": 129.0
+    },
+    {
+      "grid_id": 9,
+      "latitude": 37.0,
+      "longitude": 129.25
+    }
+  ]
+}

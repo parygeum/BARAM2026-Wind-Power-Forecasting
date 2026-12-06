@@ -16,6 +16,9 @@ baseline_submit.csv
 # Generated outputs
 artifacts/
 submissions/
+runs/*/oofs/
+runs/*/submission/
+runs/*/figures/*.png
 
 # Python environments & caches
 .venv/
