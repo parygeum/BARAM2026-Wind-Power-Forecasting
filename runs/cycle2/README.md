@@ -1,11 +1,25 @@
-# Cycle 2 Workspace (2차 정밀 분석 — 후속 6대 과제 기반)
+# Cycle 2 Archive (`runs/cycle2/`) — FINAL (2026-12-06)
 
-- **출발 기준선**: Cycle 1 최종 `E016_bayes_global` (Gate A Clean **`0.6560`** / Gate B Clean **`0.6521`**)
-- **목표**: 1차 보고서 6장에서 도출된 6대 후속 과제(정지 타임라인·Adversarial Validation·공간장 F5/IDW/착빙 F8·19-분위수 2단계 베이즈 후처리·Direct Smooth-FICR·PyTorch CUDA Neural 다양성)를 1차의 무누수 이중 게이트 + D030 사전 검증 체계 위에서 정밀 구현·검증하여 `0.665 ~ 0.675+` 도약
+BARAM 2026 풍력발전량 예측 2차 심층 분석(Cycle 2: `C2-D1/D2/D3`, `E017 ~ E021`)의 모든 최종 산출물이 Cycle 1(`runs/cycle1/`)과 완전 대칭 구조로 정리되어 있습니다.
 
-## 폴더 구조 (Cycle 1과 완전 대칭)
-- `reports/` : 2차 분석 정밀 설계서(`cycle2_design_spec.md`), 선행 진단 리포트(`cycle2_diagnostics_report.md`), 2차 최종 기술 보고서 PDF/HTML
-- `figures/` : 2차 분석 실측 Figure (300 DPI)
-- `metrics/` : 2차 분석 진단 및 실험 JSON (`cycle2_diagnostics.json`, `E017 ~ E021`)
-- `oofs/` : 2차 분석 모델별 Gate A / Gate B OOF 파켓
-- `submission/` : 2차 최종 제출 파일 (`cycle2_submission.csv`) 및 자동 검증 리포트
+## 핵심 성과 (`E021_super_pure_2023fit`, 2023 CV 단독 선택 → 2024 블라인드 검증)
+- **조합**: `0.50 × E019_smooth_ficr + 0.25 × E018_qpp_q9 + 0.25 × E020_resnet_sficr` (`alpha = 0.0`)
+- **Gate A (2024 Holdout Blind)**: Clean **`0.6667`** (vs Cycle 1 `E016` **`+0.0107`**, FICR **`0.4528`**) | Full **`0.6509`**
+  - 그룹별 A-Clean: `G1 0.6853 / G2 0.6837 / G3 0.6311`
+- **Gate B (2023–2024 Purged 12-Fold CV)**: Clean **`0.6589`** (vs Cycle 1 `E016` **`+0.0068`**, FICR **`0.4434`**) | Full **`0.6439`**
+  - 그룹별 B-Clean: `G1 0.6691 / G2 0.6775 / G3 0.6301`
+
+## 디렉터리 구조
+- `reports/`:
+  - `cycle2_design_spec.md` — Cycle 2 정밀 설계서
+  - `cycle2_diagnostics_report.md` — `C2-D1/D2/D3` 선행 진단 리포트
+  - `cycle2_e017_summary.md` — `E017a/b/c` 피처 Ablation 요약
+  - `BARAM2026_Cycle2_Technical_Report.html` / `.pdf` — Cycle 2 학술 기술 보고서 (1.3 MB)
+- `figures/`: 300 DPI PNG 4종 (`fig_c2_01_progression.png` ~ `fig_c2_04_2025_comparison.png`)
+- `metrics/`: `cycle2_diagnostics.json`, `cycle2_experiments.json`, `cycle2_ensemble.json`, `cycle2_predict_run.json`, `f5_f8_cache.parquet`
+- `oofs/`: `E017a/b/c`, `E018_qpp_q9`, `E019_smooth_ficr*`, `E020_resnet_sficr`, `E021_super` Gate A/B OOF Parquet (18개)
+- `submission/`:
+  - `cycle2_submission.csv` — **2차 최종 제출본** (8,760행, 6/6 자동 검증 PASS)
+  - `cycle2_submission_avail.csv` — 선택적 R2(`C2-D1` `unison_wtg01` 12월 정지 이월) 1월 G3×0.80 비교 후보본
+  - `cycle2_test_pred_components.parquet` — 3개 모델 성분별 2025 예측치
+  - `cycle2_submission_report.md` — 6항목 검증 및 Cycle 1 대비 월별/그룹별 비교 리포트

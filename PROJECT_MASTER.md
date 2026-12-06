@@ -28,7 +28,7 @@
 | **예측 대상** | `kpx_group_1` (21.6 MW = 21,600 kWh), `kpx_group_2` (21.6 MW = 21,600 kWh), `kpx_group_3` (21.0 MW = 21,000 kWh) |
 | **예측 시점** | 매일 09:00 KST 예보 초기화 → **13:00 KST부터 사용 가능** (D-1 예측, 리드타임 **12~35시간**) |
 | **공식 KPI** | `Score = 0.5 × (1 − NMAE) + 0.5 × FICR` (실측 ≥ 설비용량 10% 시간대만 평가, 3개 그룹 단순 평균) |
-| **최종 모델 (E016 / FINAL 완료)** | **`E016_bayes_global`**: Gate A Clean **`0.6560`** (Full `0.6447`, vs E002 **`+0.0677`**) / Gate B Clean **`0.6521`** (Full `0.6389`) → **`submissions/final_submission.csv` (8,760행, 6/6 검증 PASS)** |
+| **최종 모델 (Cycle 2 `E021` 완료)** | **`E021_super_pure_2023fit`** = `0.50·E019(Smooth-FICR) + 0.25·E018(CQR 분위PP) + 0.25·E020(PyTorch ResNet)` → **Gate A Clean `0.6667` (Full `0.6509`, FICR `0.4528`) / Gate B Clean `0.6589` (Full `0.6439`, G3 `0.6301`)** → **`runs/cycle2/submission/cycle2_submission.csv` (8,760행, 6/6 PASS)** *(Cycle 1 최종 `E016`: `0.6560 / 0.6521`, `runs/cycle1/` 보존)* |
 | **핵심 병목** | **`FICR(0.3130)`** — 고출력 시간대의 **6%(단가 4) / 8%(단가 3) / 초과(0)** 오차율 경계 돌파가 최우선 과제 |
 
 ## 0.2 전체 12단계 진행 현황

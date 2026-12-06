@@ -1,0 +1,81 @@
+{
+  "winner": "E021_super_pure_2023fit",
+  "weights": {
+    "E019_smooth_ficr": 0.5,
+    "E018_qpp_q9": 0.25,
+    "E020_resnet_sficr": 0.25
+  },
+  "seeds": [
+    42,
+    2024,
+    2026
+  ],
+  "smoke": false,
+  "elapsed_sec": 344.7,
+  "component_sec": {
+    "E019": 34.0,
+    "E018": 157.2,
+    "E020": 152.1
+  },
+  "e018_diag": [
+    {
+      "n_val": 26280,
+      "n_quantiles": 9,
+      "alpha_by_g": {
+        "kpx_group_1": 1.0,
+        "kpx_group_2": 0.8,
+        "kpx_group_3": 1.0
+      },
+      "inner_cqr_mean_cov_err": 2.8850354997063138e-05
+    }
+  ],
+  "e020_diag": [
+    {
+      "n_val": 26280,
+      "best_epoch": 25,
+      "ep_hist": {
+        "5": 0.6623242829748376,
+        "10": 0.6529987672803764,
+        "15": 0.6745662780053324,
+        "20": 0.6722203313552587,
+        "25": 0.6747083690371433
+      }
+    }
+  ],
+  "verification": {
+    "checks": {
+      "1_shape_cols": "PASS (8760 x 5)",
+      "2_id_timestamp_match": "PASS (exact match)",
+      "3_finite_no_nan": "PASS (0 NaN, 0 Inf)",
+      "4_range_bounds": "PASS (all in [0, C_g])",
+      "5_cf_sanity": "PASS (all CF in [0.15, 0.55])",
+      "6_report": "PASS (C:\\WIndAi\\runs\\cycle2\\submission\\cycle2_submission_report.md)"
+    },
+    "cf": [
+      {
+        "group": "kpx_group_1",
+        "train_cf": 0.3066,
+        "cycle1_cf": 0.4174,
+        "cycle2_cf": 0.4309,
+        "diff_c2_c1": 0.0134,
+        "corr_c2_c1": 0.9941
+      },
+      {
+        "group": "kpx_group_2",
+        "train_cf": 0.3276,
+        "cycle1_cf": 0.4451,
+        "cycle2_cf": 0.4527,
+        "diff_c2_c1": 0.0076,
+        "corr_c2_c1": 0.9951
+      },
+      {
+        "group": "kpx_group_3",
+        "train_cf": 0.2649,
+        "cycle1_cf": 0.3896,
+        "cycle2_cf": 0.4004,
+        "diff_c2_c1": 0.0109,
+        "corr_c2_c1": 0.992
+      }
+    ]
+  }
+}
