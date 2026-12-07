@@ -86,27 +86,27 @@
     filter: brightness(1);
   }
   #mountain-stage.state-closeup {
-    transform: scale(2.85) translate3d(0%, -6%, 0);
-    opacity: 0.92;
-    filter: brightness(0.72) contrast(1.08);
+    transform: scale(2.65) translate3d(0%, 2%, 0);
+    opacity: 0.96;
+    filter: brightness(0.76) contrast(1.06);
   }
   #mountain-stage.state-ambient {
-    transform: scale(1.08) translate3d(0, 4%, 0);
-    opacity: 0.36;
-    filter: brightness(0.55) blur(1.2px);
+    transform: scale(1.06) translate3d(0, 2%, 0);
+    opacity: 0.34;
+    filter: brightness(0.55) blur(1.4px);
   }
   #mountain-stage.state-finale {
     transform: scale(1.02) translate3d(0, 0, 0);
-    opacity: 0.88;
-    filter: brightness(0.82);
+    opacity: 0.92;
+    filter: brightness(0.84);
   }
 
-  .mountain-svg {
+  #scene-canvas {
     position: absolute;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    display: block;
   }
 
   /* Rotating turbine blades */
@@ -223,7 +223,7 @@
 
   .slide.slide-intro {
     justify-content: flex-start;
-    padding-top: clamp(64px, 12vh, 130px);
+    padding-top: clamp(38px, 7vh, 88px);
   }
 
   /* Staggered reveal inside active slide */
@@ -641,80 +641,9 @@
 <div id="world-bg"></div>
 <canvas id="wind-canvas"></canvas>
 
-<!-- LAYERED BAEKDUDAEGAN MOUNTAIN RIDGE + ROTATING WIND TURBINES -->
+<!-- PHOTOREALISTIC TAEBAEK GADEOKSAN RIDGE + 3D-SHADED ROTATING WIND TURBINES -->
 <div id="mountain-stage" class="state-intro" aria-hidden="true">
-  <svg class="mountain-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-    <defs>
-      <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1b4266" stop-opacity="0.88"/>
-        <stop offset="100%" stop-color="#0b1f38" stop-opacity="0.98"/>
-      </linearGradient>
-      <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#12304d"/>
-        <stop offset="100%" stop-color="#081629"/>
-      </linearGradient>
-      <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0b2036"/>
-        <stop offset="100%" stop-color="#040b16"/>
-      </linearGradient>
-      <radialGradient id="horizonGlow" cx="50%" cy="62%" r="45%">
-        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-        <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.06"/>
-        <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
-      </radialGradient>
-      <!-- Reusable Turbine Blade Group centered at (0,0) -->
-      <g id="turbine-blades">
-        <path d="M 0,0 L -4,-10 L -1.5,-78 Q 0,-84 1.5,-78 L 4,-10 Z" fill="#f1f5f9"/>
-        <path d="M 0,0 L -4,-10 L -1.5,-78 Q 0,-84 1.5,-78 L 4,-10 Z" fill="#e2e8f0" transform="rotate(120)"/>
-        <path d="M 0,0 L -4,-10 L -1.5,-78 Q 0,-84 1.5,-78 L 4,-10 Z" fill="#cbd5e1" transform="rotate(240)"/>
-        <circle cx="0" cy="0" r="6" fill="#ffffff"/>
-        <circle cx="0" cy="0" r="2.6" fill="#38bdf8"/>
-      </g>
-    </defs>
-
-    <!-- Atmospheric Horizon Glow -->
-    <rect x="0" y="0" width="1600" height="900" fill="url(#horizonGlow)"/>
-
-    <!-- Distant Baekdudaegan Ridge -->
-    <path d="M0,690 Q180,555 360,615 T740,560 T1160,600 T1600,540 L1600,900 L0,900 Z" fill="url(#mtnFar)"/>
-
-    <!-- Background Turbines on Far Ridge -->
-    <g transform="translate(260, 588) scale(0.55)" opacity="0.68">
-      <path d="M -3,0 L -1.5,-115 L 1.5,-115 L 3,0 Z" fill="#94a3b8"/>
-      <g transform="translate(0,-115)"><g class="rotor-slow"><use href="#turbine-blades"/></g></g>
-    </g>
-    <g transform="translate(1320, 568) scale(0.58)" opacity="0.7">
-      <path d="M -3,0 L -1.5,-115 L 1.5,-115 L 3,0 Z" fill="#94a3b8"/>
-      <g transform="translate(0,-115)"><g class="rotor-med"><use href="#turbine-blades"/></g></g>
-    </g>
-
-    <!-- Mid Taebaek Gadeoksan Ridge -->
-    <path d="M0,745 Q240,645 480,685 T800,635 T1180,685 T1600,645 L1600,900 L0,900 Z" fill="url(#mtnMid)"/>
-
-    <!-- Mid-Ridge Companion Turbines -->
-    <g transform="translate(465, 678) scale(0.76)" opacity="0.88">
-      <path d="M -4,0 L -2,-125 L 2,-125 L 4,0 Z" fill="#cbd5e1"/>
-      <g transform="translate(0,-125)"><g class="rotor-med"><use href="#turbine-blades"/></g></g>
-    </g>
-    <g transform="translate(1135, 676) scale(0.78)" opacity="0.88">
-      <path d="M -4,0 L -2,-125 L 2,-125 L 4,0 Z" fill="#cbd5e1"/>
-      <g transform="translate(0,-125)"><g class="rotor-fast"><use href="#turbine-blades"/></g></g>
-    </g>
-
-    <!-- HERO CENTRAL WIND TURBINE (Clickable focal point on Slide 1 -> zooms in on Slide 2!) -->
-    <g id="hero-turbine-svg" transform="translate(800, 636) scale(1.18)">
-      <!-- Subtle glow behind hub -->
-      <circle cx="0" cy="-130" r="24" fill="#38bdf8" opacity="0.16"/>
-      <path d="M -5,2 L -2.2,-130 L 2.2,-130 L 5,2 Z" fill="#f8fafc"/>
-      <rect x="-5" y="-134" width="12" height="7" rx="3" fill="#e2e8f0"/>
-      <g transform="translate(0,-130)">
-        <g class="rotor-hero"><use href="#turbine-blades"/></g>
-      </g>
-    </g>
-
-    <!-- Foreground Dark Mountain Silhouette -->
-    <path d="M0,815 Q290,745 580,795 T1120,765 T1600,810 L1600,900 L0,900 Z" fill="url(#mtnNear)"/>
-  </svg>
+  <canvas id="scene-canvas"></canvas>
 </div>
 
 <!-- CLICKABLE HERO TURBINE BUTTON (Slide 1 -> Zoom Close-up to Slide 2) -->
@@ -1141,10 +1070,28 @@
             <text x="442" y="218" fill="#bae6fd" font-size="10.5" font-weight="700" text-anchor="middle">동해안 (102.7 kPa)</text>
             <text x="72" y="218" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">영서 내륙 (~94 kPa)</text>
 
-            <!-- Turbine on crest -->
-            <g transform="translate(248, 88) scale(0.45)">
-              <path d="M -5,0 L -2.5,-95 L 2.5,-95 L 5,0 Z" fill="#f8fafc"/>
-              <g transform="translate(0,-95)"><g class="rotor-fast"><use href="#turbine-blades"/></g></g>
+            <!-- Realistic Turbine on crest -->
+            <g transform="translate(248, 88) scale(0.46)">
+              <path d="M -5,0 L -2.2,-95 L 2.2,-95 L 5,0 Z" fill="#e2e8f0"/>
+              <rect x="-5" y="-99" width="12" height="6" rx="2" fill="#cbd5e1"/>
+              <circle cx="3" cy="-102" r="2.2" fill="#ef4444"/>
+              <g transform="translate(-3,-96)">
+                <g class="rotor-fast">
+                  <g>
+                    <path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#f8fafc"/>
+                    <rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/>
+                  </g>
+                  <g transform="rotate(120)">
+                    <path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#e2e8f0"/>
+                    <rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/>
+                  </g>
+                  <g transform="rotate(240)">
+                    <path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#cbd5e1"/>
+                    <rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/>
+                  </g>
+                  <circle cx="0" cy="0" r="4.8" fill="#ffffff"/>
+                </g>
+              </g>
             </g>
             <text x="248" y="22" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">가덕산 정상 · 117m 허브 풍속 MOS-v3</text>
 
@@ -1348,62 +1295,627 @@
 <script>
 (() => {
   /* =========================================================
-     1. ANIMATED WIND STREAMLINES ON HTML5 CANVAS
+     1. PHOTOREALISTIC TAEBAEK GADEOKSAN RIDGE & 3D TURBINE ENGINE
      ========================================================= */
-  const canvas = document.getElementById('wind-canvas');
-  const ctx = canvas.getContext('2d');
-  let W = 0, H = 0;
+  const windCanvas = document.getElementById('wind-canvas');
+  const wCtx = windCanvas.getContext('2d');
+  const sceneCanvas = document.getElementById('scene-canvas');
+  const sCtx = sceneCanvas.getContext('2d');
+
+  // Separate offscreen caches so distant turbines sit naturally BEHIND the main Gadeoksan ridge!
+  const bgFarCache = document.createElement('canvas');
+  const bfCtx = bgFarCache.getContext('2d');
+  const bgMidCache = document.createElement('canvas');
+  const bmCtx = bgMidCache.getContext('2d');
+
+  let W = 0, H = 0, DPR = 1;
   let windBoost = 1.0;
 
+  // Deterministic hash & smooth 1D/2D noise for realistic Baekdudaegan mountain geology
+  function hash1(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+  function noise1(x) {
+    const i = Math.floor(x), f = x - i;
+    const u = f * f * (3 - 2 * f);
+    return hash1(i) * (1 - u) + hash1(i + 1) * u;
+  }
+  function ridgedFbm(x, seed, octaves = 5) {
+    let val = 0, amp = 0.55, freq = 1.0, norm = 0;
+    for (let o = 0; o < octaves; o++) {
+      const n = noise1(x * freq + seed * 17.3 + o * 31.1);
+      const r = 1.0 - Math.abs(n * 2.0 - 1.0);
+      val += (r * r) * amp;
+      norm += amp;
+      freq *= 2.08;
+      amp *= 0.48;
+    }
+    return val / norm;
+  }
+
+  // Compute exact ridge Y-profile at normalized x in [0, 1]
+  function getRidgeY(layer, nx) {
+    if (layer === 0) {
+      // Far distant Baekdudaegan peaks
+      const macro = Math.sin(nx * 5.2 + 0.5) * 0.045 + Math.cos(nx * 2.8 - 0.3) * 0.035;
+      return H * (0.60 - macro - ridgedFbm(nx * 4.5, 1.1, 5) * 0.11);
+    }
+    if (layer === 1) {
+      // Mid-far ridge (left & right flank)
+      const macro = Math.cos((nx - 0.18) * 4.4) * 0.035 + Math.sin(nx * 7.0) * 0.015;
+      return H * (0.675 - macro - ridgedFbm(nx * 5.2, 3.7, 5) * 0.095);
+    }
+    if (layer === 2) {
+      // Main Taebaek Gadeoksan Wind Complex Ridge (prominent summit near center x=0.50!)
+      const summit = Math.exp(-Math.pow((nx - 0.50) / 0.24, 2)) * 0.095
+                   + Math.exp(-Math.pow((nx - 0.22) / 0.18, 2)) * 0.045
+                   + Math.exp(-Math.pow((nx - 0.80) / 0.20, 2)) * 0.055;
+      return H * (0.765 - summit - ridgedFbm(nx * 5.6, 7.4, 5) * 0.068);
+    }
+    // Foreground dark forested slope
+    const fg = Math.exp(-Math.pow((nx - 0.14) / 0.28, 2)) * 0.055
+             + Math.exp(-Math.pow((nx - 0.88) / 0.26, 2)) * 0.062;
+    return H * (0.875 - fg - ridgedFbm(nx * 6.5, 12.9, 4) * 0.045);
+  }
+
+  // Turbine fleet arrayed realistically across the Taebaek Gadeoksan ridges (9 real-proportion 117m units)
+  let turbines = [];
+  function layoutTurbines() {
+    turbines = [
+      // Far ridge hazy units (depth 0)
+      { nx: 0.13, layer: 1, scale: 0.44, haze: 0.55, speed: 0.58, phase: 0.4,  beaconOff: 0.0 },
+      { nx: 0.30, layer: 1, scale: 0.48, haze: 0.50, speed: 0.64, phase: 2.1,  beaconOff: 0.6 },
+      { nx: 0.72, layer: 1, scale: 0.46, haze: 0.52, speed: 0.60, phase: 4.0,  beaconOff: 1.2 },
+      { nx: 0.88, layer: 1, scale: 0.42, haze: 0.58, speed: 0.55, phase: 1.3,  beaconOff: 1.9 },
+      // Mid-Gadeoksan ridge companion units (depth 1)
+      { nx: 0.22, layer: 2, scale: 0.72, haze: 0.24, speed: 0.74, phase: 1.0,  beaconOff: 0.3 },
+      { nx: 0.35, layer: 2, scale: 0.80, haze: 0.18, speed: 0.80, phase: 3.3,  beaconOff: 1.0 },
+      { nx: 0.66, layer: 2, scale: 0.82, haze: 0.18, speed: 0.84, phase: 5.1,  beaconOff: 1.7 },
+      { nx: 0.81, layer: 2, scale: 0.70, haze: 0.26, speed: 0.71, phase: 2.5,  beaconOff: 2.3 },
+      // HERO 117m VESTAS V136 TURBINE on central Gadeoksan crest!
+      { nx: 0.50, layer: 2, scale: 1.18, haze: 0.00, speed: 0.92, phase: 0.22, beaconOff: 0.0, isHero: true },
+    ];
+    for (const tb of turbines) {
+      tb.x = tb.nx * W;
+      tb.baseY = getRidgeY(tb.layer, tb.nx) + 4;
+      tb.towerH = Math.min(H * 0.235, 195) * tb.scale;
+      tb.hubY = tb.baseY - tb.towerH;
+      tb.bladeLen = tb.towerH * 0.585; // Authentic V136 ratio: 68m blade / 117m hub = 0.581!
+    }
+    // Sync clickable hitbox & zoom origin dead-center onto the Hero turbine hub!
+    const hero = turbines.find(t => t.isHero);
+    if (hero) {
+      const hb = document.getElementById('hero-turbine-hitbox');
+      const stg = document.getElementById('mountain-stage');
+      if (hb) {
+        hb.style.left = `${(hero.x / W) * 100}%`;
+        hb.style.top = `${((hero.hubY + hero.towerH * 0.36) / H) * 100}%`;
+        const ringY = Math.max(24, hero.hubY - (hero.hubY + hero.towerH * 0.36 - 110));
+        hb.querySelectorAll('.pulse-ring').forEach(r => { r.style.top = `${ringY}px`; });
+      }
+      if (stg) {
+        stg.style.transformOrigin = `${(hero.x / W) * 100}% ${(hero.hubY / H) * 100}%`;
+      }
+    }
+  }
+
+  function drawPineTree(c, x, y, h, col) {
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(x, y - h);
+    c.lineTo(x + h * 0.24, y - h * 0.45);
+    c.lineTo(x + h * 0.14, y - h * 0.48);
+    c.lineTo(x + h * 0.32, y - h * 0.12);
+    c.lineTo(x + h * 0.20, y - h * 0.14);
+    c.lineTo(x + h * 0.36, y + 3);
+    c.lineTo(x - h * 0.36, y + 3);
+    c.lineTo(x - h * 0.20, y - h * 0.14);
+    c.lineTo(x - h * 0.32, y - h * 0.12);
+    c.lineTo(x - h * 0.14, y - h * 0.48);
+    c.lineTo(x - h * 0.24, y - h * 0.45);
+    c.closePath();
+    c.fill();
+  }
+
+  function renderRidgeLayer(c, rc) {
+    const stepPx = 3;
+    const pts = [];
+    for (let x = 0; x <= W + stepPx; x += stepPx) {
+      pts.push([x, getRidgeY(rc.layer, x / W)]);
+    }
+
+    const mg = c.createLinearGradient(0, H * 0.48, 0, H);
+    mg.addColorStop(0.0, rc.topCol);
+    mg.addColorStop(0.52, rc.midCol);
+    mg.addColorStop(1.0, rc.botCol);
+    c.beginPath();
+    c.moveTo(0, H);
+    for (const [px, py] of pts) c.lineTo(px, py);
+    c.lineTo(W, H);
+    c.closePath();
+    c.fillStyle = mg;
+    c.fill();
+
+    // Organic diagonal mountain spurs & sunlit/shadowed gullies (zero vertical stripes!)
+    c.save();
+    c.clip();
+    for (let s = 0; s < 14; s++) {
+      const idx = Math.floor(((s + 0.5) / 14) * (pts.length - 1));
+      const [px, py] = pts[idx];
+      const spurW = W * (0.06 + hash1(s * 9.7 + rc.layer * 5) * 0.09);
+      const isLit = (s % 2 === 0);
+      const sg = c.createLinearGradient(px - spurW * 0.5, py, px + spurW * 0.8, py + H * 0.28);
+      if (isLit) {
+        sg.addColorStop(0.0, 'rgba(218, 184, 158, 0.085)');
+        sg.addColorStop(1.0, 'rgba(218, 184, 158, 0)');
+      } else {
+        sg.addColorStop(0.0, 'rgba(3, 8, 18, 0.24)');
+        sg.addColorStop(1.0, 'rgba(3, 8, 18, 0)');
+      }
+      c.fillStyle = sg;
+      c.beginPath();
+      c.moveTo(px, py);
+      c.lineTo(px + spurW * 1.15, py + H * 0.30);
+      c.lineTo(px - spurW * 0.65, py + H * 0.30);
+      c.closePath();
+      c.fill();
+    }
+
+    // Winding gravel highland wind-farm service road on main Gadeoksan ridge (layer 2)
+    if (rc.layer === 2) {
+      c.beginPath();
+      for (let nx = 0.12; nx <= 0.88; nx += 0.01) {
+        const rx = nx * W;
+        const ry = getRidgeY(2, nx) + 22 + Math.sin(nx * 24) * 5;
+        if (nx === 0.12) c.moveTo(rx, ry);
+        else c.lineTo(rx, ry);
+      }
+      c.strokeStyle = 'rgba(156, 176, 194, 0.14)';
+      c.lineWidth = 2.0;
+      c.stroke();
+    }
+    c.restore();
+
+    // Subtle rim light along the ridge crest
+    c.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      if (i === 0) c.moveTo(pts[i][0], pts[i][1]);
+      else c.lineTo(pts[i][0], pts[i][1]);
+    }
+    c.strokeStyle = rc.rimCol;
+    c.lineWidth = 1.1;
+    c.stroke();
+
+    // Korean Highland Pine Forest Silhouette along Gadeoksan Ridge
+    if (rc.trees > 0) {
+      for (let t = 0; t < rc.trees; t++) {
+        const nx = hash1(t * 19.3 + rc.layer * 7);
+        const tx = nx * W;
+        if (Math.abs(nx - 0.50) < 0.022) continue;
+        const ty = getRidgeY(rc.layer, nx) + 2;
+        const th = 7 + hash1(t * 29.1) * 13;
+        drawPineTree(c, tx, ty, th, '#0b1926');
+      }
+    }
+
+    // Soft valley mist band
+    if (rc.mistAlpha > 0) {
+      const mistY = H * (0.64 + rc.layer * 0.085);
+      const mist = c.createLinearGradient(0, mistY - H * 0.06, 0, mistY + H * 0.12);
+      mist.addColorStop(0.0, 'rgba(130, 175, 208, 0)');
+      mist.addColorStop(0.45, `rgba(148, 188, 218, ${rc.mistAlpha})`);
+      mist.addColorStop(1.0, 'rgba(20, 42, 68, 0)');
+      c.fillStyle = mist;
+      c.fillRect(0, mistY - H * 0.06, W, H * 0.18);
+    }
+  }
+
+  function renderStaticLandscape() {
+    bgFarCache.width = bgMidCache.width = Math.round(W * DPR);
+    bgFarCache.height = bgMidCache.height = Math.round(H * DPR);
+    bfCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    bmCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    bmCtx.clearRect(0, 0, W, H);
+
+    // 1. Pre-Dawn Taebaek Sky Gradient (Blue-Hour Zenith -> Steel Horizon -> Faint East Sea Dawn)
+    const sky = bfCtx.createLinearGradient(0, 0, 0, H * 0.78);
+    sky.addColorStop(0.00, '#040b18');
+    sky.addColorStop(0.32, '#0a1d38');
+    sky.addColorStop(0.62, '#16395c');
+    sky.addColorStop(0.84, '#2b5876');
+    sky.addColorStop(0.95, '#596b7c');
+    sky.addColorStop(1.00, '#9c6c58');
+    bfCtx.fillStyle = sky;
+    bfCtx.fillRect(0, 0, W, H);
+
+    // Subtle eastern dawn radial glow (right-side East Sea direction)
+    const dawnGlow = bfCtx.createRadialGradient(W * 0.78, H * 0.62, 10, W * 0.78, H * 0.62, W * 0.58);
+    dawnGlow.addColorStop(0.0, 'rgba(245, 168, 112, 0.34)');
+    dawnGlow.addColorStop(0.35, 'rgba(205, 128, 96, 0.14)');
+    dawnGlow.addColorStop(0.75, 'rgba(56, 130, 178, 0.05)');
+    dawnGlow.addColorStop(1.0, 'rgba(10, 25, 48, 0)');
+    bfCtx.fillStyle = dawnGlow;
+    bfCtx.fillRect(0, 0, W, H);
+
+    // Crisp subtle stars in upper twilight sky
+    for (let i = 0; i < 75; i++) {
+      const sx = hash1(i * 3.1) * W;
+      const sy = hash1(i * 7.3) * H * 0.36;
+      const sr = 0.5 + hash1(i * 11.7) * 1.1;
+      const sa = (0.18 + hash1(i * 5.9) * 0.45) * (1 - sy / (H * 0.40));
+      bfCtx.fillStyle = `rgba(226, 240, 255, ${sa.toFixed(3)})`;
+      bfCtx.beginPath();
+      bfCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+      bfCtx.fill();
+    }
+
+    // Soft realistic pre-dawn high-altitude cloud bands (lit from below!)
+    for (let c = 0; c < 18; c++) {
+      const cx = (hash1(c * 13.7) * 1.2 - 0.1) * W;
+      const cy = H * (0.28 + hash1(c * 9.1) * 0.28);
+      const rx = W * (0.09 + hash1(c * 4.3) * 0.16);
+      const ry = H * (0.012 + hash1(c * 6.7) * 0.022);
+      const cg = bfCtx.createRadialGradient(cx, cy + ry * 0.3, rx * 0.1, cx, cy, rx);
+      const warm = cx > W * 0.45 ? '235, 176, 138' : '158, 198, 232';
+      cg.addColorStop(0.0, `rgba(${warm}, 0.14)`);
+      cg.addColorStop(0.55, `rgba(120, 162, 198, 0.06)`);
+      cg.addColorStop(1.0, 'rgba(15, 35, 60, 0)');
+      bfCtx.save();
+      bfCtx.translate(cx, cy);
+      bfCtx.scale(1, ry / rx);
+      bfCtx.fillStyle = cg;
+      bfCtx.beginPath();
+      bfCtx.arc(0, 0, rx, 0, Math.PI * 2);
+      bfCtx.fill();
+      bfCtx.restore();
+    }
+
+    // Far Baekdudaegan ridges (layers 0 & 1) -> bgFarCache
+    renderRidgeLayer(bfCtx, { layer: 0, topCol: '#27496b', midCol: '#1b3552', botCol: '#142942', rimCol: 'rgba(218, 176, 152, 0.22)', trees: 0, mistAlpha: 0.30 });
+    renderRidgeLayer(bfCtx, { layer: 1, topCol: '#1c3752', midCol: '#12263d', botCol: '#0b1829', rimCol: 'rgba(195, 165, 148, 0.18)', trees: 0, mistAlpha: 0.0 });
+
+    // Main Taebaek Gadeoksan ridge (layer 2) -> bgMidCache (drawn AFTER layer-1 turbines for true depth occlusion!)
+    renderRidgeLayer(bmCtx, { layer: 2, topCol: '#14293b', midCol: '#0c1b29', botCol: '#060f1a', rimCol: 'rgba(186, 214, 232, 0.16)', trees: 260, mistAlpha: 0.18 });
+  }
+
+  // Draw Foreground Ridge (Layer 3) AFTER turbines so distant/mid tower bases sit naturally behind foreground slope!
+  function drawForegroundRidge(c) {
+    const stepPx = 4;
+    c.beginPath();
+    c.moveTo(0, H);
+    for (let x = 0; x <= W + stepPx; x += stepPx) {
+      c.lineTo(x, getRidgeY(3, x / W));
+    }
+    c.lineTo(W, H);
+    c.closePath();
+    const fgGrad = c.createLinearGradient(0, H * 0.78, 0, H);
+    fgGrad.addColorStop(0.0, '#091522');
+    fgGrad.addColorStop(0.55, '#050c16');
+    fgGrad.addColorStop(1.0, '#02060c');
+    c.fillStyle = fgGrad;
+    c.fill();
+
+    // Foreground pine tree tops along the dark crest
+    for (let t = 0; t < 160; t++) {
+      const nx = hash1(t * 41.7 + 99);
+      const tx = nx * W;
+      const ty = getRidgeY(3, nx) + 3;
+      const th = 12 + hash1(t * 17.9) * 20;
+      drawPineTree(c, tx, ty, th, '#050d17');
+    }
+  }
+
+  // PHOTOREALISTIC 3D-SHADED 117m VESTAS/UNISON WIND TURBINE RENDERER
+  function drawRealisticTurbine(c, tb, timeSec) {
+    const { x, baseY, towerH, hubY, bladeLen, scale, haze, speed, phase, beaconOff, isHero } = tb;
+    const baseW = 5.4 * scale;
+    const topW  = 2.15 * scale;
+    const angle = phase + timeSec * speed * (0.85 + 0.15 * windBoost);
+
+    c.save();
+
+    // Atmospheric haze tint helper (blends distant turbines naturally into mountain air)
+    const mix = (a, b) => Math.round(a * (1 - haze) + b * haze);
+    const colLit   = `rgb(${mix(244, 155)}, ${mix(248, 178)}, ${mix(252, 200)})`;
+    const colMid   = `rgb(${mix(204, 134)}, ${mix(216, 158)}, ${mix(228, 184)})`;
+    const colShad  = `rgb(${mix(108, 96)},  ${mix(126, 122)}, ${mix(148, 148)})`;
+    const colRim   = `rgb(${mix(252, 168)}, ${mix(224, 172)}, ${mix(204, 178)})`; // warm eastern dawn rim!
+
+    // 1. Concrete Foundation Pad (for hero & mid turbines)
+    if (scale >= 0.7) {
+      c.fillStyle = `rgba(${mix(72, 60)}, ${mix(84, 78)}, ${mix(98, 98)}, 0.85)`;
+      c.beginPath();
+      c.ellipse(x, baseY + 1, baseW * 2.1, Math.max(2.2, 2.6 * scale), 0, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // 2. 3D Cylindrical Shaded Tapered Tubular Steel Tower
+    const tGrad = c.createLinearGradient(x - baseW, 0, x + baseW, 0);
+    tGrad.addColorStop(0.00, colShad);
+    tGrad.addColorStop(0.32, colMid);
+    tGrad.addColorStop(0.74, colLit);
+    tGrad.addColorStop(1.00, colRim); // catches eastern dawn light!
+
+    c.fillStyle = tGrad;
+    c.beginPath();
+    c.moveTo(x - baseW, baseY);
+    c.lineTo(x - topW, hubY + 2 * scale);
+    c.lineTo(x + topW, hubY + 2 * scale);
+    c.lineTo(x + baseW, baseY);
+    c.closePath();
+    c.fill();
+
+    // Subtle tower section flange ring seams (authentic 5-section steel tower)
+    if (scale >= 0.65) {
+      c.strokeStyle = `rgba(38, 56, 78, ${(0.28 * (1 - haze)).toFixed(2)})`;
+      c.lineWidth = Math.max(0.6, 0.8 * scale);
+      for (let s = 1; s <= 4; s++) {
+        const frac = s / 5;
+        const sy = baseY - towerH * frac;
+        const sw = baseW + (topW - baseW) * frac;
+        c.beginPath();
+        c.moveTo(x - sw, sy);
+        c.lineTo(x + sw, sy);
+        c.stroke();
+      }
+      // Steel maintenance door at tower base
+      if (isHero) {
+        c.fillStyle = '#1e293b';
+        c.fillRect(x - 1.6 * scale, baseY - 7.5 * scale, 3.2 * scale, 7.2 * scale);
+        c.fillStyle = 'rgba(251, 191, 36, 0.75)';
+        c.fillRect(x - 0.6 * scale, baseY - 9.0 * scale, 1.2 * scale, 0.9 * scale); // tiny service lamp
+      }
+    }
+
+    // Subtle dynamic shadow on tower when a blade sweeps downward past the tower!
+    for (let b = 0; b < 3; b++) {
+      const ba = ((angle + b * (Math.PI * 2 / 3)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const distDown = Math.abs(ba - Math.PI);
+      if (distDown < 0.24) {
+        const inten = (1 - distDown / 0.24) * 0.24 * (1 - haze);
+        c.fillStyle = `rgba(8, 18, 32, ${inten.toFixed(3)})`;
+        c.fillRect(x - baseW * 0.7, hubY + 6 * scale, baseW * 1.4, bladeLen * 0.92);
+      }
+    }
+
+    // 3. Detailed 3D Aerodynamic Nacelle (Generator Housing) + Cooler Box + Anemometer Mast
+    const nacW = 11.5 * scale;
+    const nacH = 5.4 * scale;
+    const nGrad = c.createLinearGradient(x - nacW * 0.35, hubY - nacH, x - nacW * 0.35, hubY + nacH * 0.5);
+    nGrad.addColorStop(0.0, colLit);
+    nGrad.addColorStop(0.55, colMid);
+    nGrad.addColorStop(1.0, colShad);
+
+    c.fillStyle = nGrad;
+    c.beginPath();
+    c.roundRect(x - nacW * 0.42, hubY - nacH * 0.62, nacW, nacH, 2.2 * scale);
+    c.fill();
+
+    // Top radiator/cooler housing & rear meteorological anemometer mast
+    if (scale >= 0.65) {
+      c.fillStyle = colShad;
+      c.fillRect(x + nacW * 0.05, hubY - nacH * 0.92, nacW * 0.36, nacH * 0.34);
+      c.strokeStyle = colMid;
+      c.lineWidth = Math.max(0.7, 0.9 * scale);
+      c.beginPath();
+      c.moveTo(x + nacW * 0.44, hubY - nacH * 0.62);
+      c.lineTo(x + nacW * 0.48, hubY - nacH * 1.55);
+      c.stroke();
+    }
+
+    // 4. Blinking RED ICAO Aviation Obstruction Beacon (iconic real-world Taebaek night/dawn sight!)
+    const blink = Math.pow(0.5 + 0.5 * Math.sin(timeSec * 2.6 + beaconOff), 3.2);
+    const bx = x + nacW * 0.22;
+    const by = hubY - nacH * 1.05;
+    if (blink > 0.06) {
+      const bGlow = c.createRadialGradient(bx, by, 0.5, bx, by, (11 + 6 * blink) * scale);
+      bGlow.addColorStop(0.0, `rgba(255, 70, 70, ${(0.95 * blink * (1 - haze * 0.4)).toFixed(3)})`);
+      bGlow.addColorStop(0.35, `rgba(239, 35, 35, ${(0.42 * blink * (1 - haze * 0.4)).toFixed(3)})`);
+      bGlow.addColorStop(1.0, 'rgba(239, 35, 35, 0)');
+      c.fillStyle = bGlow;
+      c.beginPath();
+      c.arc(bx, by, (11 + 6 * blink) * scale, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = `rgba(255, 210, 210, ${(0.95 * blink).toFixed(3)})`;
+      c.beginPath();
+      c.arc(bx, by, Math.max(1.1, 1.55 * scale), 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // 5. Three Photorealistic Twisted Aerodynamic Airfoil Blades (with Real-Time Lighting & Red Tip Stripes!)
+    c.save();
+    c.translate(x - nacW * 0.32, hubY - nacH * 0.06); // slightly forward of tower axis like real upwind turbines!
+
+    for (let b = 0; b < 3; b++) {
+      const ba = angle + b * (Math.PI * 2 / 3);
+      c.save();
+      c.rotate(ba);
+
+      // Angle-dependent lighting: eastern dawn sun from right-bottom (+0.85, +0.15)
+      const lightFactor = 0.5 + 0.5 * Math.cos(ba - 0.55);
+      const bLit  = `rgb(${mix(222 + Math.round(28 * lightFactor), 148)}, ${mix(230 + Math.round(22 * lightFactor), 172)}, ${mix(238 + Math.round(14 * lightFactor), 196)})`;
+      const bDark = `rgb(${mix(124 + Math.round(35 * lightFactor), 108)}, ${mix(142 + Math.round(32 * lightFactor), 134)}, ${mix(164 + Math.round(28 * lightFactor), 162)})`;
+
+      const rootW = 1.65 * scale;
+      const maxChord = 4.6 * scale;
+      const L = bladeLen;
+
+      // Airfoil planform gradient across chord (bright leading edge -> shaded trailing edge)
+      const blGrad = c.createLinearGradient(-maxChord * 0.55, 0, maxChord * 0.85, 0);
+      blGrad.addColorStop(0.00, bLit);
+      blGrad.addColorStop(0.42, bLit);
+      blGrad.addColorStop(1.00, bDark);
+
+      c.fillStyle = blGrad;
+      c.beginPath();
+      c.moveTo(-rootW * 0.8, 0);
+      c.lineTo(-rootW * 0.9, -L * 0.08);
+      // Sleek straight-swept leading edge
+      c.quadraticCurveTo(-maxChord * 0.42, -L * 0.24, -maxChord * 0.24, -L * 0.62);
+      c.quadraticCurveTo(-maxChord * 0.10, -L * 0.92, 0.0, -L);
+      // Aerodynamic curved trailing edge (broad chord belly at 22% span!)
+      c.quadraticCurveTo(maxChord * 0.22, -L * 0.88, maxChord * 0.55, -L * 0.52);
+      c.quadraticCurveTo(maxChord * 0.92, -L * 0.22, rootW * 1.05, -L * 0.08);
+      c.lineTo(rootW * 0.8, 0);
+      c.closePath();
+      c.fill();
+
+      // Crisp specular highlight line along the leading edge
+      if (scale >= 0.65) {
+        c.strokeStyle = `rgba(255, 248, 240, ${(0.45 * (1 - haze)).toFixed(2)})`;
+        c.lineWidth = Math.max(0.5, 0.7 * scale);
+        c.beginPath();
+        c.moveTo(-rootW * 0.85, -L * 0.09);
+        c.quadraticCurveTo(-maxChord * 0.40, -L * 0.25, -0.2, -L * 0.98);
+        c.stroke();
+      }
+
+      // Authentic Korean Highland Red Aviation Tip Warning Stripes (2 crimson bands near tip!)
+      if (scale >= 0.6) {
+        c.save();
+        c.clip(); // clip stripes neatly inside the exact airfoil shape!
+        c.fillStyle = `rgba(${mix(205, 130)}, ${mix(38, 86)}, ${mix(46, 106)}, 0.92)`;
+        c.fillRect(-maxChord, -L * 0.99, maxChord * 2.2, L * 0.085);
+        c.fillRect(-maxChord, -L * 0.85, maxChord * 2.2, L * 0.065);
+        c.restore();
+      }
+
+      // Root pitch-bearing collar ring
+      c.fillStyle = colShad;
+      c.fillRect(-rootW * 0.95, -L * 0.065, rootW * 1.9, Math.max(1.2, 1.8 * scale));
+
+      c.restore();
+    }
+
+    // 6. 3D Metallic Nose Cone Spinner (radial gradient highlight!)
+    const hubR = 4.3 * scale;
+    const hGrad = c.createRadialGradient(-hubR * 0.28, -hubR * 0.28, hubR * 0.1, 0, 0, hubR);
+    hGrad.addColorStop(0.0, '#ffffff');
+    hGrad.addColorStop(0.45, colLit);
+    hGrad.addColorStop(0.85, colMid);
+    hGrad.addColorStop(1.0, colShad);
+    c.fillStyle = hGrad;
+    c.beginPath();
+    c.arc(0, 0, hubR, 0, Math.PI * 2);
+    c.fill();
+
+    c.restore(); // hub
+    c.restore(); // turbine
+  }
+
+  // Drifting translucent valley fog wisps
+  const fogWisps = Array.from({ length: 9 }, (_, i) => ({
+    x: (i / 9) * 1.3 - 0.15,
+    y: 0.62 + (i % 3) * 0.065,
+    w: 0.28 + hash1(i * 5.3) * 0.22,
+    h: 0.045 + hash1(i * 8.1) * 0.03,
+    spd: 0.004 + hash1(i * 2.9) * 0.006,
+    alpha: 0.06 + hash1(i * 6.4) * 0.07,
+  }));
+
   function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    windCanvas.width = W;
+    windCanvas.height = H;
+    sceneCanvas.width = Math.round(W * DPR);
+    sceneCanvas.height = Math.round(H * DPR);
+    sCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    renderStaticLandscape();
+    layoutTurbines();
   }
   window.addEventListener('resize', resize);
   resize();
 
-  const streams = Array.from({ length: 42 }, (_, i) => ({
+  const streams = Array.from({ length: 34 }, () => ({
     x: Math.random() * 1600,
-    y: Math.random() * 780,
-    len: 70 + Math.random() * 160,
-    speed: 1.4 + Math.random() * 2.4,
-    amp: 4 + Math.random() * 10,
-    freq: 0.004 + Math.random() * 0.006,
+    y: Math.random() * 620,
+    len: 75 + Math.random() * 155,
+    speed: 1.3 + Math.random() * 2.2,
+    amp: 3.5 + Math.random() * 8.5,
+    freq: 0.004 + Math.random() * 0.005,
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.07 + Math.random() * 0.16,
-    width: 1 + Math.random() * 1.3,
+    alpha: 0.05 + Math.random() * 0.12,
+    width: 0.9 + Math.random() * 1.1,
   }));
 
-  function animateWind(t) {
-    ctx.clearRect(0, 0, W, H);
-    const time = t * 0.001;
+  function animateScene(t) {
+    const timeSec = t * 0.001;
     windBoost += (1.0 - windBoost) * 0.04;
 
+    // A. Draw Photorealistic Taebaek Gadeoksan Mountain + Depth-Occluded Turbines on #scene-canvas
+    sCtx.clearRect(0, 0, W, H);
+    sCtx.drawImage(bgFarCache, 0, 0, W, H);
+
+    // Draw far ridge turbines (layer 1) BEHIND the main Gadeoksan ridge!
+    for (const tb of turbines) {
+      if (tb.layer === 1) drawRealisticTurbine(sCtx, tb, timeSec);
+    }
+
+    // Drifting translucent valley mist between far & main ridges
+    for (const f of fogWisps) {
+      const fx = ((f.x + timeSec * f.spd * windBoost) % 1.45 - 0.22) * W;
+      const fy = f.y * H;
+      const rx = f.w * W;
+      const ry = f.h * H;
+      const fg = sCtx.createRadialGradient(fx, fy, rx * 0.05, fx, fy, rx);
+      fg.addColorStop(0.0, `rgba(176, 212, 236, ${f.alpha})`);
+      fg.addColorStop(0.6, `rgba(148, 190, 220, ${(f.alpha * 0.45).toFixed(3)})`);
+      fg.addColorStop(1.0, 'rgba(120, 165, 200, 0)');
+      sCtx.save();
+      sCtx.translate(fx, fy);
+      sCtx.scale(1, ry / rx);
+      sCtx.fillStyle = fg;
+      sCtx.beginPath();
+      sCtx.arc(0, 0, rx, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.restore();
+    }
+
+    // Main Gadeoksan ridge (occludes lower towers of far turbines cleanly!)
+    sCtx.drawImage(bgMidCache, 0, 0, W, H);
+
+    // Draw main Gadeoksan ridge turbines + Hero 117m turbine (layer 2)
+    for (const tb of turbines) {
+      if (tb.layer === 2) drawRealisticTurbine(sCtx, tb, timeSec);
+    }
+
+    // Draw dark foreground forested slope on top
+    drawForegroundRidge(sCtx);
+
+    // B. Subtle translucent wind streamlines on #wind-canvas
+    wCtx.clearRect(0, 0, W, H);
     for (const s of streams) {
       s.x += s.speed * windBoost;
       if (s.x - s.len > W) {
         s.x = -s.len * 0.5;
-        s.y = Math.random() * H * 0.82;
+        s.y = Math.random() * H * 0.72;
       }
-      ctx.beginPath();
+      wCtx.beginPath();
       const steps = 10;
       for (let k = 0; k <= steps; k++) {
         const px = s.x - (s.len * k) / steps;
-        const py = s.y + Math.sin(px * s.freq + time * 1.5 + s.phase) * s.amp;
-        if (k === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        const py = s.y + Math.sin(px * s.freq + timeSec * 1.4 + s.phase) * s.amp;
+        if (k === 0) wCtx.moveTo(px, py);
+        else wCtx.lineTo(px, py);
       }
-      const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y);
-      grad.addColorStop(0, `rgba(186, 230, 253, ${s.alpha * windBoost})`);
-      grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = s.width;
-      ctx.lineCap = 'round';
-      ctx.stroke();
+      const grad = wCtx.createLinearGradient(s.x, s.y, s.x - s.len, s.y);
+      grad.addColorStop(0, `rgba(210, 236, 255, ${s.alpha * windBoost})`);
+      grad.addColorStop(1, 'rgba(210, 236, 255, 0)');
+      wCtx.strokeStyle = grad;
+      wCtx.lineWidth = s.width;
+      wCtx.lineCap = 'round';
+      wCtx.stroke();
     }
-    requestAnimationFrame(animateWind);
+
+    requestAnimationFrame(animateScene);
   }
-  requestAnimationFrame(animateWind);
+  requestAnimationFrame(animateScene);
 
   /* =========================================================
      2. SLIDE NAVIGATION & CINEMATIC TURBINE CLOSE-UP
