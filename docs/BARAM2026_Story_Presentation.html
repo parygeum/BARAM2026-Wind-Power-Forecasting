@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바람을 읽고, 내일의 전기를 그리다 — BARAM 2026 풍력발전량 예측 스토리</title>
+<style>
+  :root {
+    --bg-sky-top: #071324;
+    --bg-sky-mid: #0f2947;
+    --bg-sky-bot: #1e4b6e;
+    --accent-cyan: #38bdf8;
+    --accent-teal: #2dd4bf;
+    --accent-amber: #fbbf24;
+    --accent-coral: #fb7185;
+    --accent-emerald: #34d399;
+    --ink-bright: #f8fafc;
+    --ink-soft: #cbd5e1;
+    --ink-muted: #94a3b8;
+    --glass-bg: rgba(10, 22, 40, 0.66);
+    --glass-border: rgba(148, 197, 255, 0.22);
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    background: #071324;
+    color: var(--ink-bright);
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', sans-serif;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* =========================================================
+     LIVING BACKGROUND: SKY + CANVAS WIND + MOUNTAIN RIDGE
+     ========================================================= */
+  #world-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, #06101f 0%, #0d2542 48%, #1d4e73 82%, #2d6a8c 100%);
+    transition: filter 1.2s var(--ease-expo), background 1.2s ease;
+    overflow: hidden;
+  }
+
+  #world-bg.mood-dawn {
+    background: linear-gradient(180deg, #091326 0%, #172b4d 45%, #374a6d 74%, #c27858 100%);
+  }
+  #world-bg.mood-deep {
+    background: linear-gradient(180deg, #050c18 0%, #0b1c33 55%, #122d4f 100%);
+  }
+  #world-bg.mood-ridge {
+    background: linear-gradient(180deg, #061426 0%, #0f3250 52%, #19566e 100%);
+  }
+  #world-bg.mood-climax {
+    background: linear-gradient(180deg, #071124 0%, #152b52 46%, #244b78 80%, #1e6b7a 100%);
+  }
+
+  #wind-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Mountain & Turbine Scene Stage (zoomable for Intro -> Slide 2!) */
+  #mountain-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    transform-origin: 50% 62%;
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, filter 0.9s ease;
+  }
+
+  #mountain-stage.state-intro {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+    filter: brightness(1);
+  }
+  #mountain-stage.state-closeup {
+    transform: scale(2.85) translate3d(0%, -6%, 0);
+    opacity: 0.92;
+    filter: brightness(0.72) contrast(1.08);
+  }
+  #mountain-stage.state-ambient {
+    transform: scale(1.08) translate3d(0, 4%, 0);
+    opacity: 0.36;
+    filter: brightness(0.55) blur(1.2px);
+  }
+  #mountain-stage.state-finale {
+    transform: scale(1.02) translate3d(0, 0, 0);
+    opacity: 0.88;
+    filter: brightness(0.82);
+  }
+
+  .mountain-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Rotating turbine blades */
+  .rotor-fast   { transform-box: fill-box; transform-origin: center; animation: spin 5.2s linear infinite; }
+  .rotor-med    { transform-box: fill-box; transform-origin: center; animation: spin 6.8s linear infinite; }
+  .rotor-slow   { transform-box: fill-box; transform-origin: center; animation: spin 8.6s linear infinite; }
+  .rotor-hero   { transform-box: fill-box; transform-origin: center; animation: spin 4.6s linear infinite; }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Interactive Clickable Hero Turbine Hotspot (Slide 1 only) */
+  #hero-turbine-hitbox {
+    position: fixed;
+    left: 50%;
+    top: 60%;
+    width: 150px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    background: transparent;
+    border: none;
+    outline: none;
+    transition: opacity 0.4s ease;
+  }
+  #hero-turbine-hitbox.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pulse-ring {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid rgba(56, 189, 248, 0.85);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+    animation: pulseRing 2.4s ease-out infinite;
+  }
+  .pulse-ring:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+  @keyframes pulseRing {
+    0%   { transform: translate(-50%, -50%) scale(0.55); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(1.95); opacity: 0; }
+  }
+
+  .turbine-hint {
+    margin-bottom: -14px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(8, 20, 38, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #e0f2fe;
+    font-size: clamp(0.75rem, 0.95vw, 0.9rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    transition: transform 0.25s var(--ease-expo), background 0.25s ease;
+  }
+  #hero-turbine-hitbox:hover .turbine-hint {
+    transform: translateY(-4px) scale(1.04);
+    background: rgba(14, 116, 144, 0.85);
+    border-color: #7dd3fc;
+  }
+
+  /* =========================================================
+     SLIDE DECK CONTAINER & VIEWPORT LOCK
+     ========================================================= */
+  #deck {
+    position: relative;
+    z-index: 10;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(28px, 4.2vh, 52px) clamp(28px, 5vw, 84px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(22px) scale(0.985);
+    transition: opacity 0.7s var(--ease-expo), transform 0.8s var(--ease-expo), visibility 0.7s;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .slide.slide-intro {
+    justify-content: flex-start;
+    padding-top: clamp(64px, 12vh, 130px);
+  }
+
+  /* Staggered reveal inside active slide */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--ease-expo), transform 0.75s var(--ease-expo);
+  }
+  .slide.active .reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .slide.active .reveal.d1 { transition-delay: 0.12s; }
+  .slide.active .reveal.d2 { transition-delay: 0.26s; }
+  .slide.active .reveal.d3 { transition-delay: 0.40s; }
+  .slide.active .reveal.d4 { transition-delay: 0.54s; }
+
+  /* =========================================================
+     TYPOGRAPHY & LAYOUT PRIMITIVES
+     ========================================================= */
+  .chapter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: clamp(0.74rem, 0.92vw, 0.88rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin-bottom: clamp(10px, 1.4vh, 16px);
+  }
+  .chapter-tag.amber { color: var(--accent-amber); background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.38); }
+  .chapter-tag.coral { color: var(--accent-coral); background: rgba(251,113,133,0.13); border-color: rgba(251,113,133,0.42); }
+  .chapter-tag.teal  { color: var(--accent-teal);  background: rgba(45,212,191,0.13); border-color: rgba(45,212,191,0.40); }
+
+  .intro-title {
+    font-size: clamp(2.1rem, 4.6vw, 4.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, #ffffff 10%, #bae6fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .intro-sub {
+    margin-top: 14px;
+    font-size: clamp(1rem, 1.55vw, 1.38rem);
+    font-weight: 400;
+    color: rgba(226, 232, 240, 0.9);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+  }
+
+  h2.slide-title {
+    font-size: clamp(1.45rem, 2.7vw, 2.45rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    color: #ffffff;
+    margin-bottom: clamp(8px, 1.2vh, 14px);
+  }
+  .slide-lead {
+    font-size: clamp(0.95rem, 1.28vw, 1.16rem);
+    color: var(--ink-soft);
+    line-height: 1.55;
+    max-width: 78ch;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1220px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(18px, 2.6vw, 36px);
+    align-items: stretch;
+    margin-top: clamp(16px, 2.4vh, 26px);
+  }
+  .grid-2.wide-right { grid-template-columns: 0.92fr 1.08fr; }
+
+  .card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: clamp(16px, 2.2vh, 26px) clamp(18px, 2.2vw, 28px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+  }
+  .card.highlight {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: linear-gradient(160deg, rgba(14, 38, 68, 0.78), rgba(9, 22, 42, 0.82));
+  }
+  .card.climax {
+    border-color: rgba(251, 113, 133, 0.5);
+    background: linear-gradient(155deg, rgba(56, 18, 36, 0.72), rgba(13, 24, 46, 0.84));
+  }
+
+  /* Story Flow Steps (생각 -> 행동 -> 결과 -> 다음 질문) */
+  .story-chain {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.4vh, 15px);
+  }
+  .step-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: clamp(10px, 1.3vh, 14px) 14px;
+    border-radius: 12px;
+    background: rgba(15, 32, 56, 0.62);
+    border-left: 3px solid var(--accent-cyan);
+  }
+  .step-item.s-why  { border-left-color: var(--accent-amber); }
+  .step-item.s-act  { border-left-color: var(--accent-cyan); }
+  .step-item.s-res  { border-left-color: var(--accent-emerald); }
+  .step-item.s-next { border-left-color: var(--accent-coral); background: rgba(66, 20, 38, 0.42); }
+
+  .step-badge {
+    font-size: clamp(0.72rem, 0.85vw, 0.8rem);
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    color: #e2e8f0;
+  }
+  .step-item.s-why  .step-badge { color: var(--accent-amber); background: rgba(251,191,36,0.14); }
+  .step-item.s-act  .step-badge { color: var(--accent-cyan);  background: rgba(56,189,248,0.14); }
+  .step-item.s-res  .step-badge { color: var(--accent-emerald); background: rgba(52,211,153,0.14); }
+  .step-item.s-next .step-badge { color: var(--accent-coral); background: rgba(251,113,133,0.16); }
+
+  .step-text {
+    font-size: clamp(0.86rem, 1.08vw, 1rem);
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+  .step-text strong { color: #ffffff; }
+
+  /* Score Pill Banner */
+  .score-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(12px, 1.6vh, 18px);
+  }
+  .metric-pill {
+    flex: 1 1 130px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(7, 19, 36, 0.72);
+    border: 1px solid rgba(148, 197, 255, 0.22);
+  }
+  .metric-pill .m-lbl { font-size: clamp(0.7rem, 0.82vw, 0.78rem); color: var(--ink-muted); font-weight: 600; }
+  .metric-pill .m-val { font-size: clamp(1.3rem, 2.1vw, 1.85rem); font-weight: 800; color: #fff; margin-top: 2px; }
+  .metric-pill .m-sub { font-size: clamp(0.72rem, 0.85vw, 0.8rem); color: var(--accent-emerald); font-weight: 700; }
+  .metric-pill.coral .m-sub { color: var(--accent-coral); }
+  .metric-pill.amber .m-sub { color: var(--accent-amber); }
+
+  /* Slide 2 Hook Scenario Prose */
+  .hook-box {
+    max-width: 860px;
+    padding: clamp(24px, 3.8vh, 42px) clamp(26px, 4vw, 52px);
+    border-radius: 20px;
+    background: rgba(7, 15, 29, 0.72);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    text-align: left;
+  }
+  .hook-time {
+    font-size: clamp(0.82rem, 1vw, 0.94rem);
+    font-weight: 700;
+    color: var(--accent-amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .hook-prose {
+    font-size: clamp(1.22rem, 2.25vw, 2.0rem);
+    font-weight: 700;
+    line-height: 1.56;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .hook-prose em {
+    font-style: normal;
+    color: var(--accent-amber);
+    border-bottom: 2px solid rgba(251, 191, 36, 0.55);
+  }
+  .hook-prose .danger {
+    color: var(--accent-coral);
+  }
+  .hook-sub {
+    margin-top: 18px;
+    font-size: clamp(0.92rem, 1.18vw, 1.08rem);
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Interactive Controls */
+  .toggle-bar {
+    display: inline-flex;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 12px;
+    background: rgba(6, 16, 30, 0.8);
+    border: 1px solid rgba(148, 197, 255, 0.25);
+    margin-bottom: 14px;
+  }
+  .toggle-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: clamp(0.78rem, 0.92vw, 0.88rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .toggle-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+  }
+  .toggle-btn.active.coral-btn {
+    background: linear-gradient(135deg, #e11d48, #f97316);
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.45);
+  }
+
+  /* Interactive Range Slider (Slide 3 Cliff Demo) */
+  .cliff-slider-wrap {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  input[type="range"].wind-slider {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
+  /* Visual Chart Box */
+  .viz-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .viz-title {
+    font-size: clamp(0.84rem, 1.02vw, 0.95rem);
+    font-weight: 700;
+    color: #bae6fd;
+    margin-bottom: 8px;
+  }
+  .viz-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Progress & Navigation HUD */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #2dd4bf, #fbbf24);
+    z-index: 50;
+    transition: width 0.5s var(--ease-expo);
+  }
+
+  #hud {
+    position: fixed;
+    bottom: 18px;
+    right: 24px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(6, 15, 29, 0.68);
+    border: 1px solid rgba(148, 197, 255, 0.22);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.4s ease;
+  }
+  #hud.intro-subtle { opacity: 0.45; }
+  #hud:hover { opacity: 1; }
+
+  .hud-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 197, 255, 0.28);
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .hud-btn:hover { background: rgba(56, 189, 248, 0.28); transform: scale(1.06); }
+  #slide-counter {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    min-width: 52px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Overview Grid Modal (G key) */
+  #overview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(4, 10, 20, 0.92);
+    backdrop-filter: blur(14px);
+    display: none;
+    flex-direction: column;
+    padding: 36px 48px;
+    overflow-y: auto;
+  }
+  #overview-modal.open { display: flex; }
+  .ov-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .ov-card {
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(15, 32, 56, 0.78);
+    border: 1px solid rgba(148, 197, 255, 0.22);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .ov-card:hover { transform: translateY(-3px); border-color: var(--accent-cyan); }
+  .ov-card.current { border-color: var(--accent-amber); background: rgba(30, 58, 95, 0.82); }
+
+  /* Finale */
+  .finale-box {
+    max-width: 820px;
+    text-align: center;
+    padding: clamp(26px, 4vh, 46px) clamp(26px, 4vw, 52px);
+    border-radius: 22px;
+    background: rgba(7, 17, 34, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+  .restart-btn {
+    margin-top: 24px;
+    padding: 11px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.6);
+    background: rgba(14, 116, 144, 0.35);
+    color: #e0f2fe;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .restart-btn:hover { background: rgba(56, 189, 248, 0.35); transform: translateY(-2px); }
+
+  /* Compact info badge list */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .soft-pill {
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: clamp(0.75rem, 0.88vw, 0.84rem);
+    font-weight: 600;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #e2e8f0;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .rotor-fast, .rotor-med, .rotor-slow, .rotor-hero, .pulse-ring { animation: none !important; }
+    * { transition-duration: 0.01ms !important; }
+  }
+
+  /* Print support */
+  @media print {
+    html, body, #deck { overflow: visible; height: auto; }
+    .slide { position: relative; opacity: 1 !important; visibility: visible !important; transform: none !important; page-break-after: always; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    #hud, #progress-bar, #hero-turbine-hitbox, #overview-modal { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LIVING BACKGROUND -->
+<div id="world-bg"></div>
+<canvas id="wind-canvas"></canvas>
+
+<!-- LAYERED BAEKDUDAEGAN MOUNTAIN RIDGE + ROTATING WIND TURBINES -->
+<div id="mountain-stage" class="state-intro" aria-hidden="true">
+  <svg class="mountain-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b4266" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#0b1f38" stop-opacity="0.98"/>
+      </linearGradient>
+      <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#12304d"/>
+        <stop offset="100%" stop-color="#081629"/>
+      </linearGradient>
+      <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0b2036"/>
+        <stop offset="100%" stop-color="#040b16"/>
+      </linearGradient>
+      <radialGradient id="horizonGlow" cx="50%" cy="62%" r="45%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+        <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Reusable Turbine Blade Group centered at (0,0) -->
+      <g id="turbine-blades">
+        <path d="M 0,0 L -4,-10 L -1.5,-78 Q 0,-84 1.5,-78 L 4,-10 Z" fill="#f1f5f9"/>
+        <path d="M 0,0 L -4,-10 L -1.5,-78 Q 0,-84 1.5,-78 L 4,-10 Z" fill="#e2e8f0" transform="rotate(120)"/>
+        <path d="M 0,0 L -4,-10 L -1.5,-78 Q 0,-84 1.5,-78 L 4,-10 Z" fill="#cbd5e1" transform="rotate(240)"/>
+        <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+        <circle cx="0" cy="0" r="2.6" fill="#38bdf8"/>
+      </g>
+    </defs>
+
+    <!-- Atmospheric Horizon Glow -->
+    <rect x="0" y="0" width="1600" height="900" fill="url(#horizonGlow)"/>
+
+    <!-- Distant Baekdudaegan Ridge -->
+    <path d="M0,690 Q180,555 360,615 T740,560 T1160,600 T1600,540 L1600,900 L0,900 Z" fill="url(#mtnFar)"/>
+
+    <!-- Background Turbines on Far Ridge -->
+    <g transform="translate(260, 588) scale(0.55)" opacity="0.68">
+      <path d="M -3,0 L -1.5,-115 L 1.5,-115 L 3,0 Z" fill="#94a3b8"/>
+      <g transform="translate(0,-115)"><g class="rotor-slow"><use href="#turbine-blades"/></g></g>
+    </g>
+    <g transform="translate(1320, 568) scale(0.58)" opacity="0.7">
+      <path d="M -3,0 L -1.5,-115 L 1.5,-115 L 3,0 Z" fill="#94a3b8"/>
+      <g transform="translate(0,-115)"><g class="rotor-med"><use href="#turbine-blades"/></g></g>
+    </g>
+
+    <!-- Mid Taebaek Gadeoksan Ridge -->
+    <path d="M0,745 Q240,645 480,685 T800,635 T1180,685 T1600,645 L1600,900 L0,900 Z" fill="url(#mtnMid)"/>
+
+    <!-- Mid-Ridge Companion Turbines -->
+    <g transform="translate(465, 678) scale(0.76)" opacity="0.88">
+      <path d="M -4,0 L -2,-125 L 2,-125 L 4,0 Z" fill="#cbd5e1"/>
+      <g transform="translate(0,-125)"><g class="rotor-med"><use href="#turbine-blades"/></g></g>
+    </g>
+    <g transform="translate(1135, 676) scale(0.78)" opacity="0.88">
+      <path d="M -4,0 L -2,-125 L 2,-125 L 4,0 Z" fill="#cbd5e1"/>
+      <g transform="translate(0,-125)"><g class="rotor-fast"><use href="#turbine-blades"/></g></g>
+    </g>
+
+    <!-- HERO CENTRAL WIND TURBINE (Clickable focal point on Slide 1 -> zooms in on Slide 2!) -->
+    <g id="hero-turbine-svg" transform="translate(800, 636) scale(1.18)">
+      <!-- Subtle glow behind hub -->
+      <circle cx="0" cy="-130" r="24" fill="#38bdf8" opacity="0.16"/>
+      <path d="M -5,2 L -2.2,-130 L 2.2,-130 L 5,2 Z" fill="#f8fafc"/>
+      <rect x="-5" y="-134" width="12" height="7" rx="3" fill="#e2e8f0"/>
+      <g transform="translate(0,-130)">
+        <g class="rotor-hero"><use href="#turbine-blades"/></g>
+      </g>
+    </g>
+
+    <!-- Foreground Dark Mountain Silhouette -->
+    <path d="M0,815 Q290,745 580,795 T1120,765 T1600,810 L1600,900 L0,900 Z" fill="url(#mtnNear)"/>
+  </svg>
+</div>
+
+<!-- CLICKABLE HERO TURBINE BUTTON (Slide 1 -> Zoom Close-up to Slide 2) -->
+<button id="hero-turbine-hitbox" type="button" aria-label="풍력발전기를 클릭해 발표 시작">
+  <span class="pulse-ring"></span>
+  <span class="pulse-ring"></span>
+  <span class="turbine-hint">풍력발전기를 눌러 바람 속으로 들어가기 →</span>
+</button>
+
+<!-- TOP PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- =========================================================
+     SLIDE DECK (11 STORY CHAPTERS)
+     ========================================================= -->
+<main id="deck">
+
+  <!-- SLIDE 1: INTRO — ONLY TOPIC-INTRODUCING PHRASE! -->
+  <section class="slide slide-intro active" data-mood="intro" data-stage="state-intro" data-title="인트로 — 바람을 읽고, 내일의 전기를 그리다">
+    <h1 class="intro-title reveal d1">바람을 읽고, 내일의 전기를 그리다</h1>
+    <p class="intro-sub reveal d2">태백 가덕산 풍력발전량 예측 — 오차의 꼬리를 따라간 5번의 여정</p>
+  </section>
+
+  <!-- SLIDE 2: ZOOMED-IN TURBINE HOOK — SHORT, PUNCHY FICTIONAL SCENARIO -->
+  <section class="slide" data-mood="dawn" data-stage="state-closeup" data-title="프롤로그 — 오후 1시의 승부">
+    <div class="hook-box reveal d1">
+      <div class="hook-time">시나리오 · 내일을 여는 오늘 오후 1시, 태백 가덕산 능선</div>
+      <p class="hook-prose">
+        내일 오후, 태백 산맥 너머로 거센 바람이 몰아칩니다.<br>
+        예측이 <em>6% 안쪽</em>이면 정산금은 100% 지켜지지만,<br>
+        단 <span class="danger">8%만 어긋나도 그 시간의 정산금은 단숨에 ‘0원’</span>이 됩니다.
+      </p>
+      <p class="hook-sub reveal d2">
+        아직 불지 않은 내일의 바람을 오늘 오후 1시에 숫자로 증명해야 하는 시간.<br>
+        이 이야기는 복잡한 공식의 나열이 아니라, <strong>“왜 틀렸을까?”라는 하나의 질문을 다섯 번 끝까지 밀어붙인 기록</strong>입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHAPTER 1 — 핵심 문제 정의 & 6%/8% 절벽 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="1장 · 우리가 처음 주목한 핵심">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag amber">Chapter 01 · 출발점</span>
+        <h2 class="slide-title">처음 우리가 주목한 것은 ‘평균 오차’가 아니라 ‘절벽’이었습니다</h2>
+        <p class="slide-lead">태백 가덕산 3개 발전단지(총 64.2 MW)의 내일 24시간 발전량을 맞히는 과제. 무작정 모델을 돌렸을 때 첫 기준 점수는 <strong>0.5770</strong>에 불과했습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-why">
+              <span class="step-badge">핵심 구조</span>
+              <div class="step-text">채점표는 <strong>평균 정확도(50%)</strong>와 <strong>정산 인센티브 비율(FICR, 50%)</strong>을 반씩 봅니다. 특히 바람이 많이 부는 고출력 시간대의 비중이 압도적입니다.</div>
+            </div>
+            <div class="step-item s-act">
+              <span class="step-badge">숨은 병목</span>
+              <div class="step-text">기준선에서 평균 정확도는 이미 0.86대였지만, <strong>정산 비율(FICR)은 겨우 0.29</strong>였습니다. 6%·8% 문턱을 넘지 못하면 점수가 벼랑 끝으로 떨어졌기 때문입니다.</div>
+            </div>
+            <div class="step-item s-next">
+              <span class="step-badge">첫 질문</span>
+              <div class="step-text"><strong>“기상 예보는 멀쩡한데, 왜 모델은 터무니없이 빗나갈까?”</strong> 데이터를 현미경으로 들여다보자 뜻밖의 진실이 나타났습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="viz-box">
+            <div>
+              <div class="viz-title">인터랙티브 체험: 예측 오차율에 따른 정산 단가 절벽</div>
+              <svg class="viz-svg" viewBox="0 0 460 190">
+                <!-- Grid -->
+                <line x1="45" y1="20" x2="45" y2="155" stroke="#475569" stroke-width="1.5"/>
+                <line x1="45" y1="155" x2="435" y2="155" stroke="#475569" stroke-width="1.5"/>
+                <!-- Zones -->
+                <rect x="46" y="30" width="150" height="124" fill="#34d399" opacity="0.16"/>
+                <rect x="196" y="60" width="50" height="94" fill="#fbbf24" opacity="0.18"/>
+                <rect x="246" y="120" width="185" height="34" fill="#fb7185" opacity="0.14"/>
+                <!-- Step function -->
+                <polyline points="46,32 196,32 196,62 246,62 246,153 430,153" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+                <!-- Labels -->
+                <text x="120" y="24" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">≤ 6% · 단가 4원 (100%)</text>
+                <text x="221" y="54" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">6~8% · 3원</text>
+                <text x="340" y="138" fill="#fb7185" font-size="12" font-weight="700" text-anchor="middle">8% 초과 · 0원 (절벽!)</text>
+                <!-- X ticks -->
+                <text x="46" y="174" fill="#94a3b8" font-size="11" text-anchor="middle">0%</text>
+                <text x="196" y="174" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">6%</text>
+                <text x="246" y="174" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">8%</text>
+                <text x="425" y="174" fill="#94a3b8" font-size="11" text-anchor="middle">15%+</text>
+                <!-- Live Marker -->
+                <line id="cliff-line" x1="170" y1="22" x2="170" y2="155" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle id="cliff-dot" cx="170" cy="32" r="6.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="cliff-slider-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem;">
+                <span>오차율 시뮬레이터: <strong id="cliff-err-val" style="color:#38bdf8;">5.0%</strong></span>
+                <span id="cliff-status" style="font-weight:800; color:#34d399;">정산 단가 4원 확보 (100%)</span>
+              </div>
+              <input id="cliff-slider" class="wind-slider" type="range" min="0" max="15" step="0.5" value="5">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CHAPTER 2 (CYCLE 1) — 정지 구간 정제 + 물리 파워커브 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="2장 · Cycle 1: 멈춘 날을 걷어내고 물리를 세우다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag">Chapter 02 · Cycle 1 (0.5770 → 0.6560)</span>
+        <h2 class="slide-title">고장 난 날을 걸러내고, ‘바람 → 전기’ 물리의 뼈대를 세웠습니다</h2>
+        <p class="slide-lead">발전기 현장 기록(SCADA)을 대조해보니, 바람이 세게 부는데도 정비·고장으로 멈춘 시간대가 섞여 있었습니다. 모델이 거짓말을 배우고 있었던 셈입니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-act">
+              <span class="step-badge">접근 1</span>
+              <div class="step-text"><strong>깨끗한 교과서 만들기:</strong> 학습 구간에서 터빈이 멈춘 이상·부분 정지 시간대를 정교하게 분리했습니다. (단, 미래 평가 기간의 현장 기록은 절대 보지 않는 엄격한 무누수 원칙 적용)</div>
+            </div>
+            <div class="step-item s-act">
+              <span class="step-badge">접근 2</span>
+              <div class="step-text"><strong>물리 뼈대 + 잔차 학습:</strong> 기상 예보를 먼저 ‘터빈이 느끼는 풍속’으로 보정한 뒤, 물리 발전곡선(Power Curve)으로 1차 발전량을 계산했습니다. 표 형태 데이터에 강한 <strong>트리 앙상블(LightGBM·XGBoost)</strong>은 그 미세한 오차(잔차)만 집중 학습하게 했습니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">결과</span>
+              <div class="step-text">단숨에 <strong>0.5770 → 0.6560 (+0.0790)</strong> 수직 도약! 정산 비율(FICR)도 0.29에서 <strong>0.434</strong>로 뛰어올랐습니다.</div>
+            </div>
+            <div class="step-item s-next">
+              <span class="step-badge">해석·한계</span>
+              <div class="step-text">하지만 트리 모델은 여전히 “평균적인 오차”를 줄이는 데만 집중할 뿐, <strong>6%·8% 절벽을 직접 겨냥해 학습하지 못했습니다.</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="score-strip">
+            <div class="metric-pill">
+              <div class="m-lbl">Gate A (2024 블라인드)</div>
+              <div class="m-val">0.6560</div>
+              <div class="m-sub">+0.0790 vs 기준선</div>
+            </div>
+            <div class="metric-pill">
+              <div class="m-lbl">정산 비율 (FICR)</div>
+              <div class="m-val">0.4343</div>
+              <div class="m-sub">0.2905 → 0.4343</div>
+            </div>
+          </div>
+          <div class="viz-title">Cycle 1 핵심 파이프라인: ‘직접 예측’에서 ‘물리 + 잔차’로</div>
+          <svg class="viz-svg" viewBox="0 0 460 195">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <!-- Boxes -->
+            <rect x="10" y="24" width="115" height="62" rx="10" fill="#0f2947" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="67" y="50" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">LDAPS · GFS</text>
+            <text x="67" y="68" fill="#94a3b8" font-size="10.5" text-anchor="middle">전날 13시 기상예보</text>
+
+            <line x1="126" y1="55" x2="162" y2="55" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+            <rect x="166" y="24" width="128" height="62" rx="10" fill="#133a5c" stroke="#2dd4bf" stroke-width="1.5"/>
+            <text x="230" y="49" fill="#2dd4bf" font-size="12" font-weight="700" text-anchor="middle">1단계: 물리 뼈대</text>
+            <text x="230" y="68" fill="#cbd5e1" font-size="10.5" text-anchor="middle">풍속 보정 → 발전곡선</text>
+
+            <line x1="295" y1="55" x2="331" y2="55" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+            <rect x="335" y="24" width="115" height="62" rx="10" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="392" y="49" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">2단계: 트리 잔차</text>
+            <text x="392" y="68" fill="#cbd5e1" font-size="10.5" text-anchor="middle">미세 지형 오차 보정</text>
+
+            <!-- Bottom comparison bars -->
+            <text x="14" y="122" fill="#94a3b8" font-size="11.5" font-weight="700">기준선 (E002)</text>
+            <rect x="125" y="110" width="190" height="16" rx="6" fill="#334155"/>
+            <text x="323" y="122" fill="#cbd5e1" font-size="11.5" font-weight="700">0.5770</text>
+
+            <text x="14" y="152" fill="#38bdf8" font-size="11.5" font-weight="700">정지 정제 + 트리</text>
+            <rect x="125" y="140" width="252" height="16" rx="6" fill="#0284c7"/>
+            <text x="385" y="152" fill="#7dd3fc" font-size="11.5" font-weight="700">0.6334</text>
+
+            <text x="14" y="182" fill="#34d399" font-size="11.5" font-weight="700">물리 잔차 + 앙상블</text>
+            <rect x="125" y="170" width="286" height="16" rx="6" fill="#10b981"/>
+            <text x="419" y="182" fill="#34d399" font-size="11.5" font-weight="800">0.6560</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: CHAPTER 3 (CYCLE 2) — 채점표 직접 학습 + 오차 해부 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="3장 · Cycle 2: 채점표의 언어로 직접 학습하다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag">Chapter 03 · Cycle 2 (0.6560 → 0.6667)</span>
+        <h2 class="slide-title">“채점표 자체가 목표가 되게 하자” — 그리고 드러난 진짜 적</h2>
+        <p class="slide-lead">평균 오차를 줄이는 일반 학습 대신, 6%·8% 정산 보상 구조를 매끄러운 곡선으로 바꿔 모델이 처음부터 정산금을 최대화하도록 설계했습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-act">
+              <span class="step-badge">접근</span>
+              <div class="step-text"><strong>맞춤형 목표함수(Smooth-FICR)</strong>를 직접 구현해 트리 모델과 <strong>신경망(Tabular ResNet)</strong>에 이식하고, 주변 16개 격자 바람장 정보를 더했습니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">결과</span>
+              <div class="step-text">단숨에 <strong>0.6667 (+0.0107)</strong> 달성! 정산 비율도 0.453까지 상승했습니다.</div>
+            </div>
+            <div class="step-item s-next">
+              <span class="step-badge">결정적 진단</span>
+              <div class="step-text">여기서 멈추지 않고 “남은 오차는 어디서 오는가?”를 끝까지 분해했습니다. 결과는 충격적이었습니다.<br>
+              ① 전체 오차의 <strong>71.1%는 기상 예보 풍속 자체의 오차</strong>,<br>
+              ② 크게 틀린 날의 <strong>65.9%는 바람이 1~3시간 일찍·늦게 도착하는 ‘시간 밀림’</strong>이었습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="score-strip">
+            <div class="metric-pill">
+              <div class="m-lbl">Cycle 2 최종</div>
+              <div class="m-val">0.6667</div>
+              <div class="m-sub">+0.0107 vs Cycle 1</div>
+            </div>
+            <div class="metric-pill coral">
+              <div class="m-lbl">오차 해부 핵심 발견</div>
+              <div class="m-val">71.1% / 65.9%</div>
+              <div class="m-sub">풍속 오차 / 시간 밀림</div>
+            </div>
+          </div>
+          <div class="viz-title">오차의 정체: ‘어느 한 시간’만 봐서는 잡을 수 없는 시간 밀림</div>
+          <svg class="viz-svg" viewBox="0 0 460 185">
+            <!-- Phase shift visual -->
+            <line x1="32" y1="150" x2="438" y2="150" stroke="#475569" stroke-width="1.4"/>
+            <text x="235" y="172" fill="#94a3b8" font-size="11" text-anchor="middle">하루 24시간 흐름 (00시 → 24시)</text>
+            <!-- Forecast curve (earlier) -->
+            <path d="M 38,136 C 95,132 135,34 195,38 C 255,42 295,126 430,132" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-dasharray="6 4"/>
+            <!-- Actual curve (shifted +2h) -->
+            <path d="M 38,138 C 135,134 185,34 245,38 C 305,42 345,126 430,134" fill="none" stroke="#fb7185" stroke-width="3.2"/>
+            <!-- Shift Arrow -->
+            <line x1="196" y1="54" x2="244" y2="54" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arr)"/>
+            <text x="220" y="45" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">±1~3h 위상 밀림!</text>
+            <!-- Legend -->
+            <line x1="275" y1="18" x2="300" y2="18" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <text x="306" y="22" fill="#bae6fd" font-size="11">기상 예보</text>
+            <line x1="365" y1="18" x2="390" y2="18" stroke="#fb7185" stroke-width="3"/>
+            <text x="396" y="22" fill="#fecdd3" font-size="11">실제 발전</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHAPTER 4 (CYCLE 3) — 24시간 시퀀스 신경망 & 4-계열 앙상블 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="4장 · Cycle 3: 하루의 바람 흐름을 통째로 읽다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag">Chapter 04 · Cycle 3 (0.6667 → 0.6713)</span>
+        <h2 class="slide-title">한 시간씩 끊어 보던 시야를 ‘하루 24시간 전체’로 넓혔습니다</h2>
+        <p class="slide-lead">바람이 2시간 늦게 도착하는 현상은 한 시점만 보는 트리 모델로는 잡기 어렵습니다. 그래서 우리는 하루의 바람 궤적 전체를 읽는 구조로 눈을 돌렸습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-act">
+              <span class="step-badge">접근 1</span>
+              <div class="step-text"><strong>24시간 시퀀스 신경망(1D-CNN + BiGRU):</strong> 하루 24시간과 3개 발전단지의 기상 변화를 영화 필름처럼 통째로 읽어, 바람의 도착 타이밍과 급변 패턴을 학습시켰습니다.</div>
+            </div>
+            <div class="step-item s-act">
+              <span class="step-badge">접근 2</span>
+              <div class="step-text"><strong>이질적 4대 계열 결합 + 과적합 차단:</strong> GPU 트리(XGBoost), 24시간 시퀀스 신경망, 분위수 모델, 정밀 트리를 <strong>과거 연도(2023) 검증만으로 엄격히 조합</strong>했습니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">결과</span>
+              <div class="step-text">마의 0.67 벽을 넘어 <strong>0.6713 (FICR 0.4612)</strong> 달성! 시퀀스 신경망은 단독으로도 가장 취약한 3번 단지에서 역대 최고 정산율을 기록했습니다.</div>
+            </div>
+            <div class="step-item s-next">
+              <span class="step-badge">해석·한계</span>
+              <div class="step-text">하지만 대부분의 트리 모델이 <strong>같은 1단계 풍속 예측에 의존</strong>하다 보니, 기상 예보가 크게 흔들릴 때 다 같이 같은 방향으로 틀리는 한계가 보였습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="score-strip">
+            <div class="metric-pill">
+              <div class="m-lbl">Gate A (2024 블라인드)</div>
+              <div class="m-val">0.6713</div>
+              <div class="m-sub">0.67 벽 최초 돌파!</div>
+            </div>
+            <div class="metric-pill">
+              <div class="m-lbl">Gate B (12-Fold CV)</div>
+              <div class="m-val">0.6617</div>
+              <div class="m-sub">+0.0028 vs Cycle 2</div>
+            </div>
+          </div>
+          <div class="viz-title">서로 다른 눈으로 바람을 읽는 4대 직교 모델 조합</div>
+          <svg class="viz-svg" viewBox="0 0 460 180">
+            <!-- 4 horizontal weight bars -->
+            <text x="12" y="32" fill="#e2e8f0" font-size="12" font-weight="700">GPU 깊이형 트리 (XGBoost)</text>
+            <rect x="200" y="18" width="180" height="20" rx="6" fill="#0ea5e9"/>
+            <text x="388" y="33" fill="#7dd3fc" font-size="12" font-weight="800">40%</text>
+
+            <text x="12" y="72" fill="#e2e8f0" font-size="12" font-weight="700">24시간 시퀀스 신경망 (BiGRU)</text>
+            <rect x="200" y="58" width="158" height="20" rx="6" fill="#8b5cf6"/>
+            <text x="366" y="73" fill="#c4b5fd" font-size="12" font-weight="800">35%</text>
+
+            <text x="12" y="112" fill="#e2e8f0" font-size="12" font-weight="700">분위수 불확실성 모델 (CQR)</text>
+            <rect x="200" y="98" width="90" height="20" rx="6" fill="#14b8a6"/>
+            <text x="298" y="113" fill="#5eead4" font-size="12" font-weight="800">20%</text>
+
+            <text x="12" y="152" fill="#e2e8f0" font-size="12" font-weight="700">정밀 리프형 트리 (LightGBM)</text>
+            <rect x="200" y="138" width="26" height="20" rx="6" fill="#f59e0b"/>
+            <text x="234" y="153" fill="#fde68a" font-size="12" font-weight="800">5%</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHAPTER 5 (CYCLE 4) — 0-트리 물리 신경망 & '천장'의 고민 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="5장 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag amber">Chapter 05 · Cycle 4 (0.6716 / CV 0.6669)</span>
+        <h2 class="slide-title">트리의 틀을 완전히 깼습니다 — 그리고 “여기가 한계일까?” 물었습니다</h2>
+        <p class="slide-lead">트리 모델과 진짜로 다른 실수를 하는 모델을 만들기 위해, 기상에서 발전량까지 미분 가능한 물리 법칙으로 한 번에 연결하는 신경망을 구축했습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-act">
+              <span class="step-badge">접근</span>
+              <div class="step-text">트리를 단 하나도 쓰지 않는 <strong>‘0-트리 물리 End-to-End 신경망’</strong>과, 모든 분기를 대칭으로 쌓아 과적합을 막는 <strong>‘대칭 트리 분위수 모델(CatBoost)’</strong>을 새롭게 결합했습니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">결과</span>
+              <div class="step-text">2년 전체 교차검증(Gate B)은 <strong>0.6617 → 0.6669 (+0.0052)</strong>로 크게 탄탄해졌지만, 2024년 블라인드 점수는 <strong>0.6713 → 0.6716 (+0.0003)</strong>으로 정체되었습니다.</div>
+            </div>
+            <div class="step-item s-next">
+              <span class="step-badge">전환점</span>
+              <div class="step-text"><strong>“제공된 데이터만으로는 0.671이 천장일까?”</strong><br>
+              그 순간, 대회 1등의 핵심 통찰이 우리의 고정관념 두 가지를 정면으로 흔들었습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="score-strip">
+            <div class="metric-pill">
+              <div class="m-lbl">Gate A (정체 구간)</div>
+              <div class="m-val">0.6716</div>
+              <div class="m-sub">+0.0003 (수확 체감)</div>
+            </div>
+            <div class="metric-pill">
+              <div class="m-lbl">Gate B (안정성 도약)</div>
+              <div class="m-val">0.6669</div>
+              <div class="m-sub">+0.0052 vs Cycle 3</div>
+            </div>
+          </div>
+          <div class="viz-title">천장 앞에서 던진 두 가지 근본 질문 (Cycle 5의 씨앗)</div>
+          <div class="story-chain" style="margin-top:10px;">
+            <div class="step-item s-why" style="grid-template-columns:42px 1fr;">
+              <span class="step-badge">Q1</span>
+              <div class="step-text"><strong>공간을 너무 좁게 본 건 아닐까?</strong> 발전기 바로 위 격자만 볼 게 아니라, <strong>백두대간 능선 양쪽(영서 내륙 ↔ 동해안)의 기압·온습도 차이</strong>를 봐야 하지 않을까?</div>
+            </div>
+            <div class="step-item s-next" style="grid-template-columns:42px 1fr;">
+              <span class="step-badge">Q2</span>
+              <div class="step-text"><strong>예측을 너무 일찍 하나의 숫자로 줄인 건 아닐까?</strong> 각 모델의 ‘점’을 평균 내지 말고, <strong>모델들의 ‘예측 분포’를 합친 뒤 마지막에 단 한 번 기대 정산금을 최대화</strong>하면 어떨까?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CHAPTER 6 (CYCLE 5 — 발상의 전환 ①) 능선 양측 + 117m 허브 보정 -->
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="6장 · Cycle 5 전환 ①: 산 너머의 바람을 보다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag teal">Chapter 06 · Cycle 5 발상의 전환 ①</span>
+        <h2 class="slide-title">산 너머를 보자, 닫혀 있던 천장이 열렸습니다</h2>
+        <p class="slide-lead">가덕산은 백두대간 능선 위에 서 있습니다. 서쪽 영서 내륙과 동쪽 동해안(해수면 기압 102.7 kPa) 사이의 거대한 기압차와 푄(Foehn) 현상이 능선 바람을 지배합니다.</p>
+      </div>
+
+      <div class="grid-2 wide-right">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-why">
+              <span class="step-badge">실증 발견</span>
+              <div class="step-text">4차 최고 모델의 남은 오차를 능선 양측 기상 차이와 비교하자, <strong>서-동 풍속차·기압차·습도차(푄)와 뚜렷한 상관(r ≈ 0.09~0.10)</strong>이 숨어 있었습니다.</div>
+            </div>
+            <div class="step-item s-act">
+              <span class="step-badge">해법</span>
+              <div class="step-text">① 백두대간 <strong>서측·능선·동측 32개 지형 횡단 피처(F9)</strong>를 새로 설계하고,<br>② 기상 예보를 실제 터빈 높이인 <strong>117m 허브 풍속의 분포(하한·중앙·상한)</strong>로 정밀 보정(MOS-v3)했습니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">전 계열 신기록</span>
+              <div class="step-text">이 단 하나의 전환만으로 <strong>4개 이질 단일 모델 전원이 이전 기록을 동시 경신</strong>했습니다! (LGB <strong>0.6697</strong>, XGB CV <strong>0.6647</strong>, CatBoost <strong>0.6662</strong>, 0-트리 신경망 <strong>0.6662</strong>)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="viz-title">백두대간 단면도: 서측(영서) ↔ 태백 가덕산(117m 허브) ↔ 동측(동해안)</div>
+          <svg class="viz-svg" viewBox="0 0 500 235">
+            <defs>
+              <linearGradient id="ridgeFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e4b6e"/>
+                <stop offset="100%" stop-color="#071324"/>
+              </linearGradient>
+            </defs>
+            <!-- Mountain cross-section -->
+            <path d="M 10,195 L 120,160 L 248,88 L 370,178 L 490,202 L 490,225 L 10,225 Z" fill="url(#ridgeFill)" stroke="#38bdf8" stroke-width="1.8"/>
+            <!-- East Sea water -->
+            <rect x="395" y="202" width="95" height="23" fill="#0284c7" opacity="0.45"/>
+            <text x="442" y="218" fill="#bae6fd" font-size="10.5" font-weight="700" text-anchor="middle">동해안 (102.7 kPa)</text>
+            <text x="72" y="218" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">영서 내륙 (~94 kPa)</text>
+
+            <!-- Turbine on crest -->
+            <g transform="translate(248, 88) scale(0.45)">
+              <path d="M -5,0 L -2.5,-95 L 2.5,-95 L 5,0 Z" fill="#f8fafc"/>
+              <g transform="translate(0,-95)"><g class="rotor-fast"><use href="#turbine-blades"/></g></g>
+            </g>
+            <text x="248" y="22" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">가덕산 정상 · 117m 허브 풍속 MOS-v3</text>
+
+            <!-- Animated-style airflow across ridge -->
+            <path d="M 35,125 Q 155,112 238,56 Q 325,52 445,148" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+            <text x="122" y="96" fill="#7dd3fc" font-size="11" font-weight="700">습윤·고압 유입</text>
+            <text x="382" y="102" fill="#fb7185" font-size="11" font-weight="700">양간지풍 · 푄 승온/건조</text>
+
+            <!-- Mini single-model gain badges -->
+            <rect x="18" y="148" width="102" height="34" rx="7" fill="rgba(7,19,36,0.85)" stroke="#34d399"/>
+            <text x="69" y="162" fill="#94a3b8" font-size="9.5" text-anchor="middle">LGB 단일</text>
+            <text x="69" y="176" fill="#34d399" font-size="11.5" font-weight="800" text-anchor="middle">0.6697 (+0.0025)</text>
+
+            <rect x="374" y="148" width="108" height="34" rx="7" fill="rgba(7,19,36,0.85)" stroke="#a78bfa"/>
+            <text x="428" y="162" fill="#94a3b8" font-size="9.5" text-anchor="middle">0-Tree NN 단일</text>
+            <text x="428" y="176" fill="#c4b5fd" font-size="11.5" font-weight="800" text-anchor="middle">0.6662 (+0.0080)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: CHAPTER 7 (CYCLE 5 — 발상의 전환 ②) 혼합 분포 + 최종 의사결정 레이어 -->
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="7장 · Cycle 5 전환 ②: 숫자가 아닌 분포로 결정하다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag coral">Chapter 07 · Cycle 5 발상의 전환 ② — 결정적 돌파</span>
+        <h2 class="slide-title">단순 평균을 버리고, ‘확률 분포 위의 최적 의사결정’을 세웠습니다</h2>
+        <p class="slide-lead">서로 다른 4개 모델(대칭 트리 · GPU 트리 · 0-트리 물리 신경망 · 정밀 트리)의 <strong>19단계 예측 분포를 하나로 합친 뒤</strong>, 마지막에 단 한 번 기대 정산금을 최대화하는 값을 선택했습니다.</p>
+      </div>
+
+      <div class="grid-2 wide-right">
+        <div class="card climax reveal d1">
+          <div class="score-strip">
+            <div class="metric-pill">
+              <div class="m-lbl">Gate A Clean (역대 최고!)</div>
+              <div class="m-val" style="color:#fbbf24;">0.6775</div>
+              <div class="m-sub">+0.0158 vs 중앙값 · +0.0059 vs C4</div>
+            </div>
+            <div class="metric-pill">
+              <div class="m-lbl">정산 비율 (FICR)</div>
+              <div class="m-val" style="color:#34d399;">0.4736</div>
+              <div class="m-sub">+0.0386 vs 중앙값!</div>
+            </div>
+          </div>
+          <div class="story-chain">
+            <div class="step-item s-why">
+              <span class="step-badge">왜 통했나</span>
+              <div class="step-text">모델 간 의견이 갈릴 때 단순 평균을 내면 양쪽 어느 6% 구간에도 못 들어가 <strong>0원 절벽</strong>에 빠집니다. 의사결정 레이어는 <strong>기대 보상이 가장 높은 봉우리</strong>를 정밀 조준합니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">최대 수혜</span>
+              <div class="step-text">가장 예측이 까다롭던 <strong>3번 단지(UNISON)가 0.6385 → 0.6539 (+0.0154)</strong>로 폭발적 도약을 이루었고, 4개 모델이 30/30/25/15로 균형 있게 결합되었습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div class="viz-title" style="margin:0;">인터랙티브 비교: 모델 의견이 갈릴 때의 선택</div>
+            <div class="toggle-bar" style="margin:0;">
+              <button id="btn-mode-med" class="toggle-btn" type="button">단순 중앙값 (0.6617)</button>
+              <button id="btn-mode-dec" class="toggle-btn active coral-btn" type="button">기대점수 의사결정 (0.6775)</button>
+            </div>
+          </div>
+
+          <svg class="viz-svg" viewBox="0 0 480 205" style="margin-top:8px;">
+            <line x1="28" y1="168" x2="455" y2="168" stroke="#475569" stroke-width="1.5"/>
+            <!-- Bimodal mixture curve (Tree mode vs Neural mode) -->
+            <path d="M 35,166 C 95,166 135,58 178,58 C 216,58 226,144 252,144 C 282,144 300,46 342,46 C 385,46 410,166 450,166 Z"
+                  fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="2.6"/>
+            <text x="176" y="46" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">트리 분포 봉우리</text>
+            <text x="342" y="34" fill="#c4b5fd" font-size="11" font-weight="700" text-anchor="middle">신경망 분포 (고출력)</text>
+
+            <!-- Active ±6% Reward Band (moves dynamically on click!) -->
+            <rect id="dec-band" x="306" y="24" width="72" height="143" fill="#34d399" opacity="0.24" rx="4"/>
+            <line id="dec-line" x1="342" y1="22" x2="342" y2="168" stroke="#34d399" stroke-width="3"/>
+            <circle id="dec-dot" cx="342" cy="46" r="6.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
+            <text id="dec-label" x="240" y="192" fill="#34d399" font-size="11.8" font-weight="800" text-anchor="middle">의사결정 레이어: 고효용 봉우리 정조준! (정산금 극대화)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: EPILOGUE — 5개 사이클 전체 궤적 & 2025 최종 완성 -->
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="에필로그 · 5번의 질문이 만든 궤적">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag teal">Epilogue · Journey Complete</span>
+        <h2 class="slide-title">질문 하나가 다음 사이클을 열며, 0.577에서 0.6775까지 왔습니다</h2>
+        <p class="slide-lead">외부 데이터 없이 제공된 데이터만으로 5개 사이클을 완주했습니다. 각 지점을 클릭해 그 시점의 핵심 전환점을 확인해 보세요.</p>
+      </div>
+
+      <div class="card highlight reveal d1" style="margin-top:16px;">
+        <svg id="journey-svg" class="viz-svg" viewBox="0 0 1000 225">
+          <!-- Horizontal guidelines -->
+          <line x1="65" y1="36"  x2="950" y2="36"  stroke="#334155" stroke-dasharray="4 4"/>
+          <line x1="65" y1="88"  x2="950" y2="88"  stroke="#334155" stroke-dasharray="4 4"/>
+          <line x1="65" y1="140" x2="950" y2="140" stroke="#334155" stroke-dasharray="4 4"/>
+          <line x1="65" y1="188" x2="950" y2="188" stroke="#475569"/>
+          <text x="54" y="40"  fill="#94a3b8" font-size="12" text-anchor="end">0.68</text>
+          <text x="54" y="92"  fill="#94a3b8" font-size="12" text-anchor="end">0.64</text>
+          <text x="54" y="144" fill="#94a3b8" font-size="12" text-anchor="end">0.60</text>
+          <text x="54" y="192" fill="#94a3b8" font-size="12" text-anchor="end">0.56</text>
+
+          <!-- Area & Line -->
+          <defs>
+            <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="65%" stop-color="#2dd4bf"/>
+              <stop offset="100%" stop-color="#fb7185"/>
+            </linearGradient>
+          </defs>
+          <polyline points="110,166 270,67 430,53 590,47 750,47 910,39" fill="none" stroke="url(#arcGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Clickable Milestone Nodes -->
+          <g class="j-node" data-idx="0" style="cursor:pointer;">
+            <circle cx="110" cy="166" r="11" fill="#64748b" stroke="#fff" stroke-width="2.5"/>
+            <text x="110" y="148" fill="#cbd5e1" font-size="13" font-weight="800" text-anchor="middle">0.5770</text>
+            <text x="110" y="210" fill="#cbd5e1" font-size="12" font-weight="700" text-anchor="middle">기준선</text>
+          </g>
+          <g class="j-node" data-idx="1" style="cursor:pointer;">
+            <circle cx="270" cy="67" r="11" fill="#0ea5e9" stroke="#fff" stroke-width="2.5"/>
+            <text x="270" y="49" fill="#7dd3fc" font-size="13" font-weight="800" text-anchor="middle">0.6560</text>
+            <text x="270" y="210" fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle">Cycle 1</text>
+          </g>
+          <g class="j-node" data-idx="2" style="cursor:pointer;">
+            <circle cx="430" cy="53" r="11" fill="#14b8a6" stroke="#fff" stroke-width="2.5"/>
+            <text x="430" y="35" fill="#5eead4" font-size="13" font-weight="800" text-anchor="middle">0.6667</text>
+            <text x="430" y="210" fill="#99f6e4" font-size="12" font-weight="700" text-anchor="middle">Cycle 2</text>
+          </g>
+          <g class="j-node" data-idx="3" style="cursor:pointer;">
+            <circle cx="590" cy="47" r="11" fill="#6366f1" stroke="#fff" stroke-width="2.5"/>
+            <text x="590" y="29" fill="#c7d2fe" font-size="13" font-weight="800" text-anchor="middle">0.6713</text>
+            <text x="590" y="210" fill="#c7d2fe" font-size="12" font-weight="700" text-anchor="middle">Cycle 3</text>
+          </g>
+          <g class="j-node" data-idx="4" style="cursor:pointer;">
+            <circle cx="750" cy="47" r="11" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+            <text x="750" y="29" fill="#fde68a" font-size="13" font-weight="800" text-anchor="middle">0.6716</text>
+            <text x="750" y="210" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">Cycle 4</text>
+          </g>
+          <g class="j-node" data-idx="5" style="cursor:pointer;">
+            <circle cx="910" cy="39" r="14" fill="#e11d48" stroke="#fbbf24" stroke-width="3"/>
+            <text x="910" y="19" fill="#fbbf24" font-size="15" font-weight="900" text-anchor="middle">0.6775</text>
+            <text x="910" y="210" fill="#fda4af" font-size="13" font-weight="800" text-anchor="middle">Cycle 5 최종</text>
+          </g>
+        </svg>
+
+        <div id="journey-detail" style="margin-top:12px; padding:14px 18px; border-radius:12px; background:rgba(7,17,34,0.75); border-left:4px solid #fb7185; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div>
+            <div id="jd-title" style="font-weight:800; color:#fbbf24; font-size:1rem;">Cycle 5 최종 (0.6775 / CV 0.6682 / FICR 0.4736)</div>
+            <div id="jd-body" style="color:#e2e8f0; font-size:0.92rem; margin-top:4px;">백두대간 능선 양측 기상차(F9) + 117m 허브 풍속 분포 보정 + 4대 직교 19-분위수 혼합 분포 의사결정 레이어로 모든 평가지표 역대 최고치 동시 돌파.</div>
+          </div>
+          <div class="pill-row" style="margin:0;">
+            <span class="soft-pill">2025년 8,760시간 최종 제출 6/6 PASS</span>
+            <span class="soft-pill">외부 데이터 0 · 무누수 검증</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: FINALE -->
+  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="엔딩 · 질문의 연쇄">
+    <div class="finale-box reveal d1">
+      <span class="chapter-tag">Finale · BARAM 2026</span>
+      <h2 class="slide-title" style="margin-top:8px;">
+        좋은 예측은 화려한 모델 하나가 아니라,<br>
+        오차의 원인을 끝까지 따라가는<br>
+        <span style="color:#38bdf8;">질문의 연쇄</span>에서 완성됩니다.
+      </h2>
+      <p class="slide-lead" style="margin:14px auto 0; text-align:center;">
+        멈춘 터빈을 걷어내고, 물리를 세우고, 하루의 흐름을 읽고,<br>
+        산 너머의 바람과 불확실성의 분포로 내일의 전기를 그려냈습니다.
+      </p>
+      <button id="restart-btn" class="restart-btn" type="button">↻ 첫 장면(태백 산맥)으로 돌아가기</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM-RIGHT NAVIGATION HUD -->
+<div id="hud" class="intro-subtle">
+  <button id="btn-prev" class="hud-btn" type="button" title="이전 슬라이드 (←)">‹</button>
+  <span id="slide-counter">01 / 11</span>
+  <button id="btn-next" class="hud-btn" type="button" title="다음 슬라이드 (→)">›</button>
+  <button id="btn-grid" class="hud-btn" type="button" title="전체 목차 (G)">⊞</button>
+  <button id="btn-fs"   class="hud-btn" type="button" title="전체화면 (F)">⛶</button>
+</div>
+
+<!-- OVERVIEW GRID MODAL (Press G) -->
+<div id="overview-modal" role="dialog" aria-label="슬라이드 전체 목차">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="font-size:1.35rem; color:#fff;">발표 전체 목차 (클릭하여 이동 · ESC 닫기)</h2>
+    <button id="btn-close-ov" class="hud-btn" type="button">✕</button>
+  </div>
+  <div id="ov-grid" class="ov-grid"></div>
+</div>
+
+<script>
+(() => {
+  /* =========================================================
+     1. ANIMATED WIND STREAMLINES ON HTML5 CANVAS
+     ========================================================= */
+  const canvas = document.getElementById('wind-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+  let windBoost = 1.0;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const streams = Array.from({ length: 42 }, (_, i) => ({
+    x: Math.random() * 1600,
+    y: Math.random() * 780,
+    len: 70 + Math.random() * 160,
+    speed: 1.4 + Math.random() * 2.4,
+    amp: 4 + Math.random() * 10,
+    freq: 0.004 + Math.random() * 0.006,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.07 + Math.random() * 0.16,
+    width: 1 + Math.random() * 1.3,
+  }));
+
+  function animateWind(t) {
+    ctx.clearRect(0, 0, W, H);
+    const time = t * 0.001;
+    windBoost += (1.0 - windBoost) * 0.04;
+
+    for (const s of streams) {
+      s.x += s.speed * windBoost;
+      if (s.x - s.len > W) {
+        s.x = -s.len * 0.5;
+        s.y = Math.random() * H * 0.82;
+      }
+      ctx.beginPath();
+      const steps = 10;
+      for (let k = 0; k <= steps; k++) {
+        const px = s.x - (s.len * k) / steps;
+        const py = s.y + Math.sin(px * s.freq + time * 1.5 + s.phase) * s.amp;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y);
+      grad.addColorStop(0, `rgba(186, 230, 253, ${s.alpha * windBoost})`);
+      grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = s.width;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    requestAnimationFrame(animateWind);
+  }
+  requestAnimationFrame(animateWind);
+
+  /* =========================================================
+     2. SLIDE NAVIGATION & CINEMATIC TURBINE CLOSE-UP
+     ========================================================= */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const worldBg = document.getElementById('world-bg');
+  const stage = document.getElementById('mountain-stage');
+  const hitbox = document.getElementById('hero-turbine-hitbox');
+  const progress = document.getElementById('progress-bar');
+  const counter = document.getElementById('slide-counter');
+  const hud = document.getElementById('hud');
+  const ovModal = document.getElementById('overview-modal');
+  const ovGrid = document.getElementById('ov-grid');
+
+  let cur = 0;
+  let isTransitioning = false;
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'ov-card' + (i === cur ? ' current' : '');
+      div.innerHTML = `<div style="font-size:0.78rem; color:#38bdf8; font-weight:800;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+                       <div style="font-size:0.95rem; color:#fff; font-weight:700; margin-top:6px;">${s.dataset.title || ''}</div>`;
+      div.onclick = () => { ovModal.classList.remove('open'); goTo(i); };
+      ovGrid.appendChild(div);
+    });
+  }
+
+  function applyMoodAndStage(idx) {
+    const target = slides[idx];
+    const mood = target.dataset.mood || 'deep';
+    const st = target.dataset.stage || 'state-ambient';
+    worldBg.className = mood === 'intro' ? '' : `mood-${mood}`;
+    stage.className = st;
+    hitbox.classList.toggle('hidden', idx !== 0);
+    hud.classList.toggle('intro-subtle', idx === 0);
+  }
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= slides.length || idx === cur || isTransitioning) return;
+
+    // Special cinematic close-up zoom when leaving Intro (0) -> Hook (1)!
+    if (cur === 0 && idx === 1) {
+      isTransitioning = true;
+      windBoost = 3.2; // gust of wind as we zoom into the spinning turbine!
+      slides[0].classList.remove('active');
+      hitbox.classList.add('hidden');
+      worldBg.className = 'mood-dawn';
+      stage.className = 'state-closeup';
+
+      setTimeout(() => {
+        cur = 1;
+        slides[1].classList.add('active');
+        updateHud();
+        isTransitioning = false;
+      }, 680);
+      return;
+    }
+
+    slides[cur].classList.remove('active');
+    cur = idx;
+    applyMoodAndStage(cur);
+    slides[cur].classList.add('active');
+    windBoost = 1.8;
+    updateHud();
+  }
+
+  function updateHud() {
+    const pct = (cur / (slides.length - 1)) * 100;
+    progress.style.width = `${pct}%`;
+    counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  }
+
+  // Click Hero Wind Turbine -> Zoom Close-up!
+  hitbox.addEventListener('click', () => goTo(1));
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(cur - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(cur + 1));
+  document.getElementById('restart-btn').addEventListener('click', () => goTo(0));
+  document.getElementById('btn-grid').addEventListener('click', () => { renderOverview(); ovModal.classList.toggle('open'); });
+  document.getElementById('btn-close-ov').addEventListener('click', () => ovModal.classList.remove('open'));
+  document.getElementById('btn-fs').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { ovModal.classList.remove('open'); return; }
+    if (e.key === 'g' || e.key === 'G') { renderOverview(); ovModal.classList.toggle('open'); return; }
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+      return;
+    }
+    if (ovModal.classList.contains('open')) return;
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); goTo(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(cur - 1); }
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  /* =========================================================
+     3. SLIDE 3 INTERACTIVE 6%/8% CLIFF SIMULATOR
+     ========================================================= */
+  const slider = document.getElementById('cliff-slider');
+  const errVal = document.getElementById('cliff-err-val');
+  const cliffStatus = document.getElementById('cliff-status');
+  const cliffLine = document.getElementById('cliff-line');
+  const cliffDot = document.getElementById('cliff-dot');
+
+  function updateCliff(v) {
+    const x = 46 + (v / 15) * (430 - 46);
+    let y = 32, col = '#34d399', msg = '정산 단가 4원 확보 (100%)';
+    if (v > 8.0) { y = 153; col = '#fb7185'; msg = '정산 단가 0원 — 절벽 추락!'; }
+    else if (v > 6.0) { y = 62; col = '#fbbf24'; msg = '정산 단가 3원 (75% 보전)'; }
+    errVal.textContent = `${v.toFixed(1)}%`;
+    cliffStatus.textContent = msg;
+    cliffStatus.style.color = col;
+    cliffLine.setAttribute('x1', x); cliffLine.setAttribute('x2', x);
+    cliffDot.setAttribute('cx', x); cliffDot.setAttribute('cy', y); cliffDot.setAttribute('fill', col);
+  }
+  slider.addEventListener('input', (e) => updateCliff(parseFloat(e.target.value)));
+  updateCliff(5.0);
+
+  /* =========================================================
+     4. SLIDE 9 INTERACTIVE DECISION LAYER TOGGLE
+     ========================================================= */
+  const btnMed = document.getElementById('btn-mode-med');
+  const btnDec = document.getElementById('btn-mode-dec');
+  const decBand = document.getElementById('dec-band');
+  const decLine = document.getElementById('dec-line');
+  const decDot = document.getElementById('dec-dot');
+  const decLabel = document.getElementById('dec-label');
+
+  function setDecisionMode(mode) {
+    if (mode === 'med') {
+      btnMed.classList.add('active'); btnDec.classList.remove('active');
+      decBand.setAttribute('x', '216'); decBand.setAttribute('fill', '#fb7185');
+      decLine.setAttribute('x1', '252'); decLine.setAttribute('x2', '252'); decLine.setAttribute('stroke', '#fb7185');
+      decDot.setAttribute('cx', '252'); decDot.setAttribute('cy', '144'); decDot.setAttribute('fill', '#fb7185');
+      decLabel.setAttribute('x', '240'); decLabel.setAttribute('fill', '#fb7185');
+      decLabel.textContent = '단순 중앙값: 양쪽 봉우리 사이 골짜기 선택 → 0원 절벽!';
+    } else {
+      btnDec.classList.add('active'); btnMed.classList.remove('active');
+      decBand.setAttribute('x', '306'); decBand.setAttribute('fill', '#34d399');
+      decLine.setAttribute('x1', '342'); decLine.setAttribute('x2', '342'); decLine.setAttribute('stroke', '#34d399');
+      decDot.setAttribute('cx', '342'); decDot.setAttribute('cy', '46'); decDot.setAttribute('fill', '#34d399');
+      decLabel.setAttribute('x', '240'); decLabel.setAttribute('fill', '#34d399');
+      decLabel.textContent = '의사결정 레이어: 고효용 봉우리 정조준! (정산금 극대화)';
+    }
+  }
+  btnMed.addEventListener('click', () => setDecisionMode('med'));
+  btnDec.addEventListener('click', () => setDecisionMode('dec'));
+
+  /* =========================================================
+     5. SLIDE 10 INTERACTIVE JOURNEY MILESTONES
+     ========================================================= */
+  const milestones = [
+    { title: '기준선 · RandomForest (0.5770 / FICR 0.2905)', body: '원시 기상 예보를 그대로 학습한 출발점. 6%/8% 정산 절벽과 터빈 정지 구간에 무방비로 노출됨.', color: '#94a3b8' },
+    { title: 'Cycle 1 · 정지 정제 + 물리 파워커브 잔차 (0.6560, +0.0790)', body: '고장·정지 시간대를 학습에서 분리하고, 물리 발전곡선 위에서 트리 앙상블이 잔차만 학습하도록 전환.', color: '#38bdf8' },
+    { title: 'Cycle 2 · Smooth-FICR + 16격자 공간장 + ResNet (0.6667, +0.0107)', body: '6%/8% 절벽을 미분 가능한 목표함수로 직접 학습. 동시에 남은 오차의 71.1%가 풍속 오차, 65.9%가 시간 밀림임을 진단.', color: '#2dd4bf' },
+    { title: 'Cycle 3 · 24시간 시퀀스 신경망 + 4대 직교 앙상블 (0.6713, +0.0046)', body: '하루 24시간 바람 궤적을 통째로 읽는 시퀀스 신경망(BiGRU)과 GPU 트리를 결합해 0.67 벽 최초 돌파.', color: '#818cf8' },
+    { title: 'Cycle 4 · 0-Tree 물리 신경망 + 대칭 트리 (0.6716 / CV 0.6669)', body: '트리 의존을 완전히 끊은 End-to-End 물리 신경망과 CatBoost 결합으로 교차검증 안정성 대폭 강화. 이후 천장 돌파 질문으로 연결.', color: '#fbbf24' },
+    { title: 'Cycle 5 최종 · F9 능선 양측 + 117m MOS-v3 + 19Q 혼합 의사결정 (0.6775 / CV 0.6682)', body: '백두대간 서/동 기압·푄 신호와 4대 직교 19-분위수 혼합 분포 의사결정 레이어로 모든 지표 역대 최고치 동시 경신!', color: '#fb7185' },
+  ];
+  const jdBox = document.getElementById('journey-detail');
+  const jdTitle = document.getElementById('jd-title');
+  const jdBody = document.getElementById('jd-body');
+  document.querySelectorAll('.j-node').forEach(node => {
+    node.addEventListener('click', () => {
+      const m = milestones[parseInt(node.dataset.idx, 10)];
+      jdTitle.textContent = m.title;
+      jdTitle.style.color = m.color;
+      jdBody.textContent = m.body;
+      jdBox.style.borderLeftColor = m.color;
+    });
+  });
+
+  const initParam = parseInt(new URLSearchParams(window.location.search).get('slide') || '0', 10);
+  if (!Number.isNaN(initParam) && initParam > 0 && initParam < slides.length) {
+    slides.forEach(s => { s.style.transition = 'none'; s.querySelectorAll('.reveal').forEach(r => r.style.transition = 'none'); });
+    stage.style.transition = 'none';
+    hitbox.style.transition = 'none';
+    slides[0].classList.remove('active');
+    cur = initParam;
+    applyMoodAndStage(cur);
+    slides[cur].classList.add('active');
+    void document.body.offsetHeight;
+    slides.forEach(s => { s.style.transition = ''; s.querySelectorAll('.reveal').forEach(r => r.style.transition = ''); });
+    stage.style.transition = '';
+    hitbox.style.transition = '';
+  }
+  updateHud();
+})();
+</script>
+</body>
+</html>
