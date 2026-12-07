@@ -1102,7 +1102,7 @@
 
       <div class="analogy-box reveal d3" style="margin-top:12px; padding:10px 18px;">
         <span class="an-tag" style="display:inline; margin-right:8px;">💡 한눈에 정리 — 역할 분담</span>
-        <strong>예측할 때 모델에 들어가는 입력</strong>은 오직 <strong>① LDAPS + ② GFS(전날 13시 예보)</strong>뿐이며, <strong>③ SCADA</strong>는 과거 학습에서 ‘정비 날 걸러내기 &amp; 117m 풍속 눈높이 맞추기’용 선생님 역할만 수행해 <strong>④ KPX 3개 단지 발전량</strong>을 맞힙니다.
+        <strong>예측할 때 모델에 들어가는 입력</strong>은 오직 <strong>① LDAPS + ② GFS(전날 13시 예보)</strong>뿐이며, <strong>③ SCADA</strong>는 과거 학습에서 ‘정비 날 걸러내기 &amp; 117m 풍속 눈높이 맞추기’용 선생님 역할만 수행 → <strong>④ KPX 3개 단지 발전량</strong> 정밀 예측
       </div>
     </div>
   </section>
@@ -1548,7 +1548,7 @@
           </div>
           <div class="analogy-box">
             <div class="an-tag">💡 쉬운 예시 — 계단 대신 경사로를 놓아주는 학습</div>
-            눈을 감고 가파른 절벽(계단)을 찾을 순 없지만, 절벽 앞에 <strong>부드러운 경사로(맞춤형 목표함수)</strong>를 놓아주면 모델이 발끝의 기울기를 느끼며 자연스럽게 <strong>6% 과녁 정중앙</strong>으로 걸어 들어옵니다.
+            눈을 감고 가파른 절벽(계단)을 찾을 순 없지만, 절벽 앞에 <strong>부드러운 경사로(맞춤형 목표함수)</strong>를 놓아주면 모델이 발끝의 기울기를 느끼며 자연스럽게 <strong>6% 과녁 정중앙</strong>으로 수렴
           </div>
         </div>
 
@@ -1967,9 +1967,9 @@
         <div class="card climax reveal d1">
           <div class="analogy-box" style="margin-top:0;">
             <div class="an-tag">💡 쉬운 예시 — 두 전문가가 ‘40%’ vs ‘60%’로 갈릴 때</div>
-            트리 모델은 “내일 발전량 <strong>40%</strong>”, 신경망은 “<strong>60%</strong>”라고 예측했다고 합시다.<br>
-            여기서 기계적으로 중간값 <strong>‘50%’</strong>를 제출하면, 실제가 40%든 60%든 <strong>둘 다 오차 10%로 정산금 ‘0원’ 절벽</strong>에 빠집니다!<br><br>
-            반면 두 모델의 확률 분포를 합친 뒤 <strong>“어느 숫자를 적어야 기대 정산금이 최대인가?”</strong>를 계산하면, 보상이 더 큰 <strong>고출력 봉우리(60%)</strong>를 정밀 조준해 정산금을 지켜냅니다.
+            예시 상황: 트리 모델 <strong>40%</strong> vs 신경망 <strong>60%</strong> 예측 대립<br>
+            기계적 중간값 <strong>‘50%’</strong> 제출 시 실제 40%·60% 모두 <strong>오차 10% → 정산금 ‘0원’ 절벽</strong> 추락<br><br>
+            반면 두 모델의 확률 분포를 합친 뒤 <strong>“어느 숫자를 적어야 기대 정산금이 최대인가?”</strong>를 계산하면, 보상이 더 큰 <strong>고출력 봉우리(60%)</strong> 정밀 조준으로 정산금 극대화
           </div>
         </div>
 
