@@ -698,7 +698,30 @@
   }
   .m-chip b { display: block; font-size: clamp(0.7rem, 0.82vw, 0.77rem); color: var(--accent-cyan); margin-bottom: 2px; letter-spacing: 0.03em; }
   .m-chip.mc-why b { color: var(--accent-amber); }
-  .m-chip.mc-val b { color: var(--accent-emerald); }
+    .m-chip.mc-val b { color: var(--accent-emerald); }
+
+  /* Vivid Everyday Analogy Box ("확 와닿는 쉬운 예시") */
+  .analogy-box {
+    margin-top: clamp(10px, 1.4vh, 16px);
+    padding: clamp(12px, 1.5vh, 16px) clamp(15px, 1.8vw, 20px);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.13), rgba(56, 189, 248, 0.08));
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-left: 4px solid var(--accent-amber);
+    font-size: clamp(0.84rem, 1.04vw, 0.98rem);
+    line-height: 1.54;
+    color: #f8fafc;
+  }
+  .analogy-box .an-tag {
+    display: block;
+    font-size: clamp(0.74rem, 0.86vw, 0.82rem);
+    font-weight: 800;
+    color: var(--accent-amber);
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .analogy-box strong { color: #fde68a; }
+
 
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
@@ -741,14 +764,14 @@
      ========================================================= -->
 <main id="deck">
 
-  <!-- SLIDE 1: INTRO — ONLY TOPIC-INTRODUCING PHRASE! -->
-  <section class="slide slide-intro active" data-mood="intro" data-stage="state-intro" data-title="인트로 — 바람을 읽고, 내일의 전기를 그리다">
+  <!-- SLIDE 01: INTRO — ONLY TOPIC-INTRODUCING PHRASE! -->
+  <section class="slide slide-intro active" data-mood="intro" data-stage="state-intro" data-title="01 · 인트로 — 바람을 읽고, 내일의 전기를 그리다">
     <h1 class="intro-title reveal d1">바람을 읽고, 내일의 전기를 그리다</h1>
     <p class="intro-sub reveal d2">태백 가덕산 풍력발전량 예측 — 오차의 꼬리를 따라간 5번의 여정</p>
   </section>
 
-  <!-- SLIDE 2: ZOOMED-IN TURBINE HOOK — SHORT, PUNCHY FICTIONAL SCENARIO -->
-  <section class="slide" data-mood="dawn" data-stage="state-closeup" data-title="프롤로그 — 오후 1시의 승부">
+  <!-- SLIDE 02: ZOOMED-IN TURBINE HOOK — SHORT, PUNCHY FICTIONAL SCENARIO -->
+  <section class="slide" data-mood="dawn" data-stage="state-closeup" data-title="02 · 프롤로그 — 오후 1시의 승부">
     <div class="hook-box reveal d1">
       <div class="hook-time">시나리오 · 내일을 여는 오늘 오후 1시, 태백 가덕산 능선</div>
       <p class="hook-prose">
@@ -758,62 +781,56 @@
       </p>
       <p class="hook-sub reveal d2">
         아직 불지 않은 내일의 바람을 오늘 오후 1시에 숫자로 증명해야 하는 시간.<br>
-        이 이야기는 복잡한 공식의 나열이 아니라, <strong>“왜 틀렸을까?”라는 하나의 질문을 다섯 번 끝까지 밀어붙인 기록</strong>입니다.
+        이 이야기는 어려운 알고리즘 나열이 아니라, <strong>“왜 틀렸을까?”라는 질문을 끝까지 따라가며 매 단계 이유 있는 설계를 쌓아 올린 기록</strong>입니다.
       </p>
     </div>
   </section>
 
-  <!-- SLIDE 3: CHAPTER 1 — 핵심 문제 정의 & 6%/8% 절벽 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="1장 · 우리가 처음 주목한 핵심">
+  <!-- SLIDE 03: CHAPTER 01 — 평가 구조 & 양궁 과녁 비유 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="03 · 문제 구조: 양궁 과녁과 같은 6%·8% 절벽">
     <div class="wrap">
       <div class="reveal">
-        <span class="chapter-tag amber">Chapter 01 · 출발점</span>
-        <h2 class="slide-title">처음 우리가 주목한 것은 ‘평균 오차’가 아니라 ‘절벽’이었습니다</h2>
-        <p class="slide-lead">태백 가덕산 3개 발전단지(총 64.2 MW)의 내일 24시간 발전량을 맞히는 과제. 무작정 모델을 돌렸을 때 첫 기준 점수는 <strong>0.5770</strong>에 불과했습니다.</p>
+        <span class="chapter-tag amber">Chapter 01 · 출발점과 채점 구조</span>
+        <h2 class="slide-title">처음 주목한 것은 ‘평균 오차’가 아니라 ‘양궁 과녁의 절벽’이었습니다</h2>
+        <p class="slide-lead">태백 가덕산 3개 발전단지(총 64.2 MW)의 내일 24시간 발전량을 맞히는 과제. 무작정 기본 모델을 돌린 첫 점수는 <strong>0.5770</strong>이었습니다.</p>
       </div>
 
       <div class="grid-2">
         <div class="card reveal d1">
           <div class="story-chain">
             <div class="step-item s-why">
-              <span class="step-badge">핵심 구조</span>
-              <div class="step-text">채점표는 <strong>평균 정확도(50%)</strong>와 <strong>정산 인센티브 비율(FICR, 50%)</strong>을 반씩 봅니다. 특히 바람이 많이 부는 고출력 시간대의 비중이 압도적입니다.</div>
+              <span class="step-badge">채점 공식</span>
+              <div class="step-text">최종 점수는 <strong>평균 정확도(50%)</strong>와 <strong>정산 인센티브 비율(FICR, 50%)</strong>을 반씩 합칩니다. 특히 바람이 강해 발전량이 큰 시간대의 비중이 압도적입니다.</div>
             </div>
             <div class="step-item s-act">
-              <span class="step-badge">숨은 병목</span>
-              <div class="step-text">기준선에서 평균 정확도는 이미 0.86대였지만, <strong>정산 비율(FICR)은 겨우 0.29</strong>였습니다. 6%·8% 문턱을 넘지 못하면 점수가 벼랑 끝으로 떨어졌기 때문입니다.</div>
+              <span class="step-badge">핵심 병목</span>
+              <div class="step-text">기준선에서 평균 정확도는 이미 0.86대였지만, <strong>정산 비율(FICR)은 겨우 0.29</strong>였습니다. 승부는 ‘평균’이 아니라 <strong>6%·8% 안착률</strong>에 달려 있었습니다.</div>
             </div>
-            <div class="step-item s-next">
-              <span class="step-badge">첫 질문</span>
-              <div class="step-text"><strong>“기상 예보는 멀쩡한데, 왜 모델은 터무니없이 빗나갈까?”</strong> 데이터를 현미경으로 들여다보자 뜻밖의 진실이 나타났습니다.</div>
-            </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 양궁 과녁과 똑같습니다</div>
+            화살이 <strong>6% 원 안</strong>에 꽂히면 4원(100%), <strong>8% 원 안</strong>이면 3원(75%)을 받지만, 선 밖으로 단 <strong>0.1%만 벗어나도(8.1%) 점수는 즉시 ‘0원’</strong>입니다. 그래서 우리는 ‘대충 평균만 가까운 모델’이 아니라 <strong>과녁 안쪽을 정조준하는 설계</strong>로 방향을 잡았습니다.
           </div>
         </div>
 
         <div class="card highlight reveal d2">
           <div class="viz-box">
             <div>
-              <div class="viz-title">인터랙티브 체험: 예측 오차율에 따른 정산 단가 절벽</div>
+              <div class="viz-title">인터랙티브 체험: 오차율 슬라이더로 보는 6%·8% 정산 절벽</div>
               <svg class="viz-svg" viewBox="0 0 460 190">
-                <!-- Grid -->
                 <line x1="45" y1="20" x2="45" y2="155" stroke="#475569" stroke-width="1.5"/>
                 <line x1="45" y1="155" x2="435" y2="155" stroke="#475569" stroke-width="1.5"/>
-                <!-- Zones -->
                 <rect x="46" y="30" width="150" height="124" fill="#34d399" opacity="0.16"/>
                 <rect x="196" y="60" width="50" height="94" fill="#fbbf24" opacity="0.18"/>
                 <rect x="246" y="120" width="185" height="34" fill="#fb7185" opacity="0.14"/>
-                <!-- Step function -->
                 <polyline points="46,32 196,32 196,62 246,62 246,153 430,153" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
-                <!-- Labels -->
                 <text x="120" y="24" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">≤ 6% · 단가 4원 (100%)</text>
                 <text x="221" y="54" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">6~8% · 3원</text>
                 <text x="340" y="138" fill="#fb7185" font-size="12" font-weight="700" text-anchor="middle">8% 초과 · 0원 (절벽!)</text>
-                <!-- X ticks -->
                 <text x="46" y="174" fill="#94a3b8" font-size="11" text-anchor="middle">0%</text>
                 <text x="196" y="174" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">6%</text>
                 <text x="246" y="174" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">8%</text>
                 <text x="425" y="174" fill="#94a3b8" font-size="11" text-anchor="middle">15%+</text>
-                <!-- Live Marker -->
                 <line id="cliff-line" x1="170" y1="22" x2="170" y2="155" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3"/>
                 <circle id="cliff-dot" cx="170" cy="32" r="6.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
               </svg>
@@ -831,180 +848,304 @@
     </div>
   </section>
 
-  <!-- SLIDE 4 (NEW): CHAPTER 2 — 심층 EDA: 데이터가 폭로한 4가지 진실 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="2장 · 심층 EDA: 현장이 폭로한 4가지 진실">
+  <!-- SLIDE 04: CHAPTER 02 (EDA ①) — 정비소 자동차 & 고장 난 저울 비유 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="04 · EDA ①: 정비소 자동차와 고장 난 저울">
     <div class="wrap">
       <div class="reveal">
-        <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA)</span>
-        <h2 class="slide-title">모델을 만들기 전, 현장의 기록이 4가지 치명적 진실을 폭로했습니다</h2>
-        <p class="slide-lead">단순히 기상표와 발전량을 이어 붙였다면 결코 보이지 않았을 물리적·운영적 함정들을 17대 터빈 현장 기록(SCADA)과 대조해 찾아냈습니다.</p>
+        <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA ①)</span>
+        <h2 class="slide-title">모델을 돌리기 전, 현장 기록에서 ‘두 가지 치명적 함정’을 찾았습니다</h2>
+        <p class="slide-lead">단순히 기상표와 발전량을 바로 학습시켰다면 절대 보이지 않았을 현장 이상 패턴을, 17대 터빈의 실제 가동 기록(SCADA)과 대조해 밝혀냈습니다.</p>
       </div>
 
-      <div class="grid-2x2">
-        <div class="eda-card coral reveal d1">
+      <div class="grid-2">
+        <div class="card reveal d1" style="border-top:3px solid var(--accent-coral);">
           <div class="eda-head">
-            <span class="eda-title">① 강풍 속 ‘부분 정지’의 함정</span>
-            <span class="eda-stat" style="color:#fb7185;">2024Q4 G3 대규모 정지</span>
+            <span class="eda-title">함정 1 · 강풍 속 ‘부분 정지’ (특히 2024Q4 3번 단지)</span>
+            <span class="eda-stat" style="color:#fb7185;">정비·고장 혼입</span>
           </div>
-          <div class="eda-body">바람은 초속 10m 이상 부는데 발전량이 0이거나 급감한 정비·고장 시간대가 숨어 있었습니다. 특히 3번 단지(UNISON)는 2024년 4분기에 장기 부분 정지가 집중되었습니다.</div>
-          <div class="eda-why">→ 이유: 그대로 학습하면 모델이 “강풍이 불어도 전기가 안 나온다”는 거짓 법칙을 배웁니다.</div>
+          <p class="eda-body" style="margin-top:6px;">바람은 초속 10m 이상 세게 부는데, 정비나 고장으로 터빈 일부가 멈춰 발전량이 0이거나 절반으로 뚝 떨어진 시간대가 곳곳에 섞여 있었습니다.</p>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 정비소에 들어간 자동차</div>
+            시속 100km로 달릴 수 있는 차가 <strong>정비소에서 바퀴를 빼둔 날</strong>을 보고 “액셀을 밟아도 차가 안 나간다”고 배우면 안 됩니다. 정비소 날(부분 정지)을 학습 교과서에서 분리하자, 단 한 번의 정제만으로 점수가 <strong>+0.0170</strong> 뛰어올랐습니다.
+          </div>
         </div>
 
-        <div class="eda-card amber reveal d1">
+        <div class="card reveal d2" style="border-top:3px solid var(--accent-cyan);">
           <div class="eda-head">
-            <span class="eda-title">② GFS 기압의 4.4% 공기밀도 착시</span>
-            <span class="eda-stat">고도 차이 → 밀도 +4.4% 왜곡</span>
+            <span class="eda-title">함정 2 · 3번 단지(UNISON) 결측 &amp; 계단식 양자화</span>
+            <span class="eda-stat">2023Q4~ 계단 오염</span>
           </div>
-          <div class="eda-body">풍력 에너지는 공기밀도에 비례합니다. 그런데 저해상도 GFS 기압은 해발 1,000m 태백 지형을 뭉개버려, GFS로 계산한 공기밀도가 실제보다 4.4% 과대추정되었습니다.</div>
-          <div class="eda-why">→ 이유: 공기밀도는 반드시 고해상도 LDAPS 기압·기온·비습으로만 계산해야 물리 왜곡이 사라집니다.</div>
-        </div>
-
-        <div class="eda-card reveal d2">
-          <div class="eda-head">
-            <span class="eda-title">③ 3번 단지(UNISON) 결측 &amp; 계단식 양자화</span>
-            <span class="eda-stat">2022 전량 결측 · 2023Q4~ 양자화</span>
+          <p class="eda-body" style="margin-top:6px;">3번 단지는 2022년 기록이 통째로 비어 있고, 2023년 4분기부터는 SCADA 출력값이 계단처럼 뭉개지는 양자화 현상과 설비 상한(21,000 kWh) 초과 노이즈가 발견되었습니다.</p>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 10kg 단위로만 재는 고장 난 저울</div>
+            몸무게를 10kg 단위로 반올림하는 고장 난 저울로는 미세한 체중 변화를 알 수 없습니다. 그래서 3번 단지의 물리 발전곡선은 <strong>저울이 정상이었던 2023년 1~3분기 기록만</strong> 엄선해 추정했습니다.
           </div>
-          <div class="eda-body">3번 단지는 2022년 라벨이 통째로 없고, 2023년 4분기부터는 SCADA 출력값이 계단처럼 뭉개지는 양자화 현상과 설비 상한(21,000 kWh) 초과 노이즈가 확인되었습니다.</div>
-          <div class="eda-why">→ 이유: 3번 단지 물리 발전곡선은 오직 깨끗한 2023Q1–Q3 구간만 써야 왜곡되지 않습니다.</div>
-        </div>
-
-        <div class="eda-card teal reveal d2">
-          <div class="eda-head">
-            <span class="eda-title">④ 시간 정의 검증 &amp; 계통 손실 계수</span>
-            <span class="eda-stat" style="color:#34d399;">SCADA–라벨 상관 0.9998</span>
-          </div>
-          <div class="eda-body">정산 라벨 t시는 (t-1h, t] 1시간 합계이며, 전날 13시 가용 예보(리드타임 12~35h)와 1:1 매칭됨을 입증했습니다. SCADA 합계 대비 KPX 정산 비율은 0.986 / 0.989 / 1.00이었습니다.</div>
-          <div class="eda-why">→ 이유: 정산 라벨은 손대지 않고, SCADA 기반 추정치를 라벨 스케일로 옮길 때만 계수를 적용합니다.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5 (NEW): CHAPTER 3 — 전처리 설계: 왜 이렇게 데이터를 손봤는가 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="3장 · 전처리 설계: 모든 손질에는 이유가 있다">
+  <!-- SLIDE 05: CHAPTER 02 (EDA ②) — 산꼭대기 공기 무게 & 시계 맞추기 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="05 · EDA ②: 산꼭대기 공기 착시와 시계 맞추기">
     <div class="wrap">
       <div class="reveal">
-        <span class="chapter-tag amber">Chapter 03 · 근거 기반 전처리</span>
-        <h2 class="slide-title">데이터를 임의로 깎지 않았습니다 — 물리적 근거가 입증된 5가지만 손봤습니다</h2>
-        <p class="slide-lead">모든 전처리 규칙은 “그럴 것 같아서”가 아니라, EDA 실증과 누수 방지 경계(전날 13시 가용 정보 원칙) 위에서 확정했습니다.</p>
+        <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA ②)</span>
+        <h2 class="slide-title">보이지 않던 ‘물리 단위 착시’와 ‘시간 경계’까지 끝까지 대조했습니다</h2>
+        <p class="slide-lead">풍력 발전량은 바람 속도뿐 아니라 공기의 무게(밀도)와 정확한 1시간 정렬에 민감합니다. 두 기상 모델(LDAPS·GFS)의 물리적 차이를 직접 검증했습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1" style="border-top:3px solid var(--accent-amber);">
+          <div class="eda-head">
+            <span class="eda-title">발견 3 · GFS 기압의 4.4% 공기밀도 과대추정</span>
+            <span class="eda-stat">지형 고도 왜곡 +4.4%</span>
+          </div>
+          <p class="eda-body" style="margin-top:6px;">같은 태백 가덕산인데도 저해상도 GFS의 기압으로 공기밀도를 계산하면, 고해상도 LDAPS 대비 공기가 <strong>4.4% 더 무겁게</strong> 계산되는 체계적 오차가 있었습니다.</p>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 산꼭대기를 바닷가로 착각한 지도</div>
+            해발 1,000m 태백 산꼭대기 공기는 바닷가보다 얇습니다. 격자가 듬성듬성한 GFS는 뾰족한 산을 평지처럼 뭉개서 바닷가 기압을 불러옵니다. 그래서 공기밀도는 <strong>반드시 산 지형을 촘촘히 그린 LDAPS만 사용</strong>하도록 못 박았습니다.
+          </div>
+        </div>
+
+        <div class="card reveal d2" style="border-top:3px solid var(--accent-teal);">
+          <div class="eda-head">
+            <span class="eda-title">발견 4 · 1시간 정렬 &amp; 송전 손실 계수</span>
+            <span class="eda-stat" style="color:#34d399;">SCADA–라벨 상관 0.9998</span>
+          </div>
+          <p class="eda-body" style="margin-top:6px;">정산 라벨 t시는 (t-1시~t시) 1시간 합계이며 전날 13시 가용 예보(12~35시간 앞)와 정확히 맞물렸습니다. 현장 발전량(SCADA) 대비 최종 정산(KPX) 비율은 <strong>0.986 / 0.989 / 1.00</strong>이었습니다.</p>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 공장에서 출고된 전기 vs 계량기에 찍힌 전기</div>
+            터빈에서 만든 전기가 송전선을 지나며 약 1~1.4% 손실됩니다. 정산 라벨은 건드리지 않고, <strong>현장 풍속 기반 추정치를 정산 스케일로 옮길 때만</strong> 이 비율을 정확히 반영했습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 06: CHAPTER 03 — 근거 기반 전처리 총괄 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="06 · 전처리 총괄: 근거가 입증된 5가지만 손봤다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag amber">Chapter 03 · 근거 기반 전처리 파이프라인</span>
+        <h2 class="slide-title">데이터를 임의로 깎지 않았습니다 — 이유가 명확한 5가지만 손봤습니다</h2>
+        <p class="slide-lead">모든 전처리 규칙은 “감”이 아니라 EDA 실증과 미래 가용 시점 경계(전날 오후 1시 존재 정보 원칙) 위에서 코드로 자동 검증했습니다.</p>
       </div>
 
       <table class="prep-table reveal d1">
         <thead>
           <tr>
-            <th style="width:24%;">발견된 데이터 문제</th>
-            <th style="width:36%;">전처리 처방 (How)</th>
-            <th style="width:40%;">왜 반드시 이렇게 해야 했는가 (Why)</th>
+            <th style="width:23%;">발견된 문제</th>
+            <th style="width:35%;">데이터 손질 처방 (How)</th>
+            <th style="width:42%;">왜 반드시 이렇게 해야 했는가 (Why)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>터빈 정지·이상 출력<br><span style="font-size:0.78em; color:#94a3b8;">(I001, I007, D017, D024)</span></td>
-            <td>학습 폴드에서 부분 정지 구간 분리, VESTAS(&lt;-50 / &gt;5,000)·UNISON(&gt;840) NaN 처리, G3 라벨 21,000 상한 클리핑</td>
-            <td>물리적으로 불가능한 센서 오류와 정비 정지를 제거해야 ‘정상 가동 시 바람→발전’ 관계가 선명해짐 (단, 평가 시 Clean·Full 이중 보고)</td>
+            <td>터빈 정지·센서 오류</td>
+            <td>학습 시 부분 정지 분리 · 물리 범위 밖 센서값 NaN · 3번 단지 상한(21,000) 클리핑</td>
+            <td>정비소 날(고장)과 센서 오작동을 빼야 ‘정상 가동 시 바람→전기’ 법칙이 또렷해짐 (평가 시 정지 포함·제외 이중 보고)</td>
           </tr>
           <tr>
-            <td>SCADA 정보 누수 위험<br><span style="font-size:0.78em; color:#94a3b8;">(D008, D022)</span></td>
-            <td><strong>SCADA는 입력 피처 전면 금지.</strong> 오직 학습 폴드 내부의 1단계 풍속 타깃·파워커브 추정에만 제한 사용</td>
-            <td>미래(2025)에는 SCADA가 존재하지 않음. 검증 구간 SCADA가 단 1행이라도 섞이면 실전에서 무너지는 가짜 점수가 발생</td>
+            <td>미래 현장 기록 누수</td>
+            <td><strong>SCADA는 입력 피처 전면 금지</strong> (학습 폴드 내부 1단계 풍속 정답지로만 제한 사용)</td>
+            <td>2025년 미래에는 SCADA가 없음. 입력으로 1행이라도 섞이면 연습은 100점, 실전은 0점 되는 치명적 착시 발생</td>
           </tr>
           <tr>
-            <td>LDAPS vs GFS 단위·지형 차<br><span style="font-size:0.78em; color:#94a3b8;">(D014, D015, I019)</span></td>
-            <td>공기밀도는 LDAPS 전용 산출, 상수 변수(해륙마스크) 제거, 결합 시 운량 0–1 통일, UNISON 풍향 % 360 보정</td>
-            <td>GFS 4.4% 밀도 과대추정과 360° 경계 불연속성을 바로잡아야 117m 풍력 에너지 밀도 계산이 정확해짐</td>
+            <td>GFS 4.4% 밀도 왜곡</td>
+            <td>공기밀도는 LDAPS 전용 계산 · 의미 없는 상수(해륙마스크) 제거 · 풍향 360° 연속 보정</td>
+            <td>산꼭대기 공기 무게 착시와 359°↔1° 경계 단절을 바로잡아야 실제 풍력 에너지 계산이 정확해짐</td>
           </tr>
           <tr>
-            <td>UNISON 양자화 오염<br><span style="font-size:0.78em; color:#94a3b8;">(I018, D019)</span></td>
-            <td>UNISON(3번 단지) 물리 파워커브는 2023Q1–Q3 구간으로만 적합, 나머지 기간 오염 차단</td>
-            <td>2023Q4 이후 계단식 양자화 구간이 섞이면 3번 단지 정격 부근 곡선이 꺾여 전 구간 FICR이 하락함</td>
+            <td>3번 단지 양자화 오염</td>
+            <td>UNISON(3번 단지) 물리 발전곡선은 깨끗한 2023Q1–Q3 구간으로만 추정</td>
+            <td>고장 난 저울(2023Q4~ 계단식 양자화)이 섞이면 3번 단지 곡선이 꺾여 정산율 전체가 무너짐</td>
           </tr>
           <tr>
-            <td>예보 시점 경계<br><span style="font-size:0.78em; color:#94a3b8;">(D002, D004)</span></td>
-            <td>모든 시공간·램프·능선 피처를 동일 예보 회차(전날 09시 초기화 · 13시 가용) 내부에서만 산출</td>
-            <td>서로 다른 날짜의 예보가 섞이는 미래 정보 누수(Look-ahead Leak)를 구조적으로 원천 봉쇄</td>
+            <td>예보 시점 혼입 위험</td>
+            <td>모든 시공간·능선·변화량 피처를 <strong>동일 예보 회차(전날 13시 가용)</strong> 안에서만 계산</td>
+            <td>다음 날 예보가 오늘 계산에 슬쩍 끼어드는 미래 정보 누수(Look-ahead)를 구조적으로 원천 차단</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- SLIDE 6 (NEW): CHAPTER 4 — 엄밀한 검증 & 보정 체계 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="4장 · 검증 & 보정 체계: 착시를 차단하는 4중 안전장치">
+  <!-- SLIDE 07: CHAPTER 04 (검증 ①) — 태풍의 잔상 비유: Dual-Gate & ±48h Purge -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="07 · 검증 ①: 태풍의 잔상을 지우는 ±48시간 검증">
     <div class="wrap">
       <div class="reveal">
-        <span class="chapter-tag">Chapter 04 · 검증·보정 아키텍처</span>
-        <h2 class="slide-title">“높은 점수”보다 “진짜 실력” — 4중 검증·보정 체계를 먼저 세웠습니다</h2>
-        <p class="slide-lead">시계열 풍력 데이터에서 느슨한 검증은 곧 자기기만입니다. 모든 모델·피처·보정·앙상블은 아래 4가지 엄밀한 관문을 통과해야만 채택했습니다.</p>
-      </div>
-
-      <div class="grid-2x2">
-        <div class="eda-card reveal d1">
-          <div class="eda-head">
-            <span class="eda-title">① 이중 게이트 검증 (Dual-Gate)</span>
-            <span class="eda-stat">Gate A + Gate B 동시 통과</span>
-          </div>
-          <div class="eda-body"><strong>Gate A (2024 블라인드 1년)</strong>로 실전 2025와 같은 미래 일반화를 보고, <strong>Gate B (2023–24 Purged ±48h 12-Fold 월 블록 CV)</strong>로 특정 연도 정지 편향을 상쇄했습니다.</div>
-          <div class="eda-why">→ 왜 ±48시간 Purge? 기상 자기상관이 인접 시간대로 새어 점수가 부풀려지는 누수를 차단합니다.</div>
-        </div>
-
-        <div class="eda-card teal reveal d1">
-          <div class="eda-head">
-            <span class="eda-title">② 엄격한 중첩 OOF (Strict Nested OOF)</span>
-            <span class="eda-stat" style="color:#34d399;">내부 6-Fold · 누수 0%</span>
-          </div>
-          <div class="eda-body">1단계 풍속 보정(MOS), 파워커브, PCA, 결측치 통계 등 모든 변환기는 <strong>반드시 바깥 학습 폴드 안쪽</strong>에서만 적합하고, 2단계 입력 풍속도 내부 Purged 6-Fold OOF로만 생성했습니다.</div>
-          <div class="eda-why">→ 왜 Nested OOF? 학습 구간에 맞춘 1단계 풍속을 그대로 넣으면 2단계 모델이 풍속을 과신해 실전에서 무너집니다.</div>
-        </div>
-
-        <div class="eda-card amber reveal d2">
-          <div class="eda-head">
-            <span class="eda-title">③ 등각 분위수 보정 (CQR Calibration)</span>
-            <span class="eda-stat">커버리지 오차 0.0001</span>
-          </div>
-          <div class="eda-body">트리나 신경망이 뽑은 원시 분위수는 대개 구간이 너무 좁거나 쏠려 있습니다. 학습 폴드 내부 OOF 잔차로 각 분위수 경계를 보정(Conformalized Quantile Regression)해 실제 확률과 정확히 맞췄습니다.</div>
-          <div class="eda-why">→ 왜 CQR? 확률 분포가 정확해야 마지막 기대점수(FICR) 최대화 의사결정이 제 성능을 발휘합니다.</div>
-        </div>
-
-        <div class="eda-card coral reveal d2">
-          <div class="eda-head">
-            <span class="eda-title">④ 2023 단독 선택 &amp; 자유 아핀 금지</span>
-            <span class="eda-stat" style="color:#fb7185;">사후 과적합 -0.0066 차단</span>
-          </div>
-          <div class="eda-body">앙상블 가중치와 보정 온도는 <strong>오직 2023년 CV에서만 결정</strong>하고 2024년은 단 1회 블라인드 평가했습니다. 1개 연도 자유 아핀 보정은 2024년 -0.0066 과적합이 실증되어 영구 금지했습니다.</div>
-          <div class="eda-why">→ 왜 직교 계열 대표만? 비슷한 트리 복제본끼리 섞으면 과적합만 커지고 진짜 다양성은 사라집니다.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 7: CHAPTER 5 (CYCLE 1) — 정지 구간 정제 + 물리 파워커브 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="5장 · Cycle 1: 멈춘 날을 걷어내고 물리를 세우다">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="chapter-tag">Chapter 05 · Cycle 1 (0.5770 → 0.6560)</span>
-        <h2 class="slide-title">고장 난 날을 걸러내고, ‘바람 → 전기’ 물리의 뼈대를 세웠습니다</h2>
-        <div class="method-bar">
-          <div class="m-chip"><b>🔧 데이터 손질</b>부분 정지 분리 · 2023Q1–Q3 파워커브 · LDAPS 공기밀도 · 방향별 가속(F3)</div>
-          <div class="m-chip mc-why"><b>🧠 왜 이 방법인가</b>물리 곡선으로 대세 구간을 잡고, 표 데이터 비선형에 강한 트리(LGB/XGB)가 잔차만 학습</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>Nested OOF 1단계 풍속 + 5-분위 감쇠 베이즈 후처리 → Dual-Gate 동시 검증</div>
-        </div>
+        <span class="chapter-tag">Chapter 04 · 검증 설계 ① (시계열 누수 차단)</span>
+        <h2 class="slide-title">“높은 점수”보다 “진짜 실력” — 왜 랜덤 분할을 버렸을까요?</h2>
+        <p class="slide-lead">날씨는 어제와 오늘이 이어져 있습니다. 일반적인 랜덤 분할로 검증하면 모델이 ‘실력’이 아니라 ‘옆 시간대 컨닝’으로 점수를 부풀립니다.</p>
       </div>
 
       <div class="grid-2">
         <div class="card reveal d1">
           <div class="story-chain">
             <div class="step-item s-act">
-              <span class="step-badge">핵심 접근</span>
-              <div class="step-text"><strong>물리 뼈대 + 잔차 학습(E-res):</strong> 기상 예보를 먼저 ‘터빈이 경험하는 허브 풍속’으로 보정한 뒤, 물리 발전곡선으로 1차 발전량을 산출하고 트리 앙상블은 미세한 지형 잔차만 집중 학습했습니다.</div>
+              <span class="step-badge">Gate A</span>
+              <div class="step-text"><strong>2024년 1년 통째 블라인드 시험:</strong> 2022–2023년으로만 공부하고, 한 번도 못 본 2024년 1년을 실전(2025년 예측)과 똑같은 조건으로 채점합니다.</div>
             </div>
+            <div class="step-item s-act">
+              <span class="step-badge">Gate B</span>
+              <div class="step-text"><strong>2023–2024년 12-블록 교차검증 (±48시간 완충):</strong> 2024년 4분기 3번 단지 정지 편향을 보완하기 위해 24개월 전체를 2개월씩 나누되, <strong>시험 기간 앞뒤 이틀(±48시간)을 아예 도려냈습니다(Purged).</strong></div>
+            </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 오늘 오후 2시 태풍을 보고 3시 날씨 맞히기</div>
+            오후 2시에 태풍이 불면 3시에도 태풍이 붑니다. 랜덤 분할로 2시를 공부하고 3시를 시험 보면 <strong>답을 바로 옆에서 베껴 푸는 셈</strong>입니다. 시험 기간 앞뒤 <strong>이틀(48시간)의 공백</strong>을 두어야 날씨의 잔상이 완전히 사라진 ‘진짜 새 날씨’ 실력을 잴 수 있습니다.
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="viz-title">이중 게이트(Dual-Gate) &amp; ±48시간 Purge 버퍼 구조도</div>
+          <svg class="viz-svg" viewBox="0 0 460 225">
+            <!-- Gate A bar -->
+            <text x="12" y="24" fill="#38bdf8" font-size="12" font-weight="800">Gate A · 실전 모의고사 (2024 1년 블라인드)</text>
+            <rect x="12" y="34" width="278" height="28" rx="6" fill="#0284c7" opacity="0.85"/>
+            <text x="151" y="52" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">학습 구간 (2022 – 2023)</text>
+            <rect x="294" y="34" width="152" height="28" rx="6" fill="#e11d48" opacity="0.9"/>
+            <text x="370" y="52" fill="#fff" font-size="11.5" font-weight="800" text-anchor="middle">블라인드 시험 (2024)</text>
+
+            <!-- Gate B bar with Purge buffer -->
+            <text x="12" y="102" fill="#2dd4bf" font-size="12" font-weight="800">Gate B · 2년 전체 12-Fold 월 블록 (경계 ±48시간 삭제!)</text>
+            <rect x="12" y="114" width="150" height="28" rx="6" fill="#0f766e" opacity="0.85"/>
+            <text x="87" y="132" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">학습 블록</text>
+            <!-- Purge left -->
+            <rect x="164" y="114" width="24" height="28" rx="4" fill="#fbbf24" opacity="0.88"/>
+            <text x="176" y="132" fill="#0f172a" font-size="9.5" font-weight="900" text-anchor="middle">-48h</text>
+            <!-- Val block -->
+            <rect x="190" y="114" width="110" height="28" rx="6" fill="#e11d48" opacity="0.9"/>
+            <text x="245" y="132" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">검증 2개월</text>
+            <!-- Purge right -->
+            <rect x="302" y="114" width="24" height="28" rx="4" fill="#fbbf24" opacity="0.88"/>
+            <text x="314" y="132" fill="#0f172a" font-size="9.5" font-weight="900" text-anchor="middle">+48h</text>
+            <rect x="328" y="114" width="118" height="28" rx="6" fill="#0f766e" opacity="0.85"/>
+            <text x="387" y="132" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">학습 블록</text>
+
+            <!-- Dual Outage Reporting -->
+            <rect x="12" y="166" width="434" height="48" rx="10" fill="rgba(15,32,56,0.85)" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="24" y="186" fill="#fde68a" font-size="11.5" font-weight="800">이중 보고 원칙 (Clean &amp; Full 동시 공개)</text>
+            <text x="24" y="204" fill="#cbd5e1" font-size="10.8">정지 구간 제외(Clean: 순수 예측력)와 포함(Full: 현실 운영 리스크)을 매번 함께 감시</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 08: CHAPTER 04 (검증 ②) — 컨닝 금지 & 자기 문제 풀기 비유 (Nested OOF) -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="08 · 검증 ②: 자기 문제 풀기를 막는 중첩 검증(Nested OOF)">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag">Chapter 04 · 검증 설계 ② (1단계 풍속 과신 차단)</span>
+        <h2 class="slide-title">2단계 모델의 가장 흔한 함정 — ‘중첩 검증(Nested OOF)’으로 막았습니다</h2>
+        <p class="slide-lead">기상 예보를 1단계에서 ‘터빈 풍속’으로 먼저 보정한 뒤 2단계에서 발전량을 예측할 때, 가장 많은 팀이 빠지는 치명적 착시가 있습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-why">
+              <span class="step-badge">흔한 실수</span>
+              <div class="step-text">1단계 풍속 모델이 자기가 공부한 기간의 풍속을 그대로 예측해 2단계에 넘겨주면, 1단계 풍속이 비현실적으로 정확해 보입니다. 그러면 2단계 모델은 <strong>“1단계 풍속만 믿으면 되네!”</strong>라고 과신합니다.</div>
+            </div>
+            <div class="step-item s-act">
+              <span class="step-badge">우리의 해법</span>
+              <div class="step-text">학습 구간을 다시 <strong>안쪽 6개 블록(±48h Purge)</strong>으로 쪼개어, 1단계 모델이 <strong>절대 보지 못한 기간의 풍속만 예측해(Nested OOF)</strong> 2단계에 넘겨주었습니다.</div>
+            </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 내가 낸 연습문제를 내가 다시 푸는 착시</div>
+            내가 직접 만든 문제를 내가 풀면 당연히 100점입니다. 그 점수를 보고 다음 코치가 “넌 실수가 없구나!”라고 믿어버리면 본시험에서 크게 무너집니다. <strong>1단계도 반드시 ‘처음 보는 문제’를 푼 실전 성적표만 2단계에 넘겨주어야</strong> 2단계 모델이 풍속 오차까지 대비할 수 있습니다.
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="viz-title">일반 2단계(과적합 위험) vs 엄격한 중첩 검증(Nested OOF)</div>
+          <svg class="viz-svg" viewBox="0 0 460 225">
+            <!-- Bad way -->
+            <rect x="12" y="14" width="436" height="84" rx="10" fill="rgba(225,29,72,0.12)" stroke="#fb7185" stroke-width="1.4"/>
+            <text x="26" y="36" fill="#fb7185" font-size="12" font-weight="800">✕ 흔한 실수 (단순 In-Sample 풍속 전달)</text>
+            <text x="26" y="57" fill="#e2e8f0" font-size="11">1단계가 자기 학습 기간 풍속을 예측 → 오차가 지나치게 작게 보임</text>
+            <text x="26" y="78" fill="#fda4af" font-size="11" font-weight="700">→ 2단계가 1단계 풍속을 과신 → 실전(2024·2025)에서 오차 폭발!</text>
+
+            <!-- Good way -->
+            <rect x="12" y="114" width="436" height="100" rx="10" fill="rgba(16,185,129,0.12)" stroke="#34d399" stroke-width="1.6"/>
+            <text x="26" y="136" fill="#34d399" font-size="12" font-weight="800">✓ 우리의 설계 (Strict Nested 6-Fold OOF · 누수 0%)</text>
+            <text x="26" y="157" fill="#e2e8f0" font-size="11">학습 폴드 내부를 6조각으로 나눠 ‘안 본 조각’의 풍속만 예측해 전달</text>
+            <text x="26" y="178" fill="#e2e8f0" font-size="11">파워커브·PCA·결측치·SCADA 풍속 타깃 모두 바깥 학습 폴드에만 한정</text>
+            <text x="26" y="199" fill="#6ee7b7" font-size="11" font-weight="700">→ 2단계가 실전과 똑같은 풍속 불확실성까지 학습하여 일반화 극대화!</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 09: CHAPTER 04 (보정 규율) — 기상청 확률 눈금(CQR) & 작년 비 비유(아핀 금지) -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="09 · 보정 규율: 채택한 보정(CQR)과 영구 금지한 보정">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag amber">Chapter 04 · 보정(Calibration) 원칙</span>
+        <h2 class="slide-title">보정도 아무거나 쓰지 않았습니다 — ‘살린 보정’과 ‘영구 금지한 보정’</h2>
+        <p class="slide-lead">모든 보정 기법은 “왜 필요한가”와 “미래 연도에서도 통하는가(2023 결정 → 2024 블라인드 검증)”로 냉정하게 심판했습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1" style="border-top:3px solid var(--accent-emerald);">
+          <div class="eda-head">
+            <span class="eda-title">✓ 채택 · 등각 분위수 보정 (CQR)</span>
+            <span class="eda-stat" style="color:#34d399;">확률 오차 0.0001</span>
+          </div>
+          <p class="eda-body" style="margin-top:6px;">모델이 예측한 상위 90%·하위 10% 구간은 대개 너무 좁거나 한쪽으로 치우쳐 있습니다. 과거 실전 오차 분포로 구간 눈금을 다시 맞추어 <strong>실제 확률과 정확히 일치</strong>시켰습니다.</p>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 기상청 ‘비 올 확률 80%’의 신뢰도</div>
+            기상청이 80%라고 했는데 실제로 50%만 비가 온다면 우산을 믿고 챙길 수 없습니다. <strong>확률 눈금(CQR)이 정확해야</strong> 나중에 “어느 값을 찍어야 6% 과녁에 맞을 확률이 가장 높은가”를 정확히 계산할 수 있습니다.
+          </div>
+        </div>
+
+        <div class="card reveal d2" style="border-top:3px solid var(--accent-coral);">
+          <div class="eda-head">
+            <span class="eda-title">✕ 영구 금지 · 1년 단독 자유 사후 보정(아핀)</span>
+            <span class="eda-stat" style="color:#fb7185;">2024 블라인드 -0.0066!</span>
+          </div>
+          <p class="eda-body" style="margin-top:6px;">2023년 검증 점수를 올리려 그룹별 직선 보정(a×예측+b)을 걸어본 결과, 2023년 점수는 올랐지만 정작 처음 보는 <strong>2024년 블라인드에서는 -0.0066 폭락</strong>했습니다.</p>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 작년에 비가 많이 왔다고 올해 예보에 +5% 곱하기</div>
+            2023년 특유의 날씨 편향에 억지로 맞춘 꼼수는 2024년에 독이 됩니다. 그래서 <strong>자유 사후 보정은 영구 금지(D038)</strong>하고, 앙상블 가중치도 <strong>오직 2023년 CV에서만 결정</strong>해 2024년을 단 한 번도 엿보지 않았습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CHAPTER 05 (CYCLE 1) — 서울-부산 고속도로 비유 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="10 · Cycle 1: 물리의 뼈대를 세우고 잔차만 배우다">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag">Chapter 05 · Cycle 1 (0.5770 → 0.6560)</span>
+        <h2 class="slide-title">맨땅에서 맞히지 않고, ‘물리 발전곡선’ 위에 ‘잔차’만 얹었습니다</h2>
+        <div class="method-bar">
+          <div class="m-chip"><b>🔧 데이터 손질</b>부분 정지 분리 · 2023Q1–Q3 파워커브 · LDAPS 공기밀도 · 풍향별 지형 가속</div>
+          <div class="m-chip mc-why"><b>🧠 왜 트리 모델인가</b>기온·기압·풍향 등 수십 개 표(Tabular) 변수의 복잡한 조건 분기에 가장 빠르고 강력함</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>Nested OOF 1단계 풍속 + 5-분위 베이즈 보정 → Dual-Gate 검증</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
             <div class="step-item s-res">
-              <span class="step-badge">검증 결과</span>
-              <div class="step-text">단숨에 <strong>Gate A 0.5770 → 0.6560 (+0.0790)</strong>, <strong>Gate B 0.6521</strong> 수직 도약! 정산 비율(FICR)도 0.29에서 <strong>0.4343</strong>으로 뛰어올랐습니다.</div>
+              <span class="step-badge">결과</span>
+              <div class="step-text"><strong>0.5770 → 0.6560 (+0.0790)</strong> 수직 도약! 정산 비율(FICR)도 0.29에서 <strong>0.4343</strong>으로 올라섰습니다.</div>
             </div>
             <div class="step-item s-next">
-              <span class="step-badge">해석·다음 질문</span>
-              <div class="step-text">하지만 트리 모델은 여전히 “평균 오차(L1)”를 줄이는 데만 집중할 뿐, <strong>6%·8% 절벽 자체를 직접 겨냥해 학습하지 못하고 있었습니다.</strong></div>
+              <span class="step-badge">해석·한계</span>
+              <div class="step-text">큰 도약이었지만, 트리 모델이 여전히 “평균 오차”만 줄이려 할 뿐 <strong>6%·8% 과녁 절벽을 직접 겨냥하지 못하고 있었습니다.</strong></div>
             </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 서울에서 부산까지 거리 맞히기</div>
+            맨땅에서 거리를 찍는 것보다, <strong>고속도로 기준 거리 400km(물리 발전곡선)</strong>를 먼저 깔아두고 <strong>“오늘 공사 우회로 +12km(미세 잔차)”</strong>만 트리 모델에게 맞히게 하는 편이 훨씬 정확하고 안정적입니다.
           </div>
         </div>
 
@@ -1021,56 +1162,50 @@
               <div class="m-sub">FICR 0.2905 → 0.4343</div>
             </div>
           </div>
-          <div class="viz-title">Cycle 1 핵심 파이프라인: ‘직접 예측’에서 ‘물리 + 잔차’로</div>
-          <svg class="viz-svg" viewBox="0 0 460 195">
+          <div class="viz-title">Cycle 1 핵심 구조: ‘직접 예측’에서 ‘물리 뼈대 + 잔차 학습’으로</div>
+          <svg class="viz-svg" viewBox="0 0 460 190">
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
               </marker>
             </defs>
-            <rect x="10" y="24" width="115" height="62" rx="10" fill="#0f2947" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="67" y="50" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">LDAPS · GFS</text>
-            <text x="67" y="68" fill="#94a3b8" font-size="10.5" text-anchor="middle">전날 13시 기상예보</text>
+            <rect x="10" y="20" width="115" height="60" rx="10" fill="#0f2947" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="67" y="46" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">LDAPS · GFS</text>
+            <text x="67" y="64" fill="#94a3b8" font-size="10.5" text-anchor="middle">전날 13시 기상예보</text>
+            <line x1="126" y1="50" x2="162" y2="50" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="166" y="20" width="128" height="60" rx="10" fill="#133a5c" stroke="#2dd4bf" stroke-width="1.5"/>
+            <text x="230" y="45" fill="#2dd4bf" font-size="12" font-weight="700" text-anchor="middle">1단계: 물리 뼈대</text>
+            <text x="230" y="64" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Nested 풍속→발전곡선</text>
+            <line x1="295" y1="50" x2="331" y2="50" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="335" y="20" width="115" height="60" rx="10" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="392" y="45" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">2단계: 트리 잔차</text>
+            <text x="392" y="64" fill="#cbd5e1" font-size="10.5" text-anchor="middle">미세 지형 오차 보정</text>
 
-            <line x1="126" y1="55" x2="162" y2="55" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-
-            <rect x="166" y="24" width="128" height="62" rx="10" fill="#133a5c" stroke="#2dd4bf" stroke-width="1.5"/>
-            <text x="230" y="49" fill="#2dd4bf" font-size="12" font-weight="700" text-anchor="middle">1단계: 물리 뼈대</text>
-            <text x="230" y="68" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Nested 풍속→발전곡선</text>
-
-            <line x1="295" y1="55" x2="331" y2="55" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-
-            <rect x="335" y="24" width="115" height="62" rx="10" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.5"/>
-            <text x="392" y="49" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">2단계: 트리 잔차</text>
-            <text x="392" y="68" fill="#cbd5e1" font-size="10.5" text-anchor="middle">미세 지형 오차 보정</text>
-
-            <text x="14" y="122" fill="#94a3b8" font-size="11.5" font-weight="700">기준선 (E002)</text>
-            <rect x="125" y="110" width="190" height="16" rx="6" fill="#334155"/>
-            <text x="323" y="122" fill="#cbd5e1" font-size="11.5" font-weight="700">0.5770</text>
-
-            <text x="14" y="152" fill="#38bdf8" font-size="11.5" font-weight="700">정지 정제 + 트리</text>
-            <rect x="125" y="140" width="252" height="16" rx="6" fill="#0284c7"/>
-            <text x="385" y="152" fill="#7dd3fc" font-size="11.5" font-weight="700">0.6334</text>
-
-            <text x="14" y="182" fill="#34d399" font-size="11.5" font-weight="700">물리 잔차 + 앙상블</text>
-            <rect x="125" y="170" width="286" height="16" rx="6" fill="#10b981"/>
-            <text x="419" y="182" fill="#34d399" font-size="11.5" font-weight="800">0.6560</text>
+            <text x="14" y="118" fill="#94a3b8" font-size="11.5" font-weight="700">기준선 (E002)</text>
+            <rect x="125" y="106" width="190" height="15" rx="6" fill="#334155"/>
+            <text x="323" y="118" fill="#cbd5e1" font-size="11.5" font-weight="700">0.5770</text>
+            <text x="14" y="147" fill="#38bdf8" font-size="11.5" font-weight="700">정지 정제 + 트리</text>
+            <rect x="125" y="135" width="252" height="15" rx="6" fill="#0284c7"/>
+            <text x="385" y="147" fill="#7dd3fc" font-size="11.5" font-weight="700">0.6334</text>
+            <text x="14" y="176" fill="#34d399" font-size="11.5" font-weight="700">물리 잔차 + 앙상블</text>
+            <rect x="125" y="164" width="286" height="15" rx="6" fill="#10b981"/>
+            <text x="419" y="176" fill="#34d399" font-size="11.5" font-weight="800">0.6560</text>
           </svg>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: CHAPTER 6 (CYCLE 2) — 채점표 직접 학습 + 오차 해부 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="6장 · Cycle 2: 채점표의 언어로 직접 학습하다">
+  <!-- SLIDE 11: CHAPTER 06 (CYCLE 2) — 과녁 안쪽을 직접 노려라 (Smooth-FICR) -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="11 · Cycle 2: 채점표 자체를 모델의 목표로 바꾸다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 06 · Cycle 2 (0.6560 → 0.6667)</span>
-        <h2 class="slide-title">“채점표 자체가 목표가 되게 하자” — 그리고 드러난 진짜 적</h2>
+        <h2 class="slide-title">“평균만 가깝게 쏘지 말고, 6% 과녁 안쪽을 직접 노려라”</h2>
         <div class="method-bar">
-          <div class="m-chip"><b>🔧 데이터 손질</b>16격자 공간장(F5: 풍상·지균풍·PCA·17터빈 IDW) 채택 / 착빙(F8)·정지감쇠는 실험 후 기각</div>
-          <div class="m-chip mc-why"><b>🧠 왜 이 방법인가</b>계단형 6%/8% 절벽을 미분 가능한 Smooth-FICR로 근사해 모델이 정산금을 직접 최적화</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>9-분위수 CQR 보정(cov_err=0.0000) + ResNet 신경망 합류 → 2023 CV 단독 가중치 확정</div>
+          <div class="m-chip"><b>🔧 데이터 손질</b>주변 16격자 공간장(F5) 채택 · 착빙(F8)/정지감쇠는 검증 하락 확인 후 즉시 기각</div>
+          <div class="m-chip mc-why"><b>🧠 왜 Smooth-FICR인가</b>계단형 6%/8% 절벽은 미분이 안 돼 학습 불가 → 매끄러운 언덕으로 바꿔 직접 최적화</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>9-분위수 CQR 보정(오차 0.0000) + 신경망(ResNet) 최초 합류 → 2023 CV 단독 선택</div>
         </div>
       </div>
 
@@ -1078,36 +1213,90 @@
         <div class="card reveal d1">
           <div class="story-chain">
             <div class="step-item s-act">
-              <span class="step-badge">핵심 접근</span>
-              <div class="step-text"><strong>맞춤형 목표함수(Smooth-FICR):</strong> 6%/8% 보상을 매끄러운 시그모이드로 변환(온도 어닐링 0.02→0.005)해 트리와 <strong>표 기반 신경망(ResNet)</strong>에 이식하고, 9-분위수 CQR 모델과 결합했습니다.</div>
+              <span class="step-badge">핵심 전환</span>
+              <div class="step-text">6%·8% 절벽을 미분 가능한 곡선(<strong>Smooth-FICR</strong>)으로 설계하고, 학습이 진행될수록 언덕을 점점 가파르게(어닐링) 깎아 실제 채점표와 똑같이 만들었습니다.</div>
             </div>
             <div class="step-item s-res">
               <span class="step-badge">검증 결과</span>
-              <div class="step-text"><strong>Gate A 0.6667 (+0.0107)</strong>, <strong>Gate B 0.6589 (+0.0068)</strong> 돌파! 정산 비율도 0.4528까지 상승했습니다.</div>
+              <div class="step-text"><strong>Gate A 0.6667 (+0.0107)</strong>, <strong>Gate B 0.6589 (+0.0068)</strong> 돌파! 정산 비율(FICR)도 0.4528까지 치솟았습니다.</div>
             </div>
-            <div class="step-item s-next">
-              <span class="step-badge">오차 해부</span>
-              <div class="step-text">남은 오차를 끝까지 분해하자 충격적 사실이 드러났습니다:<br>
-              ① 전체 오차의 <strong>71.1%는 기상 예보 풍속 자체의 오차</strong>,<br>
-              ② 크게 틀린 날의 <strong>65.9%는 바람이 ±1~3시간 어긋나는 ‘시간 밀림’</strong>이었습니다.</div>
-            </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 계단 대신 경사로를 놓아주는 학습</div>
+            눈을 감고 가파른 절벽(계단)을 찾을 순 없지만, 절벽 앞에 <strong>부드러운 경사로(Smooth-FICR)</strong>를 놓아주면 모델이 발끝의 기울기를 느끼며 자연스럽게 <strong>6% 과녁 정중앙</strong>으로 걸어 들어옵니다.
           </div>
         </div>
 
         <div class="card highlight reveal d2">
           <div class="score-strip">
             <div class="metric-pill">
-              <div class="m-lbl">Cycle 2 최종</div>
+              <div class="m-lbl">Gate A Clean (2024)</div>
               <div class="m-val">0.6667</div>
-              <div class="m-sub">Gate B 0.6589 (+0.0068)</div>
+              <div class="m-sub">+0.0107 vs Cycle 1</div>
             </div>
-            <div class="metric-pill coral">
-              <div class="m-lbl">오차 해부 핵심 발견</div>
-              <div class="m-val">71.1% / 65.9%</div>
-              <div class="m-sub">풍속 오차 / 시간 밀림</div>
+            <div class="metric-pill">
+              <div class="m-lbl">Gate B Clean (CV)</div>
+              <div class="m-val">0.6589</div>
+              <div class="m-sub">FICR 0.4343 → 0.4528</div>
             </div>
           </div>
-          <div class="viz-title">오차의 정체: ‘어느 한 시간’만 봐서는 잡을 수 없는 시간 밀림</div>
+          <div class="viz-title">실패한 가설도 숨기지 않고 기각한 과학적 검증 원칙</div>
+          <div class="story-chain" style="margin-top:8px;">
+            <div class="step-item s-res" style="grid-template-columns:64px 1fr;">
+              <span class="step-badge">채택 ✓</span>
+              <div class="step-text"><strong>16격자 공간장(F5):</strong> 터빈 위 1점이 아닌 주변 바람 흐름 추가 → Gate A <strong>+0.0049</strong> / B <strong>+0.0020</strong></div>
+            </div>
+            <div class="step-item s-next" style="grid-template-columns:64px 1fr;">
+              <span class="step-badge">기각 ✕</span>
+              <div class="step-text"><strong>겨울 착빙(F8) &amp; 강풍 정지 감쇠:</strong> 그럴듯했지만 양 게이트 모두 하락(-0.0016 / -0.0048) → 미련 없이 폐기!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: CHAPTER 06 (오차 해부) — 왜 여기서 만족하지 않았나? -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="12 · 오차 해부: 왜 0.6667에서 멈추지 않았나?">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag coral">Diagnostic · 오차의 꼬리를 끝까지 따라가다</span>
+        <h2 class="slide-title">0.6667에서 멈추지 않고 “남은 오차의 정체”를 해부했습니다</h2>
+        <p class="slide-lead">점수가 올랐다고 끝내지 않았습니다. 모델이 여전히 크게 틀리는 날들을 뜯어보자, 다음 사이클의 설계도를 결정짓는 두 가지 충격적 숫자가 나왔습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal d1">
+          <div class="story-chain">
+            <div class="step-item s-why">
+              <span class="step-badge">원인 1</span>
+              <div class="step-text"><strong>전체 오차의 71.1%는 ‘기상 예보 풍속 자체의 오차’:</strong> 발전곡선 변환 실수보다, 애초에 예보된 바람 세기가 실제와 다른 것이 오차의 대부분이었습니다.</div>
+            </div>
+            <div class="step-item s-next">
+              <span class="step-badge">원인 2</span>
+              <div class="step-text"><strong>고오차일의 65.9%는 ‘시간 밀림(±1~3시간)’:</strong> 바람의 세기는 얼추 맞혔는데, 돌풍이 예보보다 1~3시간 일찍 또는 늦게 도착하면서 앞뒤 시간이 줄줄이 빗나갔습니다.</div>
+            </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 2시 기차가 4시에 도착한 날</div>
+            오후 2시에 강풍이 온다고 예보됐는데 실제로 오후 4시에 도착하면, <strong>1시간짜리 사진 한 장만 따로 보는 트리 모델</strong>은 2시에도 틀리고 4시에도 틀립니다. <strong>하루 24시간을 통째로 보는 눈</strong>이 필요했습니다.
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="score-strip">
+            <div class="metric-pill coral">
+              <div class="m-lbl">잔여 오차 중 풍속 비중</div>
+              <div class="m-val">71.1%</div>
+              <div class="m-sub">기상 예보 풍속 자체 오차</div>
+            </div>
+            <div class="metric-pill amber">
+              <div class="m-lbl">고오차일 시간 밀림 비율</div>
+              <div class="m-val">65.9%</div>
+              <div class="m-sub">±1~3시간 도착 타이밍 어긋남</div>
+            </div>
+          </div>
+          <div class="viz-title">고오차일 실제 패턴: 바람이 2시간 늦게 도착할 때 벌어지는 일</div>
           <svg class="viz-svg" viewBox="0 0 460 185">
             <line x1="32" y1="150" x2="438" y2="150" stroke="#475569" stroke-width="1.4"/>
             <text x="235" y="172" fill="#94a3b8" font-size="11" text-anchor="middle">하루 24시간 흐름 (00시 → 24시)</text>
@@ -1125,34 +1314,34 @@
     </div>
   </section>
 
-  <!-- SLIDE 9: CHAPTER 7 (CYCLE 3) — 24시간 시퀀스 신경망 & 4-계열 앙상블 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="7장 · Cycle 3: 하루의 바람 흐름을 통째로 읽다">
+  <!-- SLIDE 13: CHAPTER 07 (CYCLE 3) — 영화 필름 24컷 비유 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="13 · Cycle 3: 사진 1장이 아니라 영화 필름 24컷으로">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 07 · Cycle 3 (0.6667 → 0.6713)</span>
-        <h2 class="slide-title">한 시간씩 끊어 보던 시야를 ‘하루 24시간 전체’로 넓혔습니다</h2>
+        <h2 class="slide-title">사진 1장이 아니라, ‘하루 24시간 영화 필름’을 통째로 읽게 했습니다</h2>
         <div class="method-bar">
-          <div class="m-chip"><b>🔧 데이터 손질</b>10% 미만 저출력 소프트 앵커(Full-Support)로 과대편향(-6%C) 해소 + 24시간 3단지 텐서화</div>
-          <div class="m-chip mc-why"><b>🧠 왜 이 방법인가</b>시간 밀림(65.9%)을 잡으려면 하루 24시간 흐름을 양방향으로 보는 시퀀스 신경망(BiGRU)이 필수</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>자유 아핀 보정(-0.0066 과적합) 폐기 → 4대 직교 계열만 2023 CV 전역 심플렉스 탐색</div>
+          <div class="m-chip"><b>🔧 데이터 손질</b>저출력(10% 미만) 소프트 앵커로 과대예측 편향(-6%C) 해소 + 24시간 3단지 시퀀스 구성</div>
+          <div class="m-chip mc-why"><b>🧠 왜 시퀀스 신경망인가</b>시간 밀림(65.9%)을 잡으려면 하루 앞뒤 맥락을 양방향으로 읽는 1D-CNN+BiGRU가 필수</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>자유 사후 아핀 보정(-0.0066) 폐기 · 4대 직교 계열만 2023 CV 전역 심플렉스 결합</div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card reveal d1">
           <div class="story-chain">
-            <div class="step-item s-act">
-              <span class="step-badge">핵심 접근</span>
-              <div class="step-text"><strong>24시간 공동 시퀀스 신경망(1D-CNN + BiGRU)</strong>으로 3개 발전단지의 하루 바람 궤적을 영화 필름처럼 통째로 읽고, GPU 트리(XGBoost)·분위수 모델·정밀 트리와 4대 직교 결합했습니다.</div>
-            </div>
             <div class="step-item s-res">
               <span class="step-badge">검증 결과</span>
-              <div class="step-text">마의 0.67 벽을 넘어 <strong>Gate A 0.6713 (FICR 0.4612)</strong>, <strong>Gate B 0.6617</strong> 달성! 시퀀스 신경망은 단독으로도 3번 단지 역대 최고 정산율을 기록했습니다.</div>
+              <div class="step-text">마의 0.67 벽을 넘어 <strong>Gate A 0.6713 (FICR 0.4612)</strong>, <strong>Gate B 0.6617</strong> 달성! 24시간 시퀀스 신경망은 단독으로도 3번 단지 정산율을 크게 끌어올렸습니다.</div>
             </div>
             <div class="step-item s-next">
               <span class="step-badge">해석·한계</span>
-              <div class="step-text">하지만 트리 모델들이 <strong>같은 1단계 풍속 예측을 공유</strong>하다 보니, 기상 예보가 크게 흔들릴 때 비슷한 방향으로 함께 틀리는 구조적 한계가 보였습니다.</div>
+              <div class="step-text">하지만 4개 중 3개 모델이 여전히 <strong>똑같은 1단계 트리 풍속</strong>을 나눠 쓰다 보니, 기상 예보가 크게 틀린 날 다 같이 비슷한 실수를 반복했습니다.</div>
             </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 왜 ‘10% 미만 저출력’도 살려두었나(Full-Support)?</div>
+            시험에 10% 이상 시간대만 나온다고 10% 미만 날들을 교과서에서 다 지워버렸더니, 모델이 약한 바람이 불 때도 자꾸 <strong>“최소 10% 이상은 나오겠지!”라며 과대예측(-6%C 편향)</strong>을 했습니다. 약한 바람 날을 부드러운 닻(소프트 앵커)으로 남겨두자 이 편향이 깨끗이 사라졌습니다.
           </div>
         </div>
 
@@ -1174,15 +1363,12 @@
             <text x="12" y="32" fill="#e2e8f0" font-size="12" font-weight="700">GPU 깊이형 트리 (XGBoost)</text>
             <rect x="200" y="18" width="180" height="20" rx="6" fill="#0ea5e9"/>
             <text x="388" y="33" fill="#7dd3fc" font-size="12" font-weight="800">40%</text>
-
             <text x="12" y="72" fill="#e2e8f0" font-size="12" font-weight="700">24시간 시퀀스 신경망 (BiGRU)</text>
             <rect x="200" y="58" width="158" height="20" rx="6" fill="#8b5cf6"/>
             <text x="366" y="73" fill="#c4b5fd" font-size="12" font-weight="800">35%</text>
-
             <text x="12" y="112" fill="#e2e8f0" font-size="12" font-weight="700">분위수 불확실성 모델 (CQR)</text>
             <rect x="200" y="98" width="90" height="20" rx="6" fill="#14b8a6"/>
             <text x="298" y="113" fill="#5eead4" font-size="12" font-weight="800">20%</text>
-
             <text x="12" y="152" fill="#e2e8f0" font-size="12" font-weight="700">정밀 리프형 트리 (LightGBM)</text>
             <rect x="200" y="138" width="26" height="20" rx="6" fill="#f59e0b"/>
             <text x="234" y="153" fill="#fde68a" font-size="12" font-weight="800">5%</text>
@@ -1192,35 +1378,34 @@
     </div>
   </section>
 
-  <!-- SLIDE 10: CHAPTER 8 (CYCLE 4) — 0-트리 물리 신경망 & '천장'의 고민 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="8장 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
+  <!-- SLIDE 14: CHAPTER 08 (CYCLE 4) — 같은 선생님 밑의 학생들 비유 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="14 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 08 · Cycle 4 (0.6716 / CV 0.6669)</span>
         <h2 class="slide-title">트리의 틀을 완전히 깼습니다 — 그리고 “여기가 한계일까?” 물었습니다</h2>
         <div class="method-bar">
           <div class="m-chip"><b>🔧 데이터 손질</b>1단계 트리 풍속 완전 제거 · 학습 구간 SCADA 풍속은 보조 손실(w=0.15)로만 감독</div>
-          <div class="m-chip mc-why"><b>🧠 왜 이 방법인가</b>미분 가능 물리 곡선을 품은 0-트리 신경망 + 대칭 트리(CatBoost)로 오차 상관을 최저화</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>2024 사후 교체 유혹 차단(D044) — 오직 2023 CV 최고 조합(50/45/5)만 공식 채택</div>
+          <div class="m-chip mc-why"><b>🧠 왜 0-트리 신경망+대칭트리인가</b>트리 의존을 끊어 진짜 다른 실수를 하는 신경망과, 과적합에 강한 대칭 트리(CatBoost) 결합</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>2024 사후 교체 유혹 차단 — 오직 2023 CV 최고 조합(50/45/5)만 공식 채택</div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card reveal d1">
           <div class="story-chain">
-            <div class="step-item s-act">
-              <span class="step-badge">핵심 접근</span>
-              <div class="step-text">트리를 단 하나도 쓰지 않는 <strong>‘0-트리 물리 End-to-End 신경망’</strong>과, 모든 분기를 대칭으로 쌓아 과적합을 억제하는 <strong>‘대칭 트리 다중분위수(CatBoost 9Q)’</strong>를 결합했습니다.</div>
-            </div>
             <div class="step-item s-res">
               <span class="step-badge">검증 결과</span>
-              <div class="step-text">2년 교차검증(Gate B)은 <strong>0.6617 → 0.6669 (+0.0052)</strong>로 크게 탄탄해졌지만, 2024년 블라인드 점수는 <strong>0.6713 → 0.6716 (+0.0003)</strong>으로 정체되었습니다.</div>
+              <div class="step-text">2년 전체 교차검증(Gate B)은 <strong>0.6617 → 0.6669 (+0.0052)</strong>로 크게 안정화되었지만, 2024년 블라인드 점수는 <strong>0.6713 → 0.6716 (+0.0003)</strong>으로 정체되었습니다.</div>
             </div>
             <div class="step-item s-next">
-              <span class="step-badge">전환점</span>
-              <div class="step-text"><strong>“제공된 데이터만으로는 0.671이 천장일까?”</strong><br>
-              그 순간, 대회 1등의 핵심 통찰이 우리의 고정관념 두 가지를 정면으로 흔들었습니다.</div>
+              <span class="step-badge">전환 질문</span>
+              <div class="step-text"><strong>“제공된 데이터만으로는 0.671이 천장일까?”</strong> 바로 그 순간, 대회 1등의 통찰이 우리의 고정관념 두 가지를 정면으로 흔들었습니다.</div>
             </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 같은 선생님 밑에서 배운 학생 4명</div>
+            똑같은 1단계 트리 선생님에게 배운 모델만 모아놓으면 어려운 문제에서 다 같이 똑같은 오답을 적습니다. <strong>트리를 전혀 쓰지 않는 ‘0-트리 물리 신경망’</strong>을 넣자 트리와의 예측 상관이 0.91대까지 내려가며 진짜 팀워크가 살아났습니다.
           </div>
         </div>
 
@@ -1237,15 +1422,15 @@
               <div class="m-sub">+0.0052 vs Cycle 3</div>
             </div>
           </div>
-          <div class="viz-title">천장 앞에서 던진 두 가지 근본 질문 (Cycle 5의 씨앗)</div>
-          <div class="story-chain" style="margin-top:10px;">
+          <div class="viz-title">천장 앞에서 던진 두 가지 근본 질문 (Cycle 5의 출발점)</div>
+          <div class="story-chain" style="margin-top:8px;">
             <div class="step-item s-why" style="grid-template-columns:42px 1fr;">
               <span class="step-badge">Q1</span>
-              <div class="step-text"><strong>공간을 너무 좁게 본 건 아닐까?</strong> 발전기 바로 위 격자만 볼 게 아니라, <strong>백두대간 능선 양쪽(영서 내륙 ↔ 동해안)의 기압·온습도 차이</strong>를 봐야 하지 않을까?</div>
+              <div class="step-text"><strong>공간을 너무 좁게 본 건 아닐까?</strong> 발전기 바로 위만 볼 게 아니라, <strong>백두대간 능선 양쪽(영서 ↔ 동해안)의 기압·온습도 차이</strong>를 봐야 하지 않을까?</div>
             </div>
             <div class="step-item s-next" style="grid-template-columns:42px 1fr;">
               <span class="step-badge">Q2</span>
-              <div class="step-text"><strong>예측을 너무 일찍 하나의 숫자로 줄인 건 아닐까?</strong> 각 모델의 ‘점’을 평균 내지 말고, <strong>모델들의 ‘예측 분포’를 합친 뒤 마지막에 단 한 번 기대 정산금을 최대화</strong>하면 어떨까?</div>
+              <div class="step-text"><strong>예측을 너무 일찍 하나의 숫자로 줄인 건 아닐까?</strong> 각 모델의 ‘점’을 평균 내지 말고, <strong>‘확률 분포’를 합친 뒤 마지막에 단 한 번 기대 정산금을 최대화</strong>하면 어떨까?</div>
             </div>
           </div>
         </div>
@@ -1253,34 +1438,34 @@
     </div>
   </section>
 
-  <!-- SLIDE 11: CHAPTER 9 (CYCLE 5 — 발상의 전환 ①) 능선 양측 + 117m 허브 보정 -->
-  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="9장 · Cycle 5 전환 ①: 산 너머의 바람을 보다">
+  <!-- SLIDE 15: CHAPTER 09 (CYCLE 5 전환 ①) — 창문 틈새 기압차 비유 -->
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="15 · Cycle 5 전환 ①: 창문 틈새와 백두대간 양측 바람">
     <div class="wrap">
       <div class="reveal">
-        <span class="chapter-tag teal">Chapter 09 · Cycle 5 발상의 전환 ①</span>
-        <h2 class="slide-title">산 너머를 보자, 닫혀 있던 천장이 열렸습니다</h2>
+        <span class="chapter-tag teal">Chapter 09 · Cycle 5 발상의 전환 ① (공간과 허브 풍속)</span>
+        <h2 class="slide-title">발전기 바로 위가 아니라, ‘산 너머 양쪽의 기압차’를 보았습니다</h2>
         <div class="method-bar">
-          <div class="m-chip"><b>🔧 데이터 손질</b>GFS 서/능선/동 &amp; LDAPS 서사면/정상/동사면 32개 능선 횡단 피처(F9) — 동일 회차 무누수 검증</div>
-          <div class="m-chip mc-why"><b>🧠 왜 이 방법인가</b>영서(94 kPa)↔동해안(102.7 kPa) 기압차·푄 현상이 기존 PCA에 묻혀 있었음 (잔차 상관 r≈0.10!)</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>Nested OOF 117m 허브 풍속 3-분위수 MOS-v3 (iqr~|r| 상관 +0.31) → 4개 단일 모델 전원 신기록</div>
+          <div class="m-chip"><b>🔧 데이터 손질</b>GFS 서(영서)·능선·동(동해안) &amp; LDAPS 서/정상/동 32개 횡단 피처(F9) 구축</div>
+          <div class="m-chip mc-why"><b>🧠 왜 능선 양측+MOS-v3인가</b>서-동 기압차·푄 현상이 기존 PCA에 묻혀 있었고(잔차 상관 r≈0.10), 117m 풍속의 불확실성 폭(IQR)이 오차와 강하게 연결됨</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>동일 회차 무누수 검증 100% + Nested OOF CUDA 3-분위수 허브 풍속 보정(iqr~|r| 상관 +0.31)</div>
         </div>
       </div>
 
-      <div class="grid-2 wide-right">
+      <div class="grid-2">
         <div class="card reveal d1">
           <div class="story-chain">
             <div class="step-item s-why">
-              <span class="step-badge">실증 발견</span>
-              <div class="step-text">4차 최고 모델(E031)의 남은 오차를 능선 양측 기상 차이와 비교하자, <strong>서-동 풍속차(-0.1009)·습도차(+0.0899)·기압차(+0.0896)</strong>에 거대한 미탐 신호가 숨어 있었습니다.</div>
+              <span class="step-badge">실증 근거</span>
+              <div class="step-text">4차 최고 모델(E031)의 남은 오차를 능선 양측 기상 차이와 대조하자, <strong>서-동 풍속차(-0.1009)·습도차(+0.0899)·기압차(+0.0896)</strong>가 강력한 미탐 신호로 드러났습니다.</div>
             </div>
             <div class="step-item s-act">
-              <span class="step-badge">해법</span>
-              <div class="step-text">① 백두대간 <strong>양측 능선 32개 피처(F9)</strong>를 모든 모델에 투입하고,<br>② 기상 예보를 실제 <strong>117m 허브 풍속의 분포(q10·q50·q90)</strong>로 정밀 보정(MOS-v3)했습니다.</div>
+              <span class="step-badge">2중 보정</span>
+              <div class="step-text">① 백두대간 양측 <strong>32개 횡단 피처(F9)</strong>를 설계하고,<br>② 기상 예보를 실제 <strong>117m 허브 풍속의 하한·중앙·상한(q10·q50·q90)</strong>으로 보정해 “오늘 바람 예보가 얼마나 흔들릴지”까지 알려주었습니다.</div>
             </div>
-            <div class="step-item s-res">
-              <span class="step-badge">전 계열 신기록</span>
-              <div class="step-text"><strong>4개 직교 단일 모델 전원이 Gate A·B 동시 신기록!</strong> (LGB <strong>0.6697</strong>, XGB 19Q CV <strong>0.6647</strong>, CatBoost 19Q <strong>0.6662</strong>, 0-트리 19Q NN <strong>0.6662</strong>)</div>
-            </div>
+          </div>
+          <div class="analogy-box">
+            <div class="an-tag">💡 쉬운 예시 — 창문 틈새로 들어오는 바람 세기 맞히기</div>
+            창문 틈새 바람이 얼마나 셀지 알려면 방 안만 볼 게 아니라 <strong>‘바깥 기압과 방 안 기압의 차이’</strong>를 봐야 합니다. 태백 가덕산도 서쪽 영서(94 kPa)와 동쪽 동해안(102.7 kPa)의 기압차와 푄(양간지풍)이 능선 바람을 결정합니다.
           </div>
         </div>
 
@@ -1304,83 +1489,98 @@
               <circle cx="3" cy="-102" r="2.2" fill="#ef4444"/>
               <g transform="translate(-3,-96)">
                 <g class="rotor-fast">
-                  <g>
-                    <path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#f8fafc"/>
-                    <rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/>
-                  </g>
-                  <g transform="rotate(120)">
-                    <path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#e2e8f0"/>
-                    <rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/>
-                  </g>
-                  <g transform="rotate(240)">
-                    <path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#cbd5e1"/>
-                    <rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/>
-                  </g>
+                  <g><path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#f8fafc"/><rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/></g>
+                  <g transform="rotate(120)"><path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#e2e8f0"/><rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/></g>
+                  <g transform="rotate(240)"><path d="M 0,0 L -1.8,-7 Q -4.2,-22 -2.2,-55 L 0,-76 Q 2.4,-60 4.6,-22 L 1.8,-7 Z" fill="#cbd5e1"/><rect x="-2.2" y="-73" width="4.4" height="7" fill="#dc2626"/></g>
                   <circle cx="0" cy="0" r="4.8" fill="#ffffff"/>
                 </g>
               </g>
             </g>
-            <text x="248" y="22" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">가덕산 정상 · 117m 허브 풍속 MOS-v3</text>
-
+            <text x="248" y="22" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">가덕산 정상 · 117m 허브 풍속 분포 보정</text>
             <path d="M 35,125 Q 155,112 238,56 Q 325,52 445,148" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr)"/>
             <text x="122" y="96" fill="#7dd3fc" font-size="11" font-weight="700">습윤·고압 유입</text>
             <text x="382" y="102" fill="#fb7185" font-size="11" font-weight="700">양간지풍 · 푄 승온/건조</text>
-
-            <rect x="18" y="148" width="102" height="34" rx="7" fill="rgba(7,19,36,0.85)" stroke="#34d399"/>
-            <text x="69" y="162" fill="#94a3b8" font-size="9.5" text-anchor="middle">LGB 단일</text>
-            <text x="69" y="176" fill="#34d399" font-size="11.5" font-weight="800" text-anchor="middle">0.6697 (+0.0025)</text>
-
-            <rect x="374" y="148" width="108" height="34" rx="7" fill="rgba(7,19,36,0.85)" stroke="#a78bfa"/>
-            <text x="428" y="162" fill="#94a3b8" font-size="9.5" text-anchor="middle">0-Tree NN 단일</text>
-            <text x="428" y="176" fill="#c4b5fd" font-size="11.5" font-weight="800" text-anchor="middle">0.6662 (+0.0080)</text>
           </svg>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 12: CHAPTER 10 (CYCLE 5 — 발상의 전환 ②) 혼합 분포 + 최종 의사결정 레이어 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="10장 · Cycle 5 전환 ②: 숫자가 아닌 분포로 결정하다">
+  <!-- SLIDE 16: CHAPTER 09 (CYCLE 5 ① 결과) — 4대 단일 모델 전원 신기록 -->
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="16 · Cycle 5 ① 결과: 4대 단일 모델 전원 신기록">
     <div class="wrap">
       <div class="reveal">
-        <span class="chapter-tag coral">Chapter 10 · Cycle 5 발상의 전환 ② — 결정적 돌파</span>
+        <span class="chapter-tag teal">Chapter 09 · Cycle 5 단일 모델 검증 결과</span>
+        <h2 class="slide-title">산 너머를 보자, 단 한 예외도 없이 4개 모델 전원이 신기록을 세웠습니다</h2>
+        <p class="slide-lead">특정 알고리즘 하나만 우연히 오른 것이 아닙니다. 구조가 완전히 다른 4개 모델 계열이 <strong>Gate A(2024)와 Gate B(2년 CV) 모두에서 동반 상승</strong>했습니다.</p>
+      </div>
+
+      <div class="grid-2x2">
+        <div class="eda-card reveal d1">
+          <div class="eda-head">
+            <span class="eda-title">① 리프형 트리 (LightGBM + F9 + MOS-v3)</span>
+            <span class="eda-stat" style="color:#34d399;">0.6697 (+0.0025)</span>
+          </div>
+          <div class="eda-body"><strong>역대 단일 모델 Gate A 최고 기록!</strong> 기존 Cycle 4 5-계열 앙상블 전체(0.6716)에 단일 모델 하나가 거의 맞먹는 수준까지 올라왔습니다.</div>
+          <div class="eda-why">Gate B CV 0.6594 (+0.0035) · 2번 단지 0.6926 (FICR 0.4976)</div>
+        </div>
+
+        <div class="eda-card teal reveal d1">
+          <div class="eda-head">
+            <span class="eda-title">② GPU 깊이형 트리 (CUDA XGBoost 19Q)</span>
+            <span class="eda-stat" style="color:#34d399;">CV 0.6647 (+0.0099!)</span>
+          </div>
+          <div class="eda-body"><strong>역대 단일 모델 Gate B(2년 CV) 최고 기록!</strong> RTX 5060 GPU로 19개 분위수를 한 번에 동시 학습해 Cycle 3 대비 CV가 거의 1%p 폭등했습니다.</div>
+          <div class="eda-why">Gate A 0.6624 · 2년 전체 안정성 전 모델 중 1위</div>
+        </div>
+
+        <div class="eda-card amber reveal d2">
+          <div class="eda-head">
+            <span class="eda-title">③ 대칭 트리 (CatBoost Oblivious 19Q)</span>
+            <span class="eda-stat" style="color:#fbbf24;">0.6662 (+0.0090!)</span>
+          </div>
+          <div class="eda-body">모든 분기를 좌우 대칭으로 쌓아 과적합을 억제하는 대칭 트리에 19-분위수를 적용하자, <strong>단일 1시드만으로 3번 단지(G3) 0.6482</strong>를 기록하며 4차 최종 앙상블(0.6385)을 추월했습니다.</div>
+          <div class="eda-why">Gate B CV 0.6635 (+0.0048) · 3번 단지 정산율 급반등</div>
+        </div>
+
+        <div class="eda-card coral reveal d2">
+          <div class="eda-head">
+            <span class="eda-title">④ 0-Tree 물리 24h 시퀀스 신경망 (19Q NN)</span>
+            <span class="eda-stat" style="color:#c4b5fd;">0.6662 (+0.0080!)</span>
+          </div>
+          <div class="eda-body"><strong>역대 신경망 최고 기록!</strong> 트리를 전혀 쓰지 않고 24시간 바람 흐름과 능선 양측 정보를 물리 곡선으로 연결해, <strong>3번 단지 0.6516</strong>과 트리 대비 낮은 상관(0.912)을 달성했습니다.</div>
+          <div class="eda-why">Gate B CV 0.6566 · 앙상블 다양성의 핵심 엔진</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: CHAPTER 10 (CYCLE 5 전환 ②) — 두 전문가 40% vs 60% 비유 + 인터랙티브 토글 -->
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="17 · Cycle 5 전환 ②: 두 전문가가 갈릴 때의 최적 의사결정">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag coral">Chapter 10 · Cycle 5 발상의 전환 ② (확률 분포 의사결정)</span>
         <h2 class="slide-title">단순 평균을 버리고, ‘확률 분포 위의 최적 의사결정’을 세웠습니다</h2>
         <div class="method-bar">
-          <div class="m-chip"><b>🔧 분포 생성</b>4대 직교 계열(Cat·XGB·0-Tree NN·LGB)의 19단계 예측 분포(q05~q95) 보존</div>
-          <div class="m-chip mc-why"><b>🧠 왜 이 방법인가</b>비볼록 6%/8% 절벽에서 점평균은 0원 골짜기에 빠지나, 분포 혼합 의사결정은 고효용 봉우리를 정조준</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>2023 내부 6-Fold Purged OOF 등각·CQR 보정(cov_err=0.0001) + 온도 τ=0.85 → 2024 블라인드 검증</div>
+          <div class="m-chip"><b>🔧 분포 보존</b>4대 직교 모델의 19단계 예측 분포(5%~95%)를 점으로 뭉개지 않고 그대로 보존</div>
+          <div class="m-chip mc-why"><b>🧠 왜 분포 의사결정인가</b>6%/8% 절벽에서는 단순 평균이 0원 골짜기에 빠지나, 기대점수 최대화는 고효용 봉우리를 정조준</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>2023 내부 6-Fold Purged OOF 등각·CQR 보정(오차 0.0001) + 온도 τ=0.85 → 2024 블라인드</div>
         </div>
       </div>
 
       <div class="grid-2 wide-right">
         <div class="card climax reveal d1">
-          <div class="score-strip">
-            <div class="metric-pill">
-              <div class="m-lbl">Gate A Clean (역대 최고!)</div>
-              <div class="m-val" style="color:#fbbf24;">0.6775</div>
-              <div class="m-sub">+0.0158 vs 중앙값 · +0.0059 vs C4</div>
-            </div>
-            <div class="metric-pill">
-              <div class="m-lbl">정산 비율 (FICR)</div>
-              <div class="m-val" style="color:#34d399;">0.4736</div>
-              <div class="m-sub">+0.0386 vs 중앙값!</div>
-            </div>
-          </div>
-          <div class="story-chain">
-            <div class="step-item s-why">
-              <span class="step-badge">다양성 정규화</span>
-              <div class="step-text">포인트 심플렉스는 2023 단일 트리(65%)에 편중 과적합(2024 0.6727)된 반면, 혼합 분포 최적화는 <strong>4대 계열(30/30/25/15)을 균형 유지</strong>해 <strong>0.6775</strong>를 달성했습니다.</div>
-            </div>
-            <div class="step-item s-res">
-              <span class="step-badge">최대 수혜</span>
-              <div class="step-text">가장 예측이 까다롭던 <strong>3번 단지(UNISON)가 0.6385 → 0.6539 (+0.0154)</strong>로 대폭 돌파했고, <strong>Gate B도 0.6682</strong>로 역대 최고를 경신했습니다.</div>
-            </div>
+          <div class="analogy-box" style="margin-top:0;">
+            <div class="an-tag">💡 쉬운 예시 — 두 전문가가 ‘40%’ vs ‘60%’로 갈릴 때</div>
+            트리 모델은 “내일 발전량 <strong>40%</strong>”, 신경망은 “<strong>60%</strong>”라고 예측했다고 합시다.<br>
+            여기서 기계적으로 중간값 <strong>‘50%’</strong>를 제출하면, 실제가 40%든 60%든 <strong>둘 다 오차 10%로 정산금 ‘0원’ 절벽</strong>에 빠집니다!<br><br>
+            반면 두 모델의 확률 분포를 합친 뒤 <strong>“어느 숫자를 적어야 기대 정산금이 최대인가?”</strong>를 계산하면, 보상이 더 큰 <strong>고출력 봉우리(60%)</strong>를 정밀 조준해 정산금을 지켜냅니다.
           </div>
         </div>
 
         <div class="card highlight reveal d2">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="viz-title" style="margin:0;">인터랙티브 비교: 모델 의견이 갈릴 때의 선택</div>
+            <div class="viz-title" style="margin:0;">인터랙티브 시연: 버튼으로 선택 차이를 확인하세요</div>
             <div class="toggle-bar" style="margin:0;">
               <button id="btn-mode-med" class="toggle-btn" type="button">단순 중앙값 (0.6617)</button>
               <button id="btn-mode-dec" class="toggle-btn active coral-btn" type="button">기대점수 의사결정 (0.6775)</button>
@@ -1391,8 +1591,8 @@
             <line x1="28" y1="168" x2="455" y2="168" stroke="#475569" stroke-width="1.5"/>
             <path d="M 35,166 C 95,166 135,58 178,58 C 216,58 226,144 252,144 C 282,144 300,46 342,46 C 385,46 410,166 450,166 Z"
                   fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="2.6"/>
-            <text x="176" y="46" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">트리 분포 봉우리</text>
-            <text x="342" y="34" fill="#c4b5fd" font-size="11" font-weight="700" text-anchor="middle">신경망 분포 (고출력)</text>
+            <text x="176" y="46" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">트리 분포 (40%)</text>
+            <text x="342" y="34" fill="#c4b5fd" font-size="11" font-weight="700" text-anchor="middle">신경망 분포 (60%, 고출력)</text>
 
             <rect id="dec-band" x="306" y="24" width="72" height="143" fill="#34d399" opacity="0.24" rx="4"/>
             <line id="dec-line" x1="342" y1="22" x2="342" y2="168" stroke="#34d399" stroke-width="3"/>
@@ -1404,18 +1604,78 @@
     </div>
   </section>
 
-  <!-- SLIDE 10: EPILOGUE — 5개 사이클 전체 궤적 & 2025 최종 완성 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="에필로그 · 5번의 질문이 만든 궤적">
+  <!-- SLIDE 18: CHAPTER 10 (CYCLE 5 ② 결정적 성과) — 동일 4-모델 정밀 비교 -->
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="18 · Cycle 5 최종 성과: 모든 지표 역대 최고 동시 돌파">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag coral">Chapter 10 · 결정적 실증 (동일 4-모델 Ablation)</span>
+        <h2 class="slide-title">같은 4개 모델이라도, ‘어떻게 결정하느냐’로 +0.0158이 갈렸습니다</h2>
+        <p class="slide-lead">단순 중앙값, 탐욕 포인트 평균, 그리고 우리의 통합 혼합 분포 의사결정 레이어를 똑같은 4개 모델 위에서 공정하게 대결시켰습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card climax reveal d1">
+          <div class="score-strip">
+            <div class="metric-pill">
+              <div class="m-lbl">Gate A Clean (역대 최고)</div>
+              <div class="m-val" style="color:#fbbf24;">0.6775</div>
+              <div class="m-sub">+0.0158 vs 중앙값 · +0.0059 vs C4</div>
+            </div>
+            <div class="metric-pill">
+              <div class="m-lbl">정산 비율 (FICR)</div>
+              <div class="m-val" style="color:#34d399;">0.4736</div>
+              <div class="m-sub">+0.0386 vs 중앙값!</div>
+            </div>
+          </div>
+          <div class="story-chain">
+            <div class="step-item s-why">
+              <span class="step-badge">숨은 이점</span>
+              <div class="step-text">포인트 평균 탐색은 2023 단일 트리(65%)에 편중 과적합(2024 0.6727)되었지만, 분포 혼합 최적화는 <strong>4대 계열(30/30/25/15)을 자연스럽게 균형 유지</strong>했습니다.</div>
+            </div>
+            <div class="step-item s-res">
+              <span class="step-badge">최대 수혜</span>
+              <div class="step-text">가장 까다롭던 <strong>3번 단지(UNISON)가 0.6385 → 0.6539 (+0.0154)</strong>로 대폭 돌파했고, <strong>Gate B(0.6682) · Full(0.6548)</strong>까지 전 지표 역대 최고를 경신했습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight reveal d2">
+          <div class="viz-title">동일 4-모델 공정 비교 (Gate A Clean · 2024 블라인드)</div>
+          <svg class="viz-svg" viewBox="0 0 460 210">
+            <text x="12" y="34" fill="#94a3b8" font-size="11.5" font-weight="700">① 단순 혼합 중앙값</text>
+            <rect x="165" y="20" width="160" height="22" rx="6" fill="#475569"/>
+            <text x="333" y="36" fill="#cbd5e1" font-size="12" font-weight="800">0.6617 (기준)</text>
+
+            <text x="12" y="78" fill="#a5b4fc" font-size="11.5" font-weight="700">② Cycle 4 최종 (E031)</text>
+            <rect x="165" y="64" width="208" height="22" rx="6" fill="#6366f1"/>
+            <text x="381" y="80" fill="#c7d2fe" font-size="12" font-weight="800">0.6716</text>
+
+            <text x="12" y="122" fill="#fde68a" font-size="11.5" font-weight="700">③ 포인트 심플렉스</text>
+            <rect x="165" y="108" width="216" height="22" rx="6" fill="#f59e0b"/>
+            <text x="389" y="124" fill="#fde68a" font-size="12" font-weight="800">0.6727</text>
+
+            <text x="12" y="168" fill="#fda4af" font-size="12" font-weight="800">④ Cycle 5 최종 의사결정</text>
+            <rect x="165" y="152" width="248" height="26" rx="6" fill="#e11d48"/>
+            <text x="290" y="170" fill="#fff" font-size="12.5" font-weight="900" text-anchor="middle">0.6775 (+0.0158!)</text>
+
+            <text x="12" y="202" fill="#94a3b8" font-size="10.5">※ 3번 단지(UNISON): 단순 중앙값 0.6136 → Cycle 5 의사결정 0.6539 (+0.0403 도약!)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19: EPILOGUE — 5개 사이클 전체 궤적 & 2025 최종 완성 -->
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="19 · 에필로그: 5번의 질문이 만든 궤적">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Epilogue · Journey Complete</span>
         <h2 class="slide-title">질문 하나가 다음 사이클을 열며, 0.577에서 0.6775까지 왔습니다</h2>
-        <p class="slide-lead">외부 데이터 없이 제공된 데이터만으로 5개 사이클을 완주했습니다. 각 지점을 클릭해 그 시점의 핵심 전환점을 확인해 보세요.</p>
+        <p class="slide-lead">외부 데이터 없이 제공된 데이터만으로 5개 사이클을 완주했습니다. 각 지점을 클릭해 그 시점의 핵심 질문과 돌파구를 확인해 보세요.</p>
       </div>
 
       <div class="card highlight reveal d1" style="margin-top:16px;">
         <svg id="journey-svg" class="viz-svg" viewBox="0 0 1000 225">
-          <!-- Horizontal guidelines -->
           <line x1="65" y1="36"  x2="950" y2="36"  stroke="#334155" stroke-dasharray="4 4"/>
           <line x1="65" y1="88"  x2="950" y2="88"  stroke="#334155" stroke-dasharray="4 4"/>
           <line x1="65" y1="140" x2="950" y2="140" stroke="#334155" stroke-dasharray="4 4"/>
@@ -1425,7 +1685,6 @@
           <text x="54" y="144" fill="#94a3b8" font-size="12" text-anchor="end">0.60</text>
           <text x="54" y="192" fill="#94a3b8" font-size="12" text-anchor="end">0.56</text>
 
-          <!-- Area & Line -->
           <defs>
             <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#38bdf8"/>
@@ -1435,7 +1694,6 @@
           </defs>
           <polyline points="110,166 270,67 430,53 590,47 750,47 910,39" fill="none" stroke="url(#arcGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Clickable Milestone Nodes -->
           <g class="j-node" data-idx="0" style="cursor:pointer;">
             <circle cx="110" cy="166" r="11" fill="#64748b" stroke="#fff" stroke-width="2.5"/>
             <text x="110" y="148" fill="#cbd5e1" font-size="13" font-weight="800" text-anchor="middle">0.5770</text>
@@ -1482,20 +1740,20 @@
     </div>
   </section>
 
-  <!-- SLIDE 11: FINALE -->
-  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="엔딩 · 질문의 연쇄">
+  <!-- SLIDE 20: FINALE -->
+  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="20 · 엔딩: 질문의 연쇄">
     <div class="finale-box reveal d1">
       <span class="chapter-tag">Finale · BARAM 2026</span>
       <h2 class="slide-title" style="margin-top:8px;">
         좋은 예측은 화려한 모델 하나가 아니라,<br>
-        오차의 원인을 끝까지 따라가는<br>
+        데이터의 진실을 의심하고 끝까지 이유를 묻는<br>
         <span style="color:#38bdf8;">질문의 연쇄</span>에서 완성됩니다.
       </h2>
       <p class="slide-lead" style="margin:14px auto 0; text-align:center;">
-        멈춘 터빈을 걷어내고, 물리를 세우고, 하루의 흐름을 읽고,<br>
-        산 너머의 바람과 불확실성의 분포로 내일의 전기를 그려냈습니다.
+        정비소 날을 걷어내고, 물리 뼈대를 세우고, 하루의 흐름을 읽고,<br>
+        산 너머의 기압차와 확률 분포 위의 의사결정으로 내일의 전기를 그려냈습니다.
       </p>
-      <button id="restart-btn" class="restart-btn" type="button">↻ 첫 장면(태백 산맥)으로 돌아가기</button>
+      <button id="restart-btn" class="restart-btn" type="button">↻ 첫 장면(태백 가덕산)으로 돌아가기</button>
     </div>
   </section>
 
@@ -1504,7 +1762,7 @@
 <!-- BOTTOM-RIGHT NAVIGATION HUD -->
 <div id="hud" class="intro-subtle">
   <button id="btn-prev" class="hud-btn" type="button" title="이전 슬라이드 (←)">‹</button>
-  <span id="slide-counter">01 / 14</span>
+  <span id="slide-counter">01 / 20</span>
   <button id="btn-next" class="hud-btn" type="button" title="다음 슬라이드 (→)">›</button>
   <button id="btn-grid" class="hud-btn" type="button" title="전체 목차 (G)">⊞</button>
   <button id="btn-fs"   class="hud-btn" type="button" title="전체화면 (F)">⛶</button>
