@@ -729,6 +729,108 @@
     .reveal { opacity: 1 !important; transform: none !important; }
     #hud, #progress-bar, #hero-turbine-hitbox, #overview-modal { display: none !important; }
   }
+
+  /* =========================================================
+     APPENDIX METHOD REFERENCE SLIDES (Slides 23-30)
+     ========================================================= */
+  .chapter-tag.violet { color: #c4b5fd; background: rgba(139,92,246,0.14); border-color: rgba(167,139,250,0.42); }
+  .appx-grid {
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: clamp(16px, 2.2vw, 28px);
+    align-items: stretch;
+    margin-top: clamp(12px, 1.8vh, 20px);
+  }
+  .appx-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(9px, 1.2vh, 13px);
+  }
+  .appx-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 13px;
+    padding: clamp(11px, 1.4vh, 15px) clamp(14px, 1.6vw, 18px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  }
+  .appx-box.accent-cyan  { border-left: 3.5px solid var(--accent-cyan); }
+  .appx-box.accent-amber { border-left: 3.5px solid var(--accent-amber); }
+  .appx-box.accent-teal  { border-left: 3.5px solid var(--accent-teal); }
+  .appx-box.accent-coral { border-left: 3.5px solid var(--accent-coral); }
+  .appx-box h4 {
+    margin: 0 0 5px 0;
+    font-size: clamp(0.84rem, 1.02vw, 0.96rem);
+    font-weight: 800;
+    color: #e0f2fe;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .appx-box p {
+    margin: 0;
+    font-size: clamp(0.8rem, 0.96vw, 0.91rem);
+    color: var(--ink-soft);
+    line-height: 1.52;
+  }
+  .appx-box strong { color: #ffffff; }
+  .appx-viz {
+    background: linear-gradient(165deg, rgba(10, 24, 46, 0.92), rgba(7, 16, 32, 0.94));
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-radius: 16px;
+    padding: clamp(13px, 1.6vh, 18px) clamp(14px, 1.7vw, 20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.36);
+  }
+  .appx-viz-head {
+    font-size: clamp(0.82rem, 0.98vw, 0.93rem);
+    font-weight: 700;
+    color: #bae6fd;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .appx-viz svg {
+    width: 100%;
+    height: auto;
+    max-height: 44vh;
+    display: block;
+  }
+  .appx-viz-cap {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(148,163,184,0.18);
+    font-size: clamp(0.75rem, 0.88vw, 0.84rem);
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+  .finale-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .finale-actions .restart-btn { margin-top: 0; }
+  .appx-jump-btn {
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(167, 139, 250, 0.55);
+    color: #ede9fe;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .appx-jump-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(139, 92, 246, 0.34);
+  }
+
 </style>
 </head>
 <body>
@@ -2046,7 +2148,622 @@
         정비소 날을 걷어내고, 물리 뼈대를 세우고, 하루의 흐름을 읽고,<br>
         산 너머의 기압차와 확률 분포 위의 의사결정으로 내일의 전기를 그려냈습니다.
       </p>
-      <button id="restart-btn" class="restart-btn" type="button">↻ 첫 장면(태백 가덕산)으로 돌아가기</button>
+      <div class="finale-actions">
+        <button id="restart-btn" class="restart-btn" type="button">↻ 첫 장면(태백 가덕산)으로 돌아가기</button>
+        <button id="appx-start-btn" class="appx-jump-btn" type="button">Appendix · 핵심 방법론 8선 보기 →</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       APPENDIX 01 (SLIDE 23): LightGBM (Leaf-wise GBDT)
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 01 · LightGBM (리프형 트리)">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 01 · 모델 방법론 ①</span>
+        <h2 class="slide-title">LightGBM — 손실이 가장 큰 잎만 골라 깊게 쪼개는 <span style="color:#38bdf8;">리프형 부스팅 트리</span></h2>
+        <p class="slide-lead">히스토그램 기반 분할과 Leaf-wise(리프 우선) 성장 전략으로 대용량 정형 데이터에서 정밀한 비선형 경계를 빠르게 학습합니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-cyan">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p>이전 트리가 틀린 잔차(오차)를 다음 트리가 순차적으로 보완하는 <strong>그래디언트 부스팅(GBDT)</strong> 계열입니다. 같은 층의 모든 노드를 고르게 늘리는 대신, <strong>오차 감소폭(Gain)이 가장 큰 리프(잎) 하나만 선택해 집중 분할</strong>합니다.</p>
+          </div>
+          <div class="appx-box accent-amber">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>풍속·기압·풍향·지형처럼 <strong>수십~수백 개의 이질적인 표(Tabular) 변수</strong>가 복잡하게 얽혀 있고, 특정 구간(예: 급격한 풍속 변화 구간)에 미세한 비선형 규칙을 빠르게 찾아야 할 때 가장 강력합니다. 단, 데이터가 아주 적으면 깊은 리프가 과적합될 수 있어 <code>num_leaves</code>·정규화 제어가 필수입니다.</p>
+          </div>
+          <div class="appx-box accent-teal">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>물리 발전곡선 위의 미세 지형 잔차 학습과 맞춤형 6%/8% 목표함수 최적화의 주력 엔진으로 활용했습니다. 백두대간 능선 횡단 변수 결합 후 <strong>단일 모델 역대 최고(2024 블라인드 0.6697)</strong>를 달성했습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: Level-wise(층 우선) vs Leaf-wise(리프 우선) 성장</span>
+            <span style="color:#38bdf8; font-size:0.78rem;">LightGBM 핵심 구조</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left: Level-wise -->
+            <rect x="10" y="12" width="255" height="295" rx="12" fill="rgba(15,23,42,0.7)" stroke="rgba(148,163,184,0.28)"/>
+            <text x="137" y="38" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">일반 트리 (Level-wise · 층 우선)</text>
+            <!-- edges -->
+            <g stroke="#64748b" stroke-width="2">
+              <line x1="137" y1="74" x2="82" y2="132"/><line x1="137" y1="74" x2="192" y2="132"/>
+              <line x1="82" y1="132" x2="50" y2="196"/><line x1="82" y1="132" x2="114" y2="196"/>
+              <line x1="192" y1="132" x2="160" y2="196"/><line x1="192" y1="132" x2="224" y2="196"/>
+            </g>
+            <!-- nodes -->
+            <circle cx="137" cy="74" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="82" cy="132" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="192" cy="132" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="50" cy="196" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+            <circle cx="114" cy="196" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+            <circle cx="160" cy="196" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+            <circle cx="224" cy="196" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+            <text x="137" y="246" fill="#94a3b8" font-size="11.5" text-anchor="middle">오차가 적은 왼쪽 가지도</text>
+            <text x="137" y="264" fill="#94a3b8" font-size="11.5" text-anchor="middle">불필요하게 똑같이 분할</text>
+            <text x="137" y="290" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle">균형적 · 분할 효율 보통</text>
+
+            <!-- Right: Leaf-wise -->
+            <rect x="285" y="12" width="265" height="295" rx="12" fill="rgba(14,42,74,0.62)" stroke="rgba(56,189,248,0.55)"/>
+            <text x="417" y="38" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">LightGBM (Leaf-wise · 리프 우선)</text>
+            <g stroke="#38bdf8" stroke-width="2.2">
+              <line x1="395" y1="74" x2="342" y2="128" stroke="#64748b"/>
+              <line x1="395" y1="74" x2="448" y2="128"/>
+              <line x1="448" y1="128" x2="405" y2="184" stroke="#64748b"/>
+              <line x1="448" y1="128" x2="492" y2="184"/>
+              <line x1="492" y1="184" x2="454" y2="240"/>
+              <line x1="492" y1="184" x2="526" y2="240"/>
+            </g>
+            <circle cx="395" cy="74" r="16" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="342" cy="128" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+            <circle cx="448" cy="128" r="16" fill="#0284c7" stroke="#7dd3fc" stroke-width="2.2"/>
+            <circle cx="405" cy="184" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+            <circle cx="492" cy="184" r="16" fill="#0284c7" stroke="#fbbf24" stroke-width="2.4"/>
+            <circle cx="454" cy="240" r="14" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="526" cy="240" r="14" fill="#0369a1" stroke="#fbbf24" stroke-width="2.2"/>
+            <text x="492" y="188" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">MAX</text>
+            <text x="372" y="276" fill="#bae6fd" font-size="11.5" font-weight="700" text-anchor="middle">오차가 큰 구간만 깊게 집중 분기</text>
+            <text x="372" y="294" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">→ 같은 리프 수로 더 낮은 손실 달성</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 같은 분할 횟수라도 오차가 가장 큰 핵심 영역(예: 고출력 6% 경계 부근)을 깊게 파고들어 정밀도를 극대화합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 02 (SLIDE 24): XGBoost Multi-Quantile (GPU)
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 02 · XGBoost 다중 분위수">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 02 · 모델 방법론 ②</span>
+        <h2 class="slide-title">XGBoost Multi-Quantile — 점 하나가 아닌 <span style="color:#fbbf24;">19단계 확률 분포</span>를 동시 학습</h2>
+        <p class="slide-lead">강력한 2차 미분 정규화(L1/L2)와 GPU 병렬 연산으로, 단 한 번의 학습에 5%~95% 전체 예측 분포를 생성합니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-amber">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p><strong>XGBoost</strong>는 1차 기울기뿐 아니라 2차 곡률(Hessian)과 리프 가중치 정규화(L1·L2)를 결합해 안정적인 트리를 만듭니다. 여기에 <strong>핀볼 손실(Pinball Loss)</strong>을 적용하면 평균값이 아니라 원하는 백분위수(5%, 10%, …, 95%)를 직접 예측합니다.</p>
+          </div>
+          <div class="appx-box accent-cyan">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>단순 평균 예측만으로는 <strong>“예보가 얼마나 불확실한지”</strong> 알 수 없을 때 사용합니다. 특히 비대칭 보상이나 절벽형 페널티(6%/8% 정산 절벽)가 있는 문제에서, 전체 확률 분포를 알아야 최적 의사결정을 내릴 수 있습니다.</p>
+          </div>
+          <div class="appx-box accent-teal">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>GPU(<code>hist</code>) 가속으로 <strong>19단계 분위수(5%~95%)를 동시 학습</strong>해 2년 교차검증 역대 단일 모델 1위(<strong>0.6647</strong>)를 기록했고, 최종 확률 분포 의사결정 레이어의 핵심 축을 담당했습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: 단일 점 예측 vs 19단계 확률 분위수 팬(Fan)</span>
+            <span style="color:#fbbf24; font-size:0.78rem;">Pinball Loss (τ = 0.05 ~ 0.95)</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Axes -->
+            <line x1="56" y1="278" x2="532" y2="278" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="56" y1="30" x2="56" y2="278" stroke="#64748b" stroke-width="1.8"/>
+            <text x="294" y="308" fill="#cbd5e1" font-size="12" text-anchor="middle">예보 선행시간 (내일 01시 → 24시)</text>
+            <text x="24" y="156" fill="#cbd5e1" font-size="12" text-anchor="middle" transform="rotate(-90 24 156)">예측 발전량</text>
+
+            <!-- 5%-95% outer fan -->
+            <path d="M 70 232 C 160 220, 230 130, 310 72 C 390 48, 455 70, 520 112 L 520 225 C 455 215, 390 198, 310 212 C 230 228, 160 258, 70 256 Z" fill="rgba(56,189,248,0.14)"/>
+            <!-- 20%-80% mid fan -->
+            <path d="M 70 238 C 160 228, 230 152, 310 100 C 390 80, 455 102, 520 140 L 520 198 C 455 186, 390 168, 310 182 C 230 202, 160 248, 70 250 Z" fill="rgba(56,189,248,0.24)"/>
+            <!-- 35%-65% core fan -->
+            <path d="M 70 241 C 160 234, 230 168, 310 124 C 390 108, 455 126, 520 158 L 520 180 C 455 168, 390 150, 310 160 C 230 186, 160 243, 70 247 Z" fill="rgba(251,191,36,0.32)"/>
+            <!-- 50% median line -->
+            <path d="M 70 244 C 160 239, 230 177, 310 142 C 390 129, 455 147, 520 169" fill="none" stroke="#fbbf24" stroke-width="3"/>
+
+            <!-- Vertical uncertainty callout -->
+            <line x1="340" y1="68" x2="340" y2="205" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="340" cy="68" r="4" fill="#38bdf8"/>
+            <circle cx="340" cy="134" r="4.5" fill="#fbbf24"/>
+            <circle cx="340" cy="205" r="4" fill="#38bdf8"/>
+            <rect x="352" y="102" width="172" height="58" rx="8" fill="rgba(15,23,42,0.88)" stroke="rgba(251,191,36,0.5)"/>
+            <text x="438" y="122" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">19단계 분위수 (5%~95%)</text>
+            <text x="438" y="140" fill="#e2e8f0" font-size="10.5" text-anchor="middle">폭이 넓음 = 바람 불확실성 큼</text>
+            <text x="438" y="154" fill="#38bdf8" font-size="10.5" text-anchor="middle">폭이 좁음 = 고신뢰 구간</text>
+
+            <!-- Legend -->
+            <rect x="74" y="36" width="12" height="10" rx="2" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/>
+            <text x="92" y="45" fill="#cbd5e1" font-size="10.5">5%~95% (외곽)</text>
+            <rect x="182" y="36" width="12" height="10" rx="2" fill="rgba(251,191,36,0.4)" stroke="#fbbf24"/>
+            <text x="200" y="45" fill="#cbd5e1" font-size="10.5">35%~65% (핵심)</text>
+            <line x1="292" y1="41" x2="310" y2="41" stroke="#fbbf24" stroke-width="3"/>
+            <text x="316" y="45" fill="#fbbf24" font-size="10.5" font-weight="700">중앙값 (50%)</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 하나의 평균값 대신 19개 확률 곡선을 동시에 출력해, 후속 의사결정 레이어가 기대 정산금을 정확히 적분할 수 있게 합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 03 (SLIDE 25): CatBoost (Oblivious Trees)
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 03 · CatBoost (좌우 대칭 트리)">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 03 · 모델 방법론 ③</span>
+        <h2 class="slide-title">CatBoost — 모든 분기를 좌우 대칭으로 쌓는 <span style="color:#2dd4bf;">과적합 억제 트리</span></h2>
+        <p class="slide-lead">같은 깊이의 모든 노드가 동일한 분할 조건을 공유하는 대칭 트리(Oblivious Tree) 구조로 잡음에 흔들리지 않는 일반화 성능을 만듭니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-teal">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p><strong>Oblivious Tree(대칭 결정 트리)</strong>는 트리 깊이 1층 전체가 <strong>똑같은 변수와 똑같은 기준값</strong>으로 분기합니다. 즉 깊이 6의 트리는 6개의 질문 조합으로 이루어진 <strong>64칸짜리 정규화 결정표(Decision Table)</strong>처럼 동작합니다.</p>
+          </div>
+          <div class="appx-box accent-amber">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>학습 표본이 상대적으로 적거나, 센서 잡음·결측이 섞여 <strong>일반 리프형 트리가 특정 날짜에 과적합되기 쉬울 때</strong> 강력한 구조적 방어막 역할을 합니다. 또한 다른 트리 계열과 예측 오차 패턴이 달라 앙상블 다양성을 크게 높여줍니다.</p>
+          </div>
+          <div class="appx-box accent-cyan">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>2022년 기록이 비어 있고 잡음이 가장 심했던 <strong>3번 단지(UNISON)</strong>에서 결정적 역할을 했습니다. 19단계 분위수 적용 후 단일 시드만으로 3번 단지 0.6482를 기록하며 이전 4차 전체 앙상블을 추월했습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: 같은 깊이마다 동일한 질문을 적용하는 대칭 트리</span>
+            <span style="color:#2dd4bf; font-size:0.78rem;">Oblivious Tree (구조적 정규화)</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Depth bands -->
+            <rect x="18" y="28" width="524" height="58" rx="9" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.32)"/>
+            <rect x="18" y="106" width="524" height="58" rx="9" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.32)"/>
+            <rect x="18" y="184" width="524" height="58" rx="9" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.32)"/>
+
+            <!-- Depth labels -->
+            <text x="32" y="61" fill="#2dd4bf" font-size="11.5" font-weight="800">1층 조건</text>
+            <text x="32" y="139" fill="#38bdf8" font-size="11.5" font-weight="800">2층 조건</text>
+            <text x="32" y="217" fill="#fbbf24" font-size="11.5" font-weight="800">3층 조건</text>
+
+            <!-- Connectors -->
+            <g stroke="#64748b" stroke-width="1.8">
+              <line x1="310" y1="74" x2="205" y2="120"/><line x1="310" y1="74" x2="415" y2="120"/>
+              <line x1="205" y1="150" x2="152" y2="198"/><line x1="205" y1="150" x2="258" y2="198"/>
+              <line x1="415" y1="150" x2="362" y2="198"/><line x1="415" y1="150" x2="468" y2="198"/>
+            </g>
+
+            <!-- Level 1 node -->
+            <rect x="235" y="42" width="150" height="32" rx="8" fill="#0f2942" stroke="#2dd4bf" stroke-width="2"/>
+            <text x="310" y="62" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">허브 풍속 &gt; 8.5 m/s ?</text>
+
+            <!-- Level 2 identical nodes -->
+            <rect x="135" y="120" width="140" height="30" rx="8" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+            <text x="205" y="139" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">서-동 기압차 &gt; 2 hPa ?</text>
+            <rect x="345" y="120" width="140" height="30" rx="8" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+            <text x="415" y="139" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">서-동 기압차 &gt; 2 hPa ?</text>
+
+            <!-- Level 3 identical nodes -->
+            <g font-size="10.2" font-weight="700" text-anchor="middle" fill="#fef3c7">
+              <rect x="106" y="198" width="92" height="30" rx="7" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+              <text x="152" y="217">풍향 서풍?</text>
+              <rect x="212" y="198" width="92" height="30" rx="7" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+              <text x="258" y="217">풍향 서풍?</text>
+              <rect x="316" y="198" width="92" height="30" rx="7" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+              <text x="362" y="217">풍향 서풍?</text>
+              <rect x="422" y="198" width="92" height="30" rx="7" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+              <text x="468" y="217">풍향 서풍?</text>
+            </g>
+
+            <!-- Bottom summary box -->
+            <rect x="75" y="260" width="410" height="50" rx="10" fill="rgba(15,23,42,0.86)" stroke="rgba(45,212,191,0.45)"/>
+            <text x="280" y="281" fill="#2dd4bf" font-size="12" font-weight="800" text-anchor="middle">모든 분기가 좌우 대칭 → 특정 이상치에 한쪽 가지만 깊어지는 과적합 차단</text>
+            <text x="280" y="299" fill="#cbd5e1" font-size="11" text-anchor="middle">표본이 적은 3번 단지(UNISON)에서도 안정적인 일반화 성능 유지</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 같은 층의 모든 노드가 같은 조건을 공유하므로, 특정 하루의 노이즈에 과적합되지 않고 매끄러운 결정 경계를 학습합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 04 (SLIDE 26): 1D-CNN + BiGRU Physics Seq Net
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 04 · 24시간 시퀀스 물리 신경망">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 04 · 모델 방법론 ④</span>
+        <h2 class="slide-title">1D-CNN + BiGRU 물리 신경망 — <span style="color:#38bdf8;">하루 24시간 흐름</span>을 앞뒤로 읽는 0-트리 모델</h2>
+        <p class="slide-lead">트리를 전혀 쓰지 않고 24시간 기상 시퀀스의 급변 패턴과 양방향 맥락을 추출한 뒤, 물리 발전곡선 레이어로 연결합니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-cyan">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p><strong>1D-CNN</strong>은 인접 3~5시간의 급격한 풍속 상승·하강(Ramp) 모양을 감지하고, <strong>BiGRU(양방향 순환신경망)</strong>는 새벽→밤(정방향)과 밤→새벽(역방향)을 동시에 읽어 각 시간대의 전후 맥락을 요약합니다.</p>
+          </div>
+          <div class="appx-box accent-amber">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>고오차일의 <strong>65.9%처럼 예보 도착 시간이 ±1~3시간 밀리는 시계열 문제</strong>에 필수적입니다. 1시간 단면만 보는 트리 모델과 구조가 완전히 달라, 앙상블 시 오차 상관을 0.912까지 낮춰주는 최고의 다양성 파트너가 됩니다.</p>
+          </div>
+          <div class="appx-box accent-teal">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>1단계 트리 풍속을 완전히 제거한 <strong>0-트리 종단간(End-to-End) 물리 구조</strong>로 설계해, 학습 구간 SCADA 풍속을 보조 감독(15%)으로만 활용하며 <strong>신경망 역대 최고(0.6662 · 3번 단지 0.6516)</strong>를 달성했습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: 24시간 기상 시퀀스 → 물리 곡선 → 19단계 분포 파이프라인</span>
+            <span style="color:#38bdf8; font-size:0.78rem;">Zero-Tree End-to-End</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+              </marker>
+            </defs>
+
+            <!-- Step 1: 24h Input -->
+            <rect x="24" y="24" width="512" height="52" rx="10" fill="rgba(15,23,42,0.82)" stroke="#64748b" stroke-width="1.8"/>
+            <text x="280" y="45" fill="#e2e8f0" font-size="12" font-weight="800" text-anchor="middle">입력: 하루 24시간 기상 시퀀스 (LDAPS · GFS · 능선 양측 32변수)</text>
+            <text x="280" y="63" fill="#94a3b8" font-size="10.5" text-anchor="middle">[ 01시 ] → [ 02시 ] → ··· → [ 14시 ] → ··· → [ 24시 ]  (3개 단지 동시 입력)</text>
+
+            <line x1="280" y1="76" x2="280" y2="98" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-c)"/>
+
+            <!-- Step 2: 1D-CNN -->
+            <rect x="44" y="102" width="472" height="48" rx="10" fill="rgba(14,116,144,0.28)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="280" y="123" fill="#7dd3fc" font-size="12" font-weight="800" text-anchor="middle">1D-CNN 국소 패턴 추출기 (커널 3시간 · 5시간)</text>
+            <text x="280" y="140" fill="#cbd5e1" font-size="10.5" text-anchor="middle">인접 시간대 돌풍 시작·소멸 기울기(Ramp) 및 ±1~3시간 위상 밀림 특징 포착</text>
+
+            <line x1="280" y1="150" x2="280" y2="172" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-c)"/>
+
+            <!-- Step 3: BiGRU -->
+            <rect x="44" y="176" width="472" height="54" rx="10" fill="rgba(139,92,246,0.22)" stroke="#a78bfa" stroke-width="2"/>
+            <text x="280" y="198" fill="#ddd6fe" font-size="12" font-weight="800" text-anchor="middle">BiGRU 양방향 시퀀스 인코더 (정방향 →  &amp;  ← 역방향)</text>
+            <text x="280" y="217" fill="#cbd5e1" font-size="10.5" text-anchor="middle">오전 바람의 흐름과 오후 기압 변화를 양쪽에서 통합해 하루 전체 맥락 이해</text>
+
+            <line x1="175" y1="230" x2="175" y2="254" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-a)"/>
+            <line x1="385" y1="230" x2="385" y2="254" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-c)"/>
+
+            <!-- Step 4: Dual Heads -->
+            <rect x="34" y="258" width="234" height="54" rx="10" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="1.8"/>
+            <text x="151" y="280" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">보조 헤드: 117m 허브 풍속</text>
+            <text x="151" y="298" fill="#fef3c7" font-size="10" text-anchor="middle">학습 시에만 SCADA로 감독 (비중 15%)</text>
+
+            <rect x="292" y="258" width="234" height="54" rx="10" fill="rgba(45,212,191,0.16)" stroke="#2dd4bf" stroke-width="2"/>
+            <text x="409" y="280" fill="#2dd4bf" font-size="11.5" font-weight="800" text-anchor="middle">주 헤드: 물리 곡선 + 19분위수</text>
+            <text x="409" y="298" fill="#ccfbf1" font-size="10" text-anchor="middle">3개 단지 24시간 발전량 확률 분포 출력</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 트리 모델이 놓치는 ‘하루 전체의 시간 흐름’과 ‘±1~3시간 위상 밀림’을 독립적으로 보완해 앙상블 천장을 열어줍니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 05 (SLIDE 27): Conformalized Quantile Regression (CQR)
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 05 · 등각 분위수 보정 (CQR)">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 05 · 확률 보정 방법론</span>
+        <h2 class="slide-title">등각 분위수 보정 (CQR) — 분포 가정 없이 <span style="color:#2dd4bf;">예측 확률 눈금</span>을 수학적으로 보장</h2>
+        <p class="slide-lead">Conformalized Quantile Regression: 모델이 만든 원시 분위수가 실제 빈도와 어긋날 때, 검증 오차의 분포로 구간을 정밀 보정합니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-teal">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p>보정용(Calibration) 데이터에서 실제값과 예측 분위수 사이의 <strong>비적합도 점수(Conformity Score: 얼마나 구간 밖으로 나갔는가)</strong>를 계산하고, 그 점수의 분위수만큼 예측 경계를 일괄 이동시켜 목표 신뢰수준을 복원합니다.</p>
+          </div>
+          <div class="appx-box accent-amber">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>트리나 신경망의 원시 확률 예측이 지나치게 자신만만(구간이 좁음)하거나 보수적(구간이 넓음)일 때 사용합니다. <strong>정규분포 같은 가정이 전혀 필요 없고(Distribution-free)</strong>, 유한 표본에서도 이론적 커버리지를 보장합니다.</p>
+          </div>
+          <div class="appx-box accent-cyan">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>2023년 내부 6-블록 중첩 검증에서 19단계 분위수 눈금을 보정해 <strong>확률 보정 오차 0.0001</strong>을 달성했습니다. 덕분에 후속 의사결정 레이어가 6%/8% 적중 확률을 착시 없이 계산할 수 있었습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: 원시 분위수 구간 → CQR 보정으로 실제 빈도 일치</span>
+            <span style="color:#2dd4bf; font-size:0.78rem;">Coverage Guarantee</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Panel: Raw vs Calibrated Band -->
+            <rect x="20" y="16" width="520" height="145" rx="10" fill="rgba(15,23,42,0.72)" stroke="rgba(148,163,184,0.28)"/>
+            <text x="36" y="38" fill="#e2e8f0" font-size="11.5" font-weight="700">① 원시 구간(과신: 좁음)을 비적합도 오차(Eᵢ)만큼 확장 보정</text>
+
+            <!-- Calibrated band -->
+            <rect x="65" y="54" width="430" height="84" rx="8" fill="rgba(45,212,191,0.16)" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="6 4"/>
+            <!-- Raw narrow band -->
+            <rect x="65" y="74" width="430" height="44" rx="6" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="1.8"/>
+
+            <!-- Actual data points -->
+            <g>
+              <circle cx="105" cy="92" r="4.5" fill="#fff"/>
+              <circle cx="255" cy="64" r="5" fill="#fb7185"/>
+              <circle cx="215" cy="102" r="4.5" fill="#fff"/>
+              <circle cx="275" cy="126" r="5" fill="#fb7185"/>
+              <circle cx="335" cy="88" r="4.5" fill="#fff"/>
+              <circle cx="395" cy="62" r="5" fill="#fb7185"/>
+              <circle cx="455" cy="98" r="4.5" fill="#fff"/>
+            </g>
+            <!-- Delta arrow -->
+            <line x1="508" y1="74" x2="508" y2="54" stroke="#2dd4bf" stroke-width="2.4"/>
+            <text x="515" y="68" fill="#2dd4bf" font-size="10.5" font-weight="800">+Q</text>
+            <line x1="508" y1="118" x2="508" y2="138" stroke="#2dd4bf" stroke-width="2.4"/>
+            <text x="515" y="133" fill="#2dd4bf" font-size="10.5" font-weight="800">-Q</text>
+
+            <text x="76" y="68" fill="#2dd4bf" font-size="10" font-weight="700">CQR 보정 구간 (목표 확률 일치)</text>
+            <text x="76" y="112" fill="#fda4af" font-size="10" font-weight="700">보정 전 원시 구간 (실제값 다수 이탈)</text>
+
+            <!-- Bottom Panel: Reliability curve -->
+            <rect x="20" y="176" width="520" height="138" rx="10" fill="rgba(15,23,42,0.72)" stroke="rgba(45,212,191,0.38)"/>
+            <text x="36" y="198" fill="#e2e8f0" font-size="11.5" font-weight="700">② 보정 전후 확률 신뢰도 곡선 (예측 확률 vs 실제 관측 비율)</text>
+
+            <!-- Mini chart -->
+            <line x1="90" y1="292" x2="290" y2="292" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="90" y1="210" x2="90" y2="292" stroke="#64748b" stroke-width="1.4"/>
+            <!-- Ideal diagonal -->
+            <line x1="90" y1="292" x2="290" y2="210" stroke="#2dd4bf" stroke-width="2.6"/>
+            <!-- Uncalibrated S-curve -->
+            <path d="M 90 292 C 135 288, 165 268, 190 251 C 215 234, 245 216, 290 210" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="190" y="307" fill="#94a3b8" font-size="10" text-anchor="middle">예측 분위수 (10% → 90%)</text>
+
+            <!-- Callout text right -->
+            <text x="322" y="232" fill="#2dd4bf" font-size="12" font-weight="800">✓ CQR 보정 후: 오차 0.0001</text>
+            <text x="322" y="253" fill="#cbd5e1" font-size="10.8">“80% 확률”이라 예측하면 실제로도</text>
+            <text x="322" y="270" fill="#cbd5e1" font-size="10.8">정확히 80% 빈도로 안착</text>
+            <text x="322" y="294" fill="#fda4af" font-size="10.5">✕ 보정 전: 꼬리 과신으로 6% 적중률 왜곡</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 아핀(직선) 사후 보정처럼 점수를 억지로 끼워 맞추지 않고, 확률의 ‘눈금 정확도’만 복원해 미래 연도에서도 무너지지 않습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 06 (SLIDE 28): Purged Block CV & Nested OOF
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 06 · 무누수 시계열·중첩 검증">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 06 · 검증 방법론</span>
+        <h2 class="slide-title">Purged Block CV &amp; Nested OOF — <span style="color:#fb7185;">시간 자기상관·2단계 과신</span>을 원천 차단</h2>
+        <p class="slide-lead">금융·기상 시계열에서 검증 점수가 부풀려지는 두 가지 누수(인접 시간 컨닝, 1단계 자기예측 과신)를 구조적으로 봉쇄합니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-coral">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p><strong>Purged Block CV</strong>는 시계열을 연속 블록으로 나누되, 검증 블록 앞뒤의 완충 구간(Purge)을 학습에서 삭제합니다. <strong>Nested OOF(중첩 검증)</strong>는 1단계 모델이 <em>절대 보지 못한 내부 폴드</em>의 예측값만 2단계 입력으로 넘깁니다.</p>
+          </div>
+          <div class="appx-box accent-amber">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>기상·전력·금융처럼 <strong>1시간 전과 1시간 후가 강하게 이어진(자기상관) 데이터</strong>이거나, 1단계 출력(풍속 보정)을 2단계 입력(발전량 예측)으로 연결하는 다단계 파이프라인에서 반드시 적용해야 합니다.</p>
+          </div>
+          <div class="appx-box accent-teal">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p><strong>Gate A(2024 1년 블라인드) + Gate B(12-블록 ±48시간 Purge)</strong> 이중 게이트와 <strong>내부 6-블록 Nested OOF</strong>를 모든 실험의 필수 통과 관문으로 강제해, 검증 상승이 실전(2024·2025)으로 그대로 이어졌습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: ±48시간 Purge 공백 &amp; 내부 6-블록 중첩 OOF 구조</span>
+            <span style="color:#fb7185; font-size:0.78rem;">Zero-Leakage Harness</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Section 1: Purged Block CV -->
+            <text x="24" y="30" fill="#bae6fd" font-size="12" font-weight="800">① 바깥 검증: Purged Block CV (경계 ±48시간 삭제)</text>
+            <rect x="24" y="42" width="160" height="36" rx="6" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/>
+            <text x="104" y="65" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">학습 구간 (Train)</text>
+
+            <rect x="188" y="42" width="44" height="36" rx="6" fill="rgba(251,113,133,0.28)" stroke="#fb7185" stroke-dasharray="4 3"/>
+            <text x="210" y="64" fill="#fda4af" font-size="10" font-weight="800" text-anchor="middle">-48h</text>
+
+            <rect x="236" y="42" width="108" height="36" rx="6" fill="rgba(251,191,36,0.26)" stroke="#fbbf24" stroke-width="2"/>
+            <text x="290" y="65" fill="#fef3c7" font-size="11" font-weight="800" text-anchor="middle">검증 (2개월)</text>
+
+            <rect x="348" y="42" width="44" height="36" rx="6" fill="rgba(251,113,133,0.28)" stroke="#fb7185" stroke-dasharray="4 3"/>
+            <text x="370" y="64" fill="#fda4af" font-size="10" font-weight="800" text-anchor="middle">+48h</text>
+
+            <rect x="396" y="42" width="140" height="36" rx="6" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/>
+            <text x="466" y="65" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">학습 구간 (Train)</text>
+
+            <text x="280" y="98" fill="#94a3b8" font-size="10.5" text-anchor="middle">앞뒤 이틀(48시간)을 비워 태풍·저기압의 잔상이 학습↔검증 사이에 섞이는 것을 차단</text>
+
+            <!-- Divider -->
+            <line x1="24" y1="118" x2="536" y2="118" stroke="rgba(148,163,184,0.22)"/>
+
+            <!-- Section 2: Nested OOF -->
+            <text x="24" y="144" fill="#2dd4bf" font-size="12" font-weight="800">② 안쪽 학습: 1단계 풍속 모델의 내부 6-블록 중첩(Nested OOF)</text>
+            <rect x="24" y="158" width="512" height="148" rx="10" fill="rgba(15,23,42,0.74)" stroke="rgba(45,212,191,0.38)"/>
+
+            <!-- 6 inner blocks visualization (3 sample rows) -->
+            <text x="40" y="185" fill="#94a3b8" font-size="10.5" font-weight="700">안쪽 폴드 1:</text>
+            <rect x="115" y="170" width="60" height="22" rx="4" fill="#2dd4bf"/><text x="145" y="185" fill="#06202a" font-size="9.5" font-weight="800" text-anchor="middle">OOF 예측</text>
+            <rect x="180" y="170" width="335" height="22" rx="4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/><text x="347" y="185" fill="#bae6fd" font-size="9.5" text-anchor="middle">1단계 풍속 모델 학습 (블록 2~6)</text>
+
+            <text x="40" y="218" fill="#94a3b8" font-size="10.5" font-weight="700">안쪽 폴드 2:</text>
+            <rect x="115" y="203" width="60" height="22" rx="4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/>
+            <rect x="180" y="203" width="60" height="22" rx="4" fill="#2dd4bf"/><text x="210" y="218" fill="#06202a" font-size="9.5" font-weight="800" text-anchor="middle">OOF 예측</text>
+            <rect x="245" y="203" width="270" height="22" rx="4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/>
+
+            <text x="40" y="251" fill="#94a3b8" font-size="10.5" font-weight="700">안쪽 폴드 6:</text>
+            <rect x="115" y="236" width="335" height="22" rx="4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/><text x="282" y="251" fill="#bae6fd" font-size="9.5" text-anchor="middle">1단계 풍속 모델 학습 (블록 1~5)</text>
+            <rect x="455" y="236" width="60" height="22" rx="4" fill="#2dd4bf"/><text x="485" y="251" fill="#06202a" font-size="9.5" font-weight="800" text-anchor="middle">OOF 예측</text>
+
+            <text x="280" y="288" fill="#ccfbf1" font-size="11" font-weight="700" text-anchor="middle">→ 오직 ‘처음 본 조각(OOF)’의 풍속만 이어 붙여 2단계 모델에 전달 (과신 0%)</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 모든 통계·파워커브·1단계 풍속 모델을 바깥 학습 폴드 안에 가두고, 2단계에는 오직 안 본 구간(OOF) 예측만 넘겼습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 07 (SLIDE 29): Smooth Surrogate Loss + Annealing
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 07 · 맞춤형 미분 손실 & 어닐링">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 07 · 최적화 방법론</span>
+        <h2 class="slide-title">맞춤형 미분 손실 &amp; 어닐링 — <span style="color:#fbbf24;">미분 불가한 절벽</span>을 학습 가능한 경사로로</h2>
+        <p class="slide-lead">Smooth Surrogate Loss + Temperature Annealing: 계단형 보상 함수를 시그모이드 근사로 부드럽게 바꾼 뒤 점진적으로 날카롭게 조입니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-amber">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p>6%·8%에서 수직으로 끊기는 계단 함수는 기울기(Gradient)가 0이라 경사하강법으로 학습할 수 없습니다. 이를 <strong>부드러운 시그모이드 곡선으로 근사(Surrogate)</strong>하고, 학습이 진행될수록 온도 파라미터를 낮춰(<strong>어닐링</strong>) 실제 절벽에 수렴시킵니다.</p>
+          </div>
+          <div class="appx-box accent-cyan">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>비즈니스 KPI나 대회 평가 지표에 <strong>임계값(Threshold) 절벽·구간별 단가·비대칭 가중치</strong>가 들어있어, 일반적인 MSE·MAE 손실함수와 최종 목표가 크게 어긋날 때 사용합니다.</p>
+          </div>
+          <div class="appx-box accent-teal">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>Cycle 2에서 평균 오차(MAE) 대신 <strong>고출력 가중 + 6%/8% 시그모이드 절벽 근사 + 어닐링</strong>을 도입해, 정산 비율(FICR)을 0.4343 → 0.4528로 단숨에 끌어올렸습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: 실제 계단 절벽 vs 어닐링 단계별 미분 가능 곡선</span>
+            <span style="color:#fbbf24; font-size:0.78rem;">Surrogate + Annealing</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Axes -->
+            <line x1="62" y1="268" x2="520" y2="268" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="62" y1="32" x2="62" y2="268" stroke="#64748b" stroke-width="1.8"/>
+            <text x="290" y="302" fill="#cbd5e1" font-size="12" text-anchor="middle">예측 오차율 |실측 − 예측| / 설비용량</text>
+            <text x="24" y="150" fill="#cbd5e1" font-size="12" text-anchor="middle" transform="rotate(-90 24 150)">정산 단가 (보상)</text>
+
+            <!-- Ticks -->
+            <text x="62" y="286" fill="#94a3b8" font-size="11" text-anchor="middle">0%</text>
+            <line x1="242" y1="36" x2="242" y2="268" stroke="rgba(251,191,36,0.3)" stroke-dasharray="4 4"/>
+            <text x="242" y="286" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">6%</text>
+            <line x1="302" y1="36" x2="302" y2="268" stroke="rgba(251,113,133,0.35)" stroke-dasharray="4 4"/>
+            <text x="302" y="286" fill="#fb7185" font-size="11.5" font-weight="700" text-anchor="middle">8%</text>
+            <text x="480" y="286" fill="#94a3b8" font-size="11" text-anchor="middle">14%+</text>
+
+            <text x="52" y="68" fill="#cbd5e1" font-size="11" text-anchor="end">4원</text>
+            <text x="52" y="118" fill="#cbd5e1" font-size="11" text-anchor="end">3원</text>
+            <text x="52" y="268" fill="#cbd5e1" font-size="11" text-anchor="end">0원</text>
+
+            <!-- True step cliff (red dashed) -->
+            <polyline points="62,64 242,64 242,114 302,114 302,268 515,268" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-dasharray="6 4"/>
+
+            <!-- Early epoch smooth slope (cyan) -->
+            <path d="M 62 66 C 145 70, 200 94, 260 144 C 315 190, 380 250, 515 266" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+
+            <!-- Late epoch annealed steep curve (gold) -->
+            <path d="M 62 64 L 222 65 C 240 66, 240 112, 256 114 L 288 115 C 302 117, 302 260, 322 267 L 515 268" fill="none" stroke="#fbbf24" stroke-width="3"/>
+
+            <!-- Legend box -->
+            <rect x="336" y="40" width="186" height="86" rx="9" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.32)"/>
+            <line x1="348" y1="59" x2="374" y2="59" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <text x="382" y="63" fill="#fda4af" font-size="10.8">실제 채점 절벽 (미분 불가)</text>
+            <line x1="348" y1="83" x2="374" y2="83" stroke="#38bdf8" stroke-width="2.6"/>
+            <text x="382" y="87" fill="#7dd3fc" font-size="10.8">학습 초반 (완만한 경사로)</text>
+            <line x1="348" y1="107" x2="374" y2="107" stroke="#fbbf24" stroke-width="3"/>
+            <text x="382" y="111" fill="#fbbf24" font-size="10.8" font-weight="700">학습 후반 (어닐링 정밀화)</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 초반에는 완만한 경사로 전체 방향을 잡고, 후반에는 절벽을 날카롭게 조여 모델이 6% 과녁 안쪽으로 수렴하게 만듭니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPENDIX 08 (SLIDE 30): Mixture Decision Layer
+       ========================================================= -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="Appendix 08 · 확률 분포 의사결정 레이어">
+    <div class="wrap">
+      <div class="reveal d1">
+        <span class="chapter-tag violet">Appendix 08 · 의사결정 방법론</span>
+        <h2 class="slide-title">확률 분포 혼합 의사결정 레이어 — <span style="color:#fb7185;">기대 효용 최대화</span>로 0원 골짜기 돌파</h2>
+        <p class="slide-lead">Bayes-Optimal Decision Theory: 여러 모델의 예측 분포를 하나로 합친 뒤, 공식 채점표의 기대 점수를 최대화하는 단일 예측값을 찾습니다.</p>
+      </div>
+      <div class="appx-grid reveal d2">
+        <div class="appx-col">
+          <div class="appx-box accent-coral">
+            <h4>📘 실제 정의 & 핵심 원리</h4>
+            <p>이질적인 4개 모델의 19단계 분위수를 <strong>혼합 확률밀도(Mixture PDF)</strong>로 통합합니다. 그 위에서 후보 예측값 ŷ마다 <strong>기대 점수 E[Score(ŷ)]</strong>를 적분 계산해 가장 높은 점수를 주는 ŷ*를 선택합니다.</p>
+          </div>
+          <div class="appx-box accent-amber">
+            <h4>🎯 어떤 경우에 사용하는가?</h4>
+            <p>모델 간 의견이 갈려 <strong>쌍봉(Bimodal) 분포</strong>가 생기거나, 6%/8% 절벽처럼 <strong>중간값이 최악의 선택(0원)</strong>이 되는 비볼록(Non-convex) 보상 구조에서 단순 평균·중앙값을 압도합니다.</p>
+          </div>
+          <div class="appx-box accent-teal">
+            <h4>⚙️ BARAM 2026 프로젝트 적용</h4>
+            <p>똑같은 4개 모델 위에서 단순 중앙값(0.6617) 대비 <strong>0.6775(정산율 0.4736)</strong>로 역대 최고치를 돌파했고, 4대 모델 계열(30/30/25/15%)의 건강한 균형까지 자연스럽게 지켜냈습니다.</p>
+          </div>
+        </div>
+        <div class="appx-viz">
+          <div class="appx-viz-head">
+            <span>시각적 이해: 혼합 확률 분포(파랑) 위의 기대 정산 점수(황금 곡선)</span>
+            <span style="color:#fb7185; font-size:0.78rem;">argmax E[Score(ŷ)]</span>
+          </div>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Axes -->
+            <line x1="54" y1="268" x2="526" y2="268" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="54" y1="30" x2="54" y2="268" stroke="#64748b" stroke-width="1.8"/>
+            <text x="290" y="302" fill="#cbd5e1" font-size="12" text-anchor="middle">후보 예측값 ŷ (발전량 %)</text>
+
+            <!-- Bimodal Mixture PDF (blue area) -->
+            <path d="M 70 268 C 115 266, 155 128, 195 128 C 235 128, 255 244, 290 244 C 325 244, 355 112, 395 112 C 435 112, 470 266, 512 268 Z" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.2"/>
+
+            <!-- Expected Score Curve (gold) - higher at right high-output mode! -->
+            <path d="M 70 260 C 120 250, 160 142, 195 142 C 230 142, 255 232, 290 234 C 325 236, 358 64, 398 64 C 438 64, 475 248, 512 262" fill="none" stroke="#fbbf24" stroke-width="3.2"/>
+
+            <!-- Mean / Median Trap -->
+            <line x1="290" y1="168" x2="290" y2="268" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <circle cx="290" cy="234" r="5.5" fill="#fb7185"/>
+            <rect x="218" y="128" width="144" height="40" rx="7" fill="rgba(76,16,32,0.9)" stroke="#fb7185"/>
+            <text x="290" y="145" fill="#fda4af" font-size="10.5" font-weight="800" text-anchor="middle">✕ 단순 평균 (50%)</text>
+            <text x="290" y="160" fill="#fecdd3" font-size="10" text-anchor="middle">0원 골짜기 추락!</text>
+
+            <!-- Optimal Decision Point -->
+            <line x1="398" y1="64" x2="398" y2="268" stroke="#2dd4bf" stroke-width="2.4"/>
+            <circle cx="398" cy="64" r="6.5" fill="#fbbf24" stroke="#fff" stroke-width="2"/>
+            <rect x="366" y="22" width="160" height="36" rx="7" fill="rgba(12,48,54,0.92)" stroke="#2dd4bf"/>
+            <text x="446" y="38" fill="#2dd4bf" font-size="10.5" font-weight="800" text-anchor="middle">✓ 최적 의사결정 ŷ* (60%)</text>
+            <text x="446" y="52" fill="#ccfbf1" font-size="9.8" text-anchor="middle">고출력 기대 정산금 극대화!</text>
+
+            <!-- Labels on X -->
+            <text x="195" y="284" fill="#94a3b8" font-size="11" text-anchor="middle">40% (봉우리 1)</text>
+            <text x="290" y="284" fill="#fb7185" font-size="11" font-weight="700" text-anchor="middle">50%</text>
+            <text x="398" y="284" fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle">60% (봉우리 2)</text>
+          </svg>
+          <div class="appx-viz-cap"><strong>핵심 요약:</strong> 모델의 ‘예측(분포 생성)’과 ‘의사결정(최적값 선택)’을 분리함으로써, 같은 모델로도 정산 점수를 근본적으로 끌어올립니다.</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2055,7 +2772,7 @@
 <!-- BOTTOM-RIGHT NAVIGATION HUD -->
 <div id="hud" class="intro-subtle">
   <button id="btn-prev" class="hud-btn" type="button" title="이전 슬라이드 (←)">‹</button>
-  <span id="slide-counter">01 / 22</span>
+  <span id="slide-counter">01 / 30</span>
   <button id="btn-next" class="hud-btn" type="button" title="다음 슬라이드 (→)">›</button>
   <button id="btn-grid" class="hud-btn" type="button" title="전체 목차 (G)">⊞</button>
   <button id="btn-fs"   class="hud-btn" type="button" title="전체화면 (F)">⛶</button>
@@ -2444,7 +3161,7 @@
     stage.className = st;
     hitbox.classList.toggle('hidden', idx !== 0);
     hud.classList.toggle('intro-subtle', idx === 0);
-    setBgAnim(idx === 0 || idx === 1 || idx === slides.length - 1);
+    setBgAnim(st === 'state-intro' || st === 'state-closeup' || st === 'state-finale');
   }
 
   function goTo(idx) {
@@ -2487,6 +3204,8 @@
   document.getElementById('btn-prev').addEventListener('click', () => goTo(cur - 1));
   document.getElementById('btn-next').addEventListener('click', () => goTo(cur + 1));
   document.getElementById('restart-btn').addEventListener('click', () => goTo(0));
+  const appxBtn = document.getElementById('appx-start-btn');
+  if (appxBtn) appxBtn.addEventListener('click', () => goTo(22));
   document.getElementById('btn-grid').addEventListener('click', () => { renderOverview(); ovModal.classList.toggle('open'); });
   document.getElementById('btn-close-ov').addEventListener('click', () => ovModal.classList.remove('open'));
   document.getElementById('btn-fs').addEventListener('click', () => {
