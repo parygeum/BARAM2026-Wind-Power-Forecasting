@@ -1,0 +1,107 @@
+{
+  "smoke": false,
+  "locked_dist_weights": {
+    "E033_cat_obliv_q19": 0.3,
+    "E033_xgb_cuda_q19": 0.3,
+    "E034_phys_e2e_q19": 0.25,
+    "conf_E032_ridge_mos_lgb": 0.15
+  },
+  "locked_temp": 0.85,
+  "locked_shrink": 1.0,
+  "seeds": [
+    42,
+    2024,
+    2026
+  ],
+  "cat_seeds": [
+    42,
+    2024
+  ],
+  "cqr_info": {
+    "E033_cat_obliv_q19": {
+      "cv_cov_err": 4.366135209243528e-05
+    },
+    "E033_xgb_cuda_q19": {
+      "cv_cov_err": 8.126268199407849e-05
+    },
+    "E034_phys_e2e_q19": {
+      "cv_cov_err": 0.0002970233654643282
+    },
+    "conf_E032_ridge_mos_lgb": {
+      "cv_cov_err": 5.030907173293303e-05
+    }
+  },
+  "ns_full": {
+    "kpx_group_1": [
+      5123.0,
+      55358524.1
+    ],
+    "kpx_group_2": [
+      5073.5,
+      57251285.8
+    ],
+    "kpx_group_3": [
+      4297.0,
+      42519866.1
+    ]
+  },
+  "elapsed_sec": 825.9,
+  "finished_at": "2026-12-07 18:20:08",
+  "verification": {
+    "checks": {
+      "1_shape_cols": "PASS (8760 x 5)",
+      "2_id_timestamp_match": "PASS (exact match)",
+      "3_finite_no_nan": "PASS (0 NaN, 0 Inf)",
+      "4_range_bounds": "PASS (all in [0, C_g])",
+      "5_distribution_sanity": "PASS (CFs={'kpx_group_1': 0.4371, 'kpx_group_2': 0.4549, 'kpx_group_3': 0.412})",
+      "6_prev_cycle_consistency": "PASS (high correlation with distinct distribution-decision shifts)"
+    },
+    "cf_check": {
+      "kpx_group_1": {
+        "cf_2025": 0.4371,
+        "cf_2024": 0.2918,
+        "pct_ge10": 100.0
+      },
+      "kpx_group_2": {
+        "cf_2025": 0.4549,
+        "cf_2024": 0.3004,
+        "pct_ge10": 100.0
+      },
+      "kpx_group_3": {
+        "cf_2025": 0.412,
+        "cf_2024": 0.2613,
+        "pct_ge10": 100.0
+      }
+    },
+    "vs_prev": {
+      "Cycle 4 (E031)": {
+        "kpx_group_1": {
+          "corr": 0.9931,
+          "mad_pct_C": 2.6
+        },
+        "kpx_group_2": {
+          "corr": 0.9944,
+          "mad_pct_C": 2.36
+        },
+        "kpx_group_3": {
+          "corr": 0.9931,
+          "mad_pct_C": 2.48
+        }
+      },
+      "Cycle 3 (E026)": {
+        "kpx_group_1": {
+          "corr": 0.9926,
+          "mad_pct_C": 2.76
+        },
+        "kpx_group_2": {
+          "corr": 0.9936,
+          "mad_pct_C": 2.48
+        },
+        "kpx_group_3": {
+          "corr": 0.991,
+          "mad_pct_C": 3.21
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "version": "c5f9-v1",
+  "n_hours": 35064,
+  "n_train_hours": 26304,
+  "n_test_hours": 8760,
+  "gfs_zones": {
+    "W": [
+      1,
+      4,
+      7
+    ],
+    "R": [
+      2,
+      5,
+      8
+    ],
+    "E": [
+      3,
+      6,
+      9
+    ],
+    "N": [
+      1,
+      2,
+      3
+    ],
+    "S": [
+      7,
+      8,
+      9
+    ]
+  },
+  "ldaps_zones": {
+    "W": [
+      4,
+      9
+    ],
+    "C": [
+      1,
+      5,
+      6,
+      11
+    ],
+    "E": [
+      3,
+      7,
+      8,
+      13
+    ]
+  },
+  "gfs_hours_missing": 0,
+  "ldaps_hours_missing": 0,
+  "nan_frac": {
+    "f9_gfs_prmsl_W_minus_E": 0.0,
+    "f9_gfs_prmsl_N_minus_S": 0.0,
+    "f9_gfs_prmsl_grad": 0.0,
+    "f9_gfs_ws100_W": 0.0,
+    "f9_gfs_ws100_R": 0.0,
+    "f9_gfs_ws100_E": 0.0,
+    "f9_gfs_ws100_W_minus_E": 0.0,
+    "f9_gfs_ws100_R_minus_WE": 0.0,
+    "f9_gfs_ws100_E_over_W": 0.0,
+    "f9_gfs_u100_W_minus_E": 0.0,
+    "f9_gfs_v100_W_minus_E": 0.0,
+    "f9_gfs_ws850_W_minus_E": 0.0,
+    "f9_gfs_ws850_R_minus_WE": 0.0,
+    "f9_gfs_gust_E_minus_W": 0.0,
+    "f9_gfs_t2_E_minus_W": 0.0,
+    "f9_gfs_rh2_W_minus_E": 0.0,
+    "f9_gfs_t850_E_minus_W": 0.0,
+    "f9_gfs_vrate_E_minus_W": 0.0,
+    "f9_gfs_foehn_idx": 0.0,
+    "f9_ldaps_ws10_W": 0.0,
+    "f9_ldaps_ws10_C": 0.0,
+    "f9_ldaps_ws10_E": 0.0,
+    "f9_ldaps_ws10_W_minus_E": 0.0,
+    "f9_ldaps_ws10_C_over_WE": 0.0,
+    "f9_ldaps_ws50_W_minus_E": 9e-05,
+    "f9_ldaps_ws50_C_over_WE": 9e-05,
+    "f9_ldaps_prmsl_W_minus_E": 9e-05,
+    "f9_ldaps_t2_E_minus_W": 3e-05,
+    "f9_ldaps_r2_W_minus_E": 3e-05,
+    "f9_ldaps_blh_W_minus_E": 9e-05,
+    "f9_ldaps_xblws_W_minus_E": 0.0,
+    "f9_cross_ridge_u_x_dp": 0.0
+  },
+  "built_sec": 3.2,
+  "built_at": "2026-12-07 13:55:36"
+}
