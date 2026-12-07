@@ -2030,7 +2030,8 @@
     const angle = phase + timeSec * speed * (0.85 + 0.15 * windBoost);
 
     c.save();
-    if (blur > 0.1) c.filter = `blur(${blur}px)`;
+    // Zero-cost atmospheric optical softening (no heavy per-frame ctx.filter blur -> silky 60 FPS!)
+    c.globalAlpha = Math.max(0.32, 1.0 - haze * 0.52);
 
     // Authentic pre-dawn low-luminance palette (NEVER daytime white!)
     const mix = (a, b) => Math.round(a * (1 - haze) + b * haze);
@@ -2109,7 +2110,7 @@
     const by = hubY - nacH * 0.92;
     if (blink > 0.08) {
       c.save();
-      c.filter = 'none'; // keep pinpoint crisp while scatter is soft
+      c.globalAlpha = 1.0;
       const rGlow = (7.5 + 4.5 * blink) * scale;
       const bGlow = c.createRadialGradient(bx, by, 0.3, bx, by, rGlow);
       bGlow.addColorStop(0.0, `rgba(255, 80, 75, ${(0.88 * blink * (1 - haze * 0.4)).toFixed(3)})`);
