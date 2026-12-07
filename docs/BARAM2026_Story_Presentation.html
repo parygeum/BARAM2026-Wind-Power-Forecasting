@@ -1976,33 +1976,30 @@
     }
   }
 
-  // 10 real-proportion 117m VESTAS/UNISON turbines locked to EXACT mountain peaks in the photograph!
+  // 7 gracefully spaced, realistic-scale 117m turbines locked to the photograph's true Baekdudaegan peaks!
   let turbines = [];
   function layoutTurbines() {
     computePhotoRect();
     const { x: ox, y: oy, w: dw, h: dh } = drawRect;
     turbines = [
-      // Far misty Baekdudaegan back ridge (depth 0)
-      { nx: 0.174, ny: 0.510, layer: 1, scale: 0.34, haze: 0.58, speed: 0.56, phase: 0.5, beaconOff: 0.0 },
-      { nx: 0.496, ny: 0.502, layer: 1, scale: 0.32, haze: 0.62, speed: 0.52, phase: 2.3, beaconOff: 0.8 },
-      { nx: 0.752, ny: 0.532, layer: 1, scale: 0.33, haze: 0.55, speed: 0.58, phase: 4.1, beaconOff: 1.6 },
-      // Mid-right & central-back dramatic summit ridges (depth 1)
-      { nx: 0.556, ny: 0.566, layer: 2, scale: 0.76, haze: 0.16, speed: 0.78, phase: 1.2, beaconOff: 0.4 },
-      { nx: 0.638, ny: 0.588, layer: 2, scale: 0.62, haze: 0.25, speed: 0.72, phase: 3.1, beaconOff: 1.1 },
-      { nx: 0.748, ny: 0.610, layer: 2, scale: 0.50, haze: 0.34, speed: 0.66, phase: 5.0, beaconOff: 1.9 },
-      // Foreground winding Gadeoksan main ridge (depth 2)
-      { nx: 0.145, ny: 0.835, layer: 2, scale: 0.86, haze: 0.06, speed: 0.82, phase: 2.0, beaconOff: 0.7 },
-      { nx: 0.312, ny: 0.742, layer: 2, scale: 0.92, haze: 0.05, speed: 0.86, phase: 4.2, beaconOff: 1.4 },
-      { nx: 0.885, ny: 0.835, layer: 2, scale: 0.76, haze: 0.12, speed: 0.75, phase: 0.9, beaconOff: 2.2 },
+      // Far misty Baekdudaegan back ridge (soft lens haze, silhouette-like!)
+      { nx: 0.175, ny: 0.508, layer: 1, scale: 0.30, haze: 0.72, blur: 1.0, yaw: 0.80, speed: 0.46, phase: 0.5, beaconOff: 0.0 },
+      { nx: 0.752, ny: 0.530, layer: 1, scale: 0.28, haze: 0.68, blur: 1.0, yaw: 0.82, speed: 0.48, phase: 4.1, beaconOff: 1.6 },
+      // Mid-right & central-back dramatic summit ridges
+      { nx: 0.556, ny: 0.564, layer: 2, scale: 0.64, haze: 0.32, blur: 0.55, yaw: 0.83, speed: 0.66, phase: 1.4, beaconOff: 0.5 },
+      { nx: 0.640, ny: 0.588, layer: 2, scale: 0.50, haze: 0.44, blur: 0.70, yaw: 0.82, speed: 0.62, phase: 3.2, beaconOff: 1.3 },
+      { nx: 0.748, ny: 0.610, layer: 2, scale: 0.40, haze: 0.54, blur: 0.85, yaw: 0.81, speed: 0.58, phase: 5.1, beaconOff: 2.1 },
+      // Foreground winding Gadeoksan main ridge (left flank + Hero central crest)
+      { nx: 0.312, ny: 0.742, layer: 2, scale: 0.76, haze: 0.14, blur: 0.35, yaw: 0.85, speed: 0.72, phase: 4.0, beaconOff: 1.1 },
       // HERO 117m VESTAS V136 TURBINE perched on central Gadeoksan pine crest!
-      { nx: 0.478, ny: 0.668, layer: 2, scale: 1.14, haze: 0.00, speed: 0.92, phase: 0.28, beaconOff: 0.0, isHero: true },
+      { nx: 0.478, ny: 0.668, layer: 2, scale: 0.98, haze: 0.05, blur: 0.25, yaw: 0.86, speed: 0.78, phase: 0.30, beaconOff: 0.0, isHero: true },
     ];
     for (const tb of turbines) {
       tb.x = ox + tb.nx * dw;
       tb.baseY = oy + tb.ny * dh;
-      tb.towerH = Math.min(dh * 0.245, 200) * tb.scale;
+      tb.towerH = Math.min(dh * 0.235, 192) * tb.scale;
       tb.hubY = tb.baseY - tb.towerH;
-      tb.bladeLen = tb.towerH * 0.582; // Authentic V136 ratio (68m / 117m)
+      tb.bladeLen = tb.towerH * 0.565; // Slender realistic V136 proportion
     }
     const hero = turbines.find(t => t.isHero);
     if (hero) {
@@ -2021,194 +2018,175 @@
   }
 
   function renderStaticLandscape() { computePhotoRect(); }
-  function drawForegroundRidge() { /* Real photograph already contains authentic pine ridges! */ }
+  function drawForegroundRidge() {}
 
-  // PHOTOREALISTIC 3D-SHADED 117m WIND TURBINE RENDERER (tuned to photo's exact blue-hour + peach-dawn light!)
+  // VFX PHOTO-MATCHED PRE-DAWN 3D WIND TURBINE COMPOSITOR
+  // Matches exact 5:30 AM blue-hour camera exposure: muted steel-blue shadow, subtle peach rim,
+  // vertical forest-shadow grounding, 3D yaw foreshortening, and optical depth-of-field blur!
   function drawRealisticTurbine(c, tb, timeSec) {
-    const { x, baseY, towerH, hubY, bladeLen, scale, haze, speed, phase, beaconOff, isHero } = tb;
-    const baseW = 5.0 * scale;
-    const topW  = 2.05 * scale;
+    const { x, baseY, towerH, hubY, bladeLen, scale, haze, blur, yaw, speed, phase, beaconOff } = tb;
+    const baseW = 3.9 * scale; // Realistic slender 117m tubular tower aspect ratio!
+    const topW  = 1.65 * scale;
     const angle = phase + timeSec * speed * (0.85 + 0.15 * windBoost);
 
     c.save();
+    if (blur > 0.1) c.filter = `blur(${blur}px)`;
 
-    // Color-matched to the photograph's cool twilight blue-grey shadow & warm peach-amber eastern dawn rim!
+    // Authentic pre-dawn low-luminance palette (NEVER daytime white!)
     const mix = (a, b) => Math.round(a * (1 - haze) + b * haze);
-    const colLit   = `rgb(${mix(232, 128)}, ${mix(234, 146)}, ${mix(240, 174)})`;
-    const colMid   = `rgb(${mix(178, 106)}, ${mix(188, 124)}, ${mix(204, 152)})`;
-    const colShad  = `rgb(${mix(76, 72)},   ${mix(92, 88)},   ${mix(116, 118)})`;
-    const colRim   = `rgb(${mix(248, 168)}, ${mix(204, 154)}, ${mix(178, 152)})`; // warm peach dawn rim!
+    const colBase  = `rgb(${mix(24, 38)},  ${mix(32, 52)},  ${mix(46, 74)})`;   // dark pine-shadow base
+    const colShad  = `rgb(${mix(44, 52)},  ${mix(58, 68)},  ${mix(78, 92)})`;   // cool twilight shadow
+    const colMid   = `rgb(${mix(92, 74)},  ${mix(106, 90)}, ${mix(124, 114)})`; // pre-dawn steel grey-blue
+    const colLit   = `rgb(${mix(138, 96)}, ${mix(144, 108)}, ${mix(154, 130)})`; // muted blue-hour highlight
+    const colRim   = `rgb(${mix(188, 128)}, ${mix(146, 112)}, ${mix(128, 114)})`; // subtle East Sea peach rim!
 
-    // 1. Soft tree-canopy grounding shadow so tower emerges naturally out of the real pine forest!
-    const gShad = c.createRadialGradient(x, baseY + 2, 1, x, baseY + 2, baseW * 4.2);
-    gShad.addColorStop(0.0, `rgba(6, 12, 20, ${(0.85 * (1 - haze * 0.5)).toFixed(2)})`);
-    gShad.addColorStop(0.55, `rgba(8, 16, 26, ${(0.42 * (1 - haze * 0.5)).toFixed(2)})`);
-    gShad.addColorStop(1.0, 'rgba(8, 16, 26, 0)');
+    // 1. Soft dark pine-canopy grounding shadow
+    const gShad = c.createRadialGradient(x, baseY + 1, 1, x, baseY + 1, baseW * 5.0);
+    gShad.addColorStop(0.0, `rgba(8, 12, 18, ${(0.88 * (1 - haze * 0.45)).toFixed(2)})`);
+    gShad.addColorStop(0.55, `rgba(10, 16, 24, ${(0.38 * (1 - haze * 0.45)).toFixed(2)})`);
+    gShad.addColorStop(1.0, 'rgba(10, 16, 24, 0)');
     c.fillStyle = gShad;
     c.beginPath();
-    c.ellipse(x, baseY + 2, baseW * 4.2, Math.max(3, 4.2 * scale), 0, 0, Math.PI * 2);
+    c.ellipse(x, baseY + 1, baseW * 5.0, Math.max(2.5, 3.8 * scale), 0, 0, Math.PI * 2);
     c.fill();
 
-    // 2. 3D Cylindrical Tapered Steel Tower
-    const tGrad = c.createLinearGradient(x - baseW, 0, x + baseW, 0);
-    tGrad.addColorStop(0.00, colShad);
-    tGrad.addColorStop(0.36, colMid);
-    tGrad.addColorStop(0.76, colLit);
-    tGrad.addColorStop(1.00, colRim);
-
-    c.fillStyle = tGrad;
+    // 2. Slender 3D Cylindrical Tower with BOTH Horizontal Cylindrical Light AND Vertical Forest-Shadow Grounding!
+    c.save();
     c.beginPath();
     c.moveTo(x - baseW, baseY);
-    c.lineTo(x - topW, hubY + 2 * scale);
-    c.lineTo(x + topW, hubY + 2 * scale);
+    c.lineTo(x - topW, hubY + 1.5 * scale);
+    c.lineTo(x + topW, hubY + 1.5 * scale);
     c.lineTo(x + baseW, baseY);
     c.closePath();
+
+    // Horizontal 3D cylinder shading (left twilight shadow -> right peach dawn rim)
+    const tGrad = c.createLinearGradient(x - baseW, 0, x + baseW, 0);
+    tGrad.addColorStop(0.00, colShad);
+    tGrad.addColorStop(0.45, colMid);
+    tGrad.addColorStop(0.82, colLit);
+    tGrad.addColorStop(1.00, colRim);
+    c.fillStyle = tGrad;
     c.fill();
 
-    // Tower section flange seams & hero base door
+    // Vertical forest-valley shadow overlay (fades lower 35% of tower naturally into dark pine slope!)
+    c.clip();
+    const vGrad = c.createLinearGradient(0, baseY, 0, hubY);
+    vGrad.addColorStop(0.00, `rgba(10, 15, 24, ${(0.82 * (1 - haze * 0.35)).toFixed(2)})`);
+    vGrad.addColorStop(0.32, `rgba(14, 22, 34, ${(0.36 * (1 - haze * 0.35)).toFixed(2)})`);
+    vGrad.addColorStop(0.70, 'rgba(14, 22, 34, 0)');
+    c.fillStyle = vGrad;
+    c.fillRect(x - baseW - 2, hubY, baseW * 2 + 4, towerH + 4);
+
+    // Subtle tower flange rings
     if (scale >= 0.6) {
-      c.strokeStyle = `rgba(30, 44, 62, ${(0.30 * (1 - haze)).toFixed(2)})`;
-      c.lineWidth = Math.max(0.55, 0.75 * scale);
+      c.strokeStyle = `rgba(18, 28, 42, ${(0.25 * (1 - haze)).toFixed(2)})`;
+      c.lineWidth = Math.max(0.5, 0.65 * scale);
       for (let s = 1; s <= 4; s++) {
-        const frac = s / 5;
-        const sy = baseY - towerH * frac;
-        const sw = baseW + (topW - baseW) * frac;
+        const sy = baseY - towerH * (s / 5);
         c.beginPath();
-        c.moveTo(x - sw, sy);
-        c.lineTo(x + sw, sy);
+        c.moveTo(x - baseW, sy);
+        c.lineTo(x + baseW, sy);
         c.stroke();
       }
-      if (isHero) {
-        c.fillStyle = '#141e2e';
-        c.fillRect(x - 1.5 * scale, baseY - 7.0 * scale, 3.0 * scale, 6.8 * scale);
-        c.fillStyle = 'rgba(251, 191, 36, 0.78)';
-        c.fillRect(x - 0.55 * scale, baseY - 8.4 * scale, 1.1 * scale, 0.85 * scale);
-      }
     }
+    c.restore();
 
-    // Subtle blade tower-pass shadow
-    for (let b = 0; b < 3; b++) {
-      const ba = ((angle + b * (Math.PI * 2 / 3)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      const distDown = Math.abs(ba - Math.PI);
-      if (distDown < 0.24) {
-        const inten = (1 - distDown / 0.24) * 0.26 * (1 - haze);
-        c.fillStyle = `rgba(6, 14, 24, ${inten.toFixed(3)})`;
-        c.fillRect(x - baseW * 0.7, hubY + 6 * scale, baseW * 1.4, bladeLen * 0.92);
-      }
-    }
-
-    // 3. 3D Aerodynamic Nacelle + Cooler Box + Anemometer Mast
-    const nacW = 11.2 * scale;
-    const nacH = 5.2 * scale;
-    const nGrad = c.createLinearGradient(x - nacW * 0.35, hubY - nacH, x - nacW * 0.35, hubY + nacH * 0.5);
+    // 3. Angled 3D Aerodynamic Nacelle (matches yaw into cross-ridge wind)
+    const nacW = 9.5 * scale;
+    const nacH = 4.2 * scale;
+    const nGrad = c.createLinearGradient(x - nacW * 0.35, hubY - nacH, x + nacW * 0.6, hubY + nacH * 0.5);
     nGrad.addColorStop(0.0, colLit);
-    nGrad.addColorStop(0.55, colMid);
+    nGrad.addColorStop(0.6, colMid);
     nGrad.addColorStop(1.0, colShad);
     c.fillStyle = nGrad;
     c.beginPath();
-    c.roundRect(x - nacW * 0.42, hubY - nacH * 0.62, nacW, nacH, 2.2 * scale);
+    c.roundRect(x - nacW * 0.40, hubY - nacH * 0.58, nacW, nacH, 1.8 * scale);
     c.fill();
 
-    if (scale >= 0.6) {
-      c.fillStyle = colShad;
-      c.fillRect(x + nacW * 0.05, hubY - nacH * 0.92, nacW * 0.36, nacH * 0.34);
-      c.strokeStyle = colMid;
-      c.lineWidth = Math.max(0.65, 0.85 * scale);
-      c.beginPath();
-      c.moveTo(x + nacW * 0.44, hubY - nacH * 0.62);
-      c.lineTo(x + nacW * 0.48, hubY - nacH * 1.55);
-      c.stroke();
-    }
-
-    // 4. Blinking RED ICAO Aviation Obstruction Beacon
-    const blink = Math.pow(0.5 + 0.5 * Math.sin(timeSec * 2.5 + beaconOff), 3.0);
-    const bx = x + nacW * 0.22;
-    const by = hubY - nacH * 1.05;
-    if (blink > 0.06) {
-      const bGlow = c.createRadialGradient(bx, by, 0.4, bx, by, (11 + 6 * blink) * scale);
-      bGlow.addColorStop(0.0, `rgba(255, 68, 68, ${(0.95 * blink * (1 - haze * 0.35)).toFixed(3)})`);
-      bGlow.addColorStop(0.35, `rgba(239, 35, 35, ${(0.40 * blink * (1 - haze * 0.35)).toFixed(3)})`);
-      bGlow.addColorStop(1.0, 'rgba(239, 35, 35, 0)');
+    // 4. Subtle, Tight Authentic RED ICAO Aviation Beacon (pinpoint LED + delicate atmospheric scatter)
+    const blink = Math.pow(0.5 + 0.5 * Math.sin(timeSec * 2.2 + beaconOff), 4.0);
+    const bx = x + nacW * 0.24;
+    const by = hubY - nacH * 0.92;
+    if (blink > 0.08) {
+      c.save();
+      c.filter = 'none'; // keep pinpoint crisp while scatter is soft
+      const rGlow = (7.5 + 4.5 * blink) * scale;
+      const bGlow = c.createRadialGradient(bx, by, 0.3, bx, by, rGlow);
+      bGlow.addColorStop(0.0, `rgba(255, 80, 75, ${(0.88 * blink * (1 - haze * 0.4)).toFixed(3)})`);
+      bGlow.addColorStop(0.32, `rgba(220, 38, 38, ${(0.28 * blink * (1 - haze * 0.4)).toFixed(3)})`);
+      bGlow.addColorStop(1.0, 'rgba(220, 38, 38, 0)');
       c.fillStyle = bGlow;
       c.beginPath();
-      c.arc(bx, by, (11 + 6 * blink) * scale, 0, Math.PI * 2);
+      c.arc(bx, by, rGlow, 0, Math.PI * 2);
       c.fill();
 
-      c.fillStyle = `rgba(255, 215, 215, ${(0.95 * blink).toFixed(3)})`;
+      c.fillStyle = `rgba(255, 200, 195, ${(0.92 * blink).toFixed(3)})`;
       c.beginPath();
-      c.arc(bx, by, Math.max(1.0, 1.45 * scale), 0, Math.PI * 2);
+      c.arc(bx, by, Math.max(0.8, 1.15 * scale), 0, Math.PI * 2);
       c.fill();
+      c.restore();
     }
 
-    // 5. Three Photorealistic Twisted Airfoil Blades + Red Tip Stripes
+    // 5. Three Slender Twisted Airfoil Blades with 3D Perspective Yaw Foreshortening!
     c.save();
-    c.translate(x - nacW * 0.32, hubY - nacH * 0.06);
+    c.translate(x - nacW * 0.34, hubY - nacH * 0.06);
+    c.scale(yaw, 1.0); // Authentic 3D elliptical rotor plane turned ~30° into mountain wind!
 
     for (let b = 0; b < 3; b++) {
       const ba = angle + b * (Math.PI * 2 / 3);
       c.save();
       c.rotate(ba);
 
-      const lightFactor = 0.5 + 0.5 * Math.cos(ba - 0.55);
-      const bLit  = `rgb(${mix(210 + Math.round(32 * lightFactor), 126)}, ${mix(212 + Math.round(24 * lightFactor), 144)}, ${mix(218 + Math.round(16 * lightFactor), 170)})`;
-      const bDark = `rgb(${mix(104 + Math.round(34 * lightFactor), 88)},  ${mix(118 + Math.round(30 * lightFactor), 108)}, ${mix(138 + Math.round(26 * lightFactor), 138)})`;
+      const lightFactor = 0.5 + 0.5 * Math.cos(ba - 0.65);
+      const bLit  = `rgb(${mix(118 + Math.round(42 * lightFactor), 86)}, ${mix(124 + Math.round(30 * lightFactor), 98)}, ${mix(136 + Math.round(18 * lightFactor), 120)})`;
+      const bDark = `rgb(${mix(52 + Math.round(24 * lightFactor), 56)},  ${mix(64 + Math.round(22 * lightFactor), 72)},  ${mix(82 + Math.round(20 * lightFactor), 96)})`;
 
-      const rootW = 1.6 * scale;
-      const maxChord = 4.4 * scale;
+      const rootW = 1.25 * scale;
+      const maxChord = 3.3 * scale; // Graceful, realistic slender fiberglass blade!
       const L = bladeLen;
 
-      const blGrad = c.createLinearGradient(-maxChord * 0.55, 0, maxChord * 0.85, 0);
+      const blGrad = c.createLinearGradient(-maxChord * 0.5, 0, maxChord * 0.8, 0);
       blGrad.addColorStop(0.00, bLit);
-      blGrad.addColorStop(0.42, bLit);
+      blGrad.addColorStop(0.45, bLit);
       blGrad.addColorStop(1.00, bDark);
 
       c.fillStyle = blGrad;
       c.beginPath();
-      c.moveTo(-rootW * 0.8, 0);
-      c.lineTo(-rootW * 0.9, -L * 0.08);
-      c.quadraticCurveTo(-maxChord * 0.42, -L * 0.24, -maxChord * 0.24, -L * 0.62);
-      c.quadraticCurveTo(-maxChord * 0.10, -L * 0.92, 0.0, -L);
-      c.quadraticCurveTo(maxChord * 0.22, -L * 0.88, maxChord * 0.55, -L * 0.52);
-      c.quadraticCurveTo(maxChord * 0.92, -L * 0.22, rootW * 1.05, -L * 0.08);
-      c.lineTo(rootW * 0.8, 0);
+      c.moveTo(-rootW * 0.75, 0);
+      c.lineTo(-rootW * 0.85, -L * 0.08);
+      c.quadraticCurveTo(-maxChord * 0.40, -L * 0.24, -maxChord * 0.22, -L * 0.62);
+      c.quadraticCurveTo(-maxChord * 0.08, -L * 0.92, 0.0, -L);
+      c.quadraticCurveTo(maxChord * 0.20, -L * 0.88, maxChord * 0.50, -L * 0.52);
+      c.quadraticCurveTo(maxChord * 0.85, -L * 0.22, rootW * 0.95, -L * 0.08);
+      c.lineTo(rootW * 0.75, 0);
       c.closePath();
       c.fill();
 
+      // Subtle muted crimson aviation tip bands (color-graded to blue-hour!)
       if (scale >= 0.6) {
-        c.strokeStyle = `rgba(255, 224, 202, ${(0.42 * (1 - haze)).toFixed(2)})`;
-        c.lineWidth = Math.max(0.5, 0.7 * scale);
-        c.beginPath();
-        c.moveTo(-rootW * 0.85, -L * 0.09);
-        c.quadraticCurveTo(-maxChord * 0.40, -L * 0.25, -0.2, -L * 0.98);
-        c.stroke();
-
         c.save();
         c.clip();
-        c.fillStyle = `rgba(${mix(198, 122)}, ${mix(36, 78)}, ${mix(44, 96)}, 0.90)`;
-        c.fillRect(-maxChord, -L * 0.99, maxChord * 2.2, L * 0.082);
-        c.fillRect(-maxChord, -L * 0.85, maxChord * 2.2, L * 0.062);
+        c.fillStyle = `rgba(${mix(132, 82)}, ${mix(38, 62)}, ${mix(48, 82)}, 0.78)`;
+        c.fillRect(-maxChord, -L * 0.99, maxChord * 2.2, L * 0.075);
+        c.fillRect(-maxChord, -L * 0.86, maxChord * 2.2, L * 0.055);
         c.restore();
       }
-
-      c.fillStyle = colShad;
-      c.fillRect(-rootW * 0.95, -L * 0.065, rootW * 1.9, Math.max(1.1, 1.7 * scale));
       c.restore();
     }
 
-    // 6. 3D Metallic Nose Cone Spinner
-    const hubR = 4.2 * scale;
-    const hGrad = c.createRadialGradient(-hubR * 0.28, -hubR * 0.28, hubR * 0.1, 0, 0, hubR);
-    hGrad.addColorStop(0.0, '#fff7f0');
-    hGrad.addColorStop(0.45, colLit);
-    hGrad.addColorStop(0.85, colMid);
+    // 6. Muted Pre-Dawn 3D Nose Cone Spinner
+    const hubR = 3.4 * scale;
+    const hGrad = c.createRadialGradient(-hubR * 0.25, -hubR * 0.25, hubR * 0.1, 0, 0, hubR);
+    hGrad.addColorStop(0.0, colRim);
+    hGrad.addColorStop(0.5, colLit);
     hGrad.addColorStop(1.0, colShad);
     c.fillStyle = hGrad;
     c.beginPath();
     c.arc(0, 0, hubR, 0, Math.PI * 2);
     c.fill();
 
-    c.restore();
-    c.restore();
+    c.restore(); // hub
+    c.restore(); // turbine
   }
 
   // Drifting translucent valley fog wisps
