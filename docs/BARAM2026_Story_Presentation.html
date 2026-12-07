@@ -848,8 +848,112 @@
     </div>
   </section>
 
+
+  <!-- SLIDE 04 (NEW): 시간 구조 완전 도해 — 몇 시 데이터로 언제부터 언제까지 예측하는가 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="04 · 시간 구조 도해: 몇 시 데이터로 언제를 예측하나?">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag amber">Chapter 01-B · 시간 정렬 및 예측 구조 완전 도해</span>
+        <h2 class="slide-title">정확히 ‘몇 시 데이터’로 ‘언제부터 언제까지’ 예측하는 걸까요?</h2>
+        <p class="slide-lead">질문이 가장 많이 나오는 시간 구조를 <strong>5월 9일(오늘) → 5월 10일(내일)</strong> 실제 날짜 예시로 한눈에 그려보았습니다.</p>
+      </div>
+
+      <!-- FULL-WIDTH 48-HOUR VISUAL TIMELINE CARD -->
+      <div class="card highlight reveal d1" style="margin-top:14px; padding:clamp(14px, 2vh, 22px) clamp(18px, 2.2vw, 28px);">
+        <div class="viz-title" style="margin-bottom:6px;">예시 타임라인: 5월 9일 오후 1시(현재)에 5월 10일 하루 24시간 발전량을 예측하는 과정</div>
+        <svg class="viz-svg" viewBox="0 0 1040 235">
+          <defs>
+            <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+            <marker id="arrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+            </marker>
+          </defs>
+
+          <!-- Day background bands -->
+          <rect x="20" y="18" width="440" height="196" rx="12" fill="rgba(15, 41, 71, 0.52)" stroke="rgba(148,197,255,0.18)"/>
+          <text x="240" y="38" fill="#93c5fd" font-size="13" font-weight="800" text-anchor="middle">오늘 · 5월 9일 (예측 수행일, D-1)</text>
+
+          <rect x="476" y="18" width="544" height="196" rx="12" fill="rgba(16, 185, 129, 0.09)" stroke="rgba(52,211,153,0.35)"/>
+          <text x="748" y="38" fill="#34d399" font-size="13" font-weight="800" text-anchor="middle">내일 · 5월 10일 (우리가 맞혀야 할 예측 대상일, D)</text>
+
+          <!-- Main horizontal time axis -->
+          <line x1="45" y1="132" x2="995" y2="132" stroke="#64748b" stroke-width="2.5"/>
+
+          <!-- 1) 05/09 09:00 Initialization -->
+          <circle cx="95" cy="132" r="8" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+          <text x="95" y="156" fill="#bae6fd" font-size="12" font-weight="800" text-anchor="middle">09:00</text>
+          <text x="95" y="174" fill="#cbd5e1" font-size="11" text-anchor="middle">기상 모델</text>
+          <text x="95" y="189" fill="#cbd5e1" font-size="11" text-anchor="middle">계산 시작</text>
+
+          <!-- Computation duration bar (09:00 -> 13:00) -->
+          <rect x="103" y="124" width="134" height="16" rx="4" fill="#0284c7" opacity="0.65"/>
+          <text x="170" y="114" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle">예보 생성 (4시간)</text>
+
+          <!-- 2) 05/09 13:00 CUTOFF / SUBMISSION DEADLINE -->
+          <line x1="245" y1="98" x2="245" y2="144" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 3"/>
+          <circle cx="245" cy="132" r="10" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>
+          <rect x="164" y="52" width="162" height="44" rx="8" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="245" y="71" fill="#fde68a" font-size="12" font-weight="900" text-anchor="middle">★ 현재 시점 (13:00)</text>
+          <text x="245" y="88" fill="#fff" font-size="10.8" font-weight="700" text-anchor="middle">내일치 예보 도착 · 제출 마감</text>
+          <text x="245" y="160" fill="#fbbf24" font-size="12.5" font-weight="900" text-anchor="middle">13:00</text>
+          <text x="245" y="178" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">이후 정보 차단!</text>
+
+          <!-- Waiting / Lead-time gap (13:00 -> 05/10 00:00) -->
+          <line x1="334" y1="114" x2="492" y2="114" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="413" y="106" fill="#94a3b8" font-size="10.6" font-weight="700" text-anchor="middle">12시간 뒤 예측 시작</text>
+
+          <!-- Midnight boundary 05/10 00:00 -->
+          <circle cx="496" cy="132" r="6" fill="#94a3b8"/>
+          <text x="496" y="156" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">00:00</text>
+
+          <!-- 3) Target 24-hour prediction window: 05/10 01:00 ~ 24:00 (Lead time +12h ~ +35h) -->
+          <text x="749" y="108" fill="#6ee7b7" font-size="12" font-weight="800" text-anchor="middle">내일 24시간 발전량 예측 구간 (01:00 ~ 24:00 · 총 24개 시간대)</text>
+          <rect x="512" y="118" width="474" height="28" rx="8" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="2"/>
+
+          <!-- Curved forecast delivery arrow cleanly from right edge of 13:00 box -> above target bar -->
+          <path d="M 328,74 Q 525,38 728,92" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrAmb)"/>
+          <rect x="478" y="47" width="218" height="24" rx="6" fill="rgba(7,19,36,0.94)" stroke="#fbbf24" stroke-width="1.2"/>
+          <text x="587" y="63" fill="#fde68a" font-size="11" font-weight="800" text-anchor="middle">예보 선행시간(리드타임): +12h ~ +35h</text>
+
+          <!-- First & Last Hour Callouts -->
+          <circle cx="522" cy="132" r="6.5" fill="#34d399" stroke="#fff" stroke-width="1.8"/>
+          <text x="536" y="168" fill="#6ee7b7" font-size="11.5" font-weight="800" text-anchor="middle">01:00 (+12h)</text>
+          <text x="536" y="185" fill="#cbd5e1" font-size="10.2" text-anchor="middle">00시~01시 합계</text>
+
+          <circle cx="749" cy="132" r="6.5" fill="#38bdf8" stroke="#fff" stroke-width="1.8"/>
+          <text x="749" y="168" fill="#7dd3fc" font-size="11.5" font-weight="800" text-anchor="middle">14:00 (+25h)</text>
+          <text x="749" y="185" fill="#cbd5e1" font-size="10.2" text-anchor="middle">13시~14시 합계</text>
+
+          <circle cx="976" cy="132" r="6.5" fill="#fb7185" stroke="#fff" stroke-width="1.8"/>
+          <text x="962" y="168" fill="#fda4af" font-size="11.5" font-weight="800" text-anchor="middle">24:00 (+35h)</text>
+          <text x="962" y="185" fill="#cbd5e1" font-size="10.2" text-anchor="middle">23시~24시 합계</text>
+        </svg>
+      </div>
+
+      <!-- TWO CRISP EXPLANATION CARDS BELOW -->
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card reveal d2" style="padding:14px 18px; border-left:4px solid var(--accent-cyan);">
+          <div style="font-size:0.94rem; font-weight:800; color:#7dd3fc; margin-bottom:5px;">① “내일 14시 발전량”은 정확히 어느 시간의 전기인가요?</div>
+          <div style="font-size:0.88rem; color:#e2e8f0; line-height:1.5;">
+            <strong>5월 10일 13:00 ~ 14:00까지 1시간 동안 만든 전기의 합계</strong>입니다.<br>
+            이 값을 맞히기 위해, 우리는 <strong>5월 9일 오후 1시에 도착한 ‘5월 10일 14:00 기상 예보’</strong>를 1:1로 맞춰 입력합니다.
+          </div>
+        </div>
+        <div class="card reveal d2" style="padding:14px 18px; border-left:4px solid var(--accent-amber);">
+          <div style="font-size:0.94rem; font-weight:800; color:#fde68a; margin-bottom:5px;">② 무엇을 쓸 수 있고, 무엇은 절대 못 쓰나요?</div>
+          <div style="font-size:0.88rem; color:#e2e8f0; line-height:1.5;">
+            <strong style="color:#34d399;">사용 가능 ✓</strong> 5월 9일 13시 도착 기상 예보(LDAPS·GFS) + 과거 학습 연도(2022–2024)<br>
+            <strong style="color:#fb7185;">사용 금지 ✕</strong> 5월 9일 13시 이후의 모든 기상·실측·터빈 현장 기록(SCADA). 매일 이 24시간을 365번 반복해 <strong>2025년 전체 8,760시간</strong>을 예측합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SLIDE 04: CHAPTER 02 (EDA ①) — 정비소 자동차 & 고장 난 저울 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="04 · EDA ①: 정비소 자동차와 고장 난 저울">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="05 · EDA ①: 정비소 자동차와 고장 난 저울">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA ①)</span>
@@ -886,7 +990,7 @@
   </section>
 
   <!-- SLIDE 05: CHAPTER 02 (EDA ②) — 산꼭대기 공기 무게 & 시계 맞추기 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="05 · EDA ②: 산꼭대기 공기 착시와 시계 맞추기">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="06 · EDA ②: 산꼭대기 공기 착시와 시계 맞추기">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA ②)</span>
@@ -923,7 +1027,7 @@
   </section>
 
   <!-- SLIDE 06: CHAPTER 03 — 근거 기반 전처리 총괄 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="06 · 전처리 총괄: 근거가 입증된 5가지만 손봤다">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="07 · 전처리 총괄: 근거가 입증된 5가지만 손봤다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 03 · 근거 기반 전처리 파이프라인</span>
@@ -971,7 +1075,7 @@
   </section>
 
   <!-- SLIDE 07: CHAPTER 04 (검증 ①) — 태풍의 잔상 비유: Dual-Gate & ±48h Purge -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="07 · 검증 ①: 태풍의 잔상을 지우는 ±48시간 검증">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="08 · 검증 ①: 태풍의 잔상을 지우는 ±48시간 검증">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 04 · 검증 설계 ① (시계열 누수 차단)</span>
@@ -1034,7 +1138,7 @@
   </section>
 
   <!-- SLIDE 08: CHAPTER 04 (검증 ②) — 컨닝 금지 & 자기 문제 풀기 비유 (안 본 구간 중첩 검증) -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="08 · 검증 ②: 자기 문제 풀기를 막는 안 본 구간 중첩 검증">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="09 · 검증 ②: 자기 문제 풀기를 막는 안 본 구간 중첩 검증">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 04 · 검증 설계 ② (1단계 풍속 과신 차단)</span>
@@ -1082,7 +1186,7 @@
   </section>
 
   <!-- SLIDE 09: CHAPTER 04 (보정 규율) — 기상청 확률 눈금(CQR) & 작년 비 비유(아핀 금지) -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="09 · 보정 규율: 채택한 보정(CQR)과 영구 금지한 보정">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="10 · 보정 규율: 채택한 보정(CQR)과 영구 금지한 보정">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 04 · 보정(Calibration) 원칙</span>
@@ -1119,7 +1223,7 @@
   </section>
 
   <!-- SLIDE 10: CHAPTER 05 (CYCLE 1) — 서울-부산 고속도로 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="10 · Cycle 1: 물리의 뼈대를 세우고 잔차만 배우다">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="11 · Cycle 1: 물리의 뼈대를 세우고 잔차만 배우다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 05 · Cycle 1 (0.5770 → 0.6560)</span>
@@ -1197,7 +1301,7 @@
   </section>
 
   <!-- SLIDE 11: CHAPTER 06 (CYCLE 2) — 과녁 안쪽을 직접 노려라 (Smooth-FICR) -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="11 · Cycle 2: 채점표 자체를 모델의 목표로 바꾸다">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="12 · Cycle 2: 채점표 자체를 모델의 목표로 바꾸다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 06 · Cycle 2 (0.6560 → 0.6667)</span>
@@ -1257,7 +1361,7 @@
   </section>
 
   <!-- SLIDE 12: CHAPTER 06 (오차 해부) — 왜 여기서 만족하지 않았나? -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="12 · 오차 해부: 왜 0.6667에서 멈추지 않았나?">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="13 · 오차 해부: 왜 0.6667에서 멈추지 않았나?">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Diagnostic · 오차의 꼬리를 끝까지 따라가다</span>
@@ -1315,7 +1419,7 @@
   </section>
 
   <!-- SLIDE 13: CHAPTER 07 (CYCLE 3) — 영화 필름 24컷 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="13 · Cycle 3: 사진 1장이 아니라 영화 필름 24컷으로">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="14 · Cycle 3: 사진 1장이 아니라 영화 필름 24컷으로">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 07 · Cycle 3 (0.6667 → 0.6713)</span>
@@ -1379,7 +1483,7 @@
   </section>
 
   <!-- SLIDE 14: CHAPTER 08 (CYCLE 4) — 같은 선생님 밑의 학생들 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="14 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="15 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 08 · Cycle 4 (2024 0.6716 / 2년 교차검증 0.6669)</span>
@@ -1439,7 +1543,7 @@
   </section>
 
   <!-- SLIDE 15: CHAPTER 09 (CYCLE 5 전환 ①) — 창문 틈새 기압차 비유 -->
-  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="15 · Cycle 5 전환 ①: 창문 틈새와 백두대간 양측 바람">
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="16 · Cycle 5 전환 ①: 창문 틈새와 백두대간 양측 바람">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 09 · Cycle 5 발상의 전환 ① (공간과 허브 풍속)</span>
@@ -1507,7 +1611,7 @@
   </section>
 
   <!-- SLIDE 16: CHAPTER 09 (CYCLE 5 ① 결과) — 4대 단일 모델 전원 신기록 -->
-  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="16 · Cycle 5 ① 결과: 4대 단일 모델 전원 신기록">
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="17 · Cycle 5 ① 결과: 4대 단일 모델 전원 신기록">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 09 · Cycle 5 단일 모델 검증 결과</span>
@@ -1556,7 +1660,7 @@
   </section>
 
   <!-- SLIDE 17: CHAPTER 10 (CYCLE 5 전환 ②) — 두 전문가 40% vs 60% 비유 + 인터랙티브 토글 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="17 · Cycle 5 전환 ②: 두 전문가가 갈릴 때의 최적 의사결정">
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="18 · Cycle 5 전환 ②: 두 전문가가 갈릴 때의 최적 의사결정">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Chapter 10 · Cycle 5 발상의 전환 ② (확률 분포 의사결정)</span>
@@ -1605,7 +1709,7 @@
   </section>
 
   <!-- SLIDE 18: CHAPTER 10 (CYCLE 5 ② 결정적 성과) — 동일 4-모델 정밀 비교 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="18 · Cycle 5 최종 성과: 모든 지표 역대 최고 동시 돌파">
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="19 · Cycle 5 최종 성과: 모든 지표 역대 최고 동시 돌파">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Chapter 10 · 결정적 실증 (동일 4개 모델 공정 비교)</span>
@@ -1666,7 +1770,7 @@
   </section>
 
   <!-- SLIDE 19: EPILOGUE — 5개 사이클 전체 궤적 & 2025 최종 완성 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="19 · 에필로그: 5번의 질문이 만든 궤적">
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="20 · 에필로그: 5번의 질문이 만든 궤적">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Epilogue · Journey Complete</span>
@@ -1741,7 +1845,7 @@
   </section>
 
   <!-- SLIDE 20: FINALE -->
-  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="20 · 엔딩: 질문의 연쇄">
+  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="21 · 엔딩: 질문의 연쇄">
     <div class="finale-box reveal d1">
       <span class="chapter-tag">Finale · BARAM 2026</span>
       <h2 class="slide-title" style="margin-top:8px;">
@@ -1762,7 +1866,7 @@
 <!-- BOTTOM-RIGHT NAVIGATION HUD -->
 <div id="hud" class="intro-subtle">
   <button id="btn-prev" class="hud-btn" type="button" title="이전 슬라이드 (←)">‹</button>
-  <span id="slide-counter">01 / 20</span>
+  <span id="slide-counter">01 / 21</span>
   <button id="btn-next" class="hud-btn" type="button" title="다음 슬라이드 (→)">›</button>
   <button id="btn-grid" class="hud-btn" type="button" title="전체 목차 (G)">⊞</button>
   <button id="btn-fs"   class="hud-btn" type="button" title="전체화면 (F)">⛶</button>
