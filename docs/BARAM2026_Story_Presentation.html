@@ -952,8 +952,67 @@
     </div>
   </section>
 
+
+  <!-- SLIDE 05 (NEW): 사용 데이터 개요 및 분석 영역별 역할 지도 -->
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="05 · 데이터 개요: 4종 데이터의 정체와 쓰임새">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chapter-tag teal">Chapter 01-C · 사용 데이터 개요 (외부 데이터 0)</span>
+        <h2 class="slide-title">우리가 사용한 4가지 데이터, 각각 어느 단계에서 쓰였을까요?</h2>
+        <p class="slide-lead">외부 데이터 없이 대회에서 제공된 <strong>4종 데이터</strong>만으로 분석했습니다. 각 데이터의 물리적 성격에 맞춰 역할을 철저히 분리했습니다.</p>
+      </div>
+
+      <div class="grid-2x2" style="margin-top:14px;">
+        <!-- 1. LDAPS -->
+        <div class="eda-card reveal d1">
+          <div class="eda-head">
+            <span class="eda-title">① 기상청 국지예보 (LDAPS)</span>
+            <span class="eda-stat" style="color:#38bdf8;">1.5km 고해상도 · 16격자</span>
+          </div>
+          <div class="eda-body">가덕산 주변을 1.5km 간격으로 촘촘히 그린 한국형 예보(10m·50m 바람, 기압, 기온, 비습 등). 2022–2024 학습 + 2025 예측 전 구간 제공.</div>
+          <div class="eda-why">▶ 주 사용 영역: 태백 고산 공기밀도 단독 산출 · 16격자 주변 바람장 · 가덕산 서/정상/동 사면 변수 · 모든 모델 핵심 입력</div>
+        </div>
+
+        <!-- 2. GFS -->
+        <div class="eda-card teal reveal d1">
+          <div class="eda-head">
+            <span class="eda-title">② 미국 글로벌 예보 (GFS)</span>
+            <span class="eda-stat" style="color:#2dd4bf;">광역 0.25° · 9격자</span>
+          </div>
+          <div class="eda-body">서쪽 영서 내륙부터 동쪽 동해안까지 백두대간 전체를 아우르는 광역 예보(100m 상층 바람, 해면기압, 돌풍, 2m 온습도).</div>
+          <div class="eda-why">▶ 주 사용 영역: 100m 허브 근접 바람 &amp; LDAPS와의 예보 불일치(불확실성) · 백두대간 서–동 기압차 및 양간지풍·푄 신호 포착</div>
+        </div>
+
+        <!-- 3. SCADA -->
+        <div class="eda-card amber reveal d2">
+          <div class="eda-head">
+            <span class="eda-title">③ 터빈 현장 기록 (SCADA · 17대)</span>
+            <span class="eda-stat">학습 구간 전용 · 입력 금지!</span>
+          </div>
+          <div class="eda-body">실제 17대 터빈(VESTAS 12대 + UNISON 5대, 허브 117m)의 10분 단위 풍속·발전량 기록(2022–2024 과거 연도만 존재).</div>
+          <div class="eda-why">▶ 주 사용 영역: 입력 피처 전면 금지! 오직 학습 구간에서 ① 부분 정지 판별 · ② 물리 발전곡선 추정 · ③ 117m 허브 풍속 정답지로 활용</div>
+        </div>
+
+        <!-- 4. KPX Target & Info -->
+        <div class="eda-card coral reveal d2">
+          <div class="eda-head">
+            <span class="eda-title">④ 전력거래소 정산 발전량 &amp; 설비 정보</span>
+            <span class="eda-stat" style="color:#fda4af;">3개 단지 · 총 64.2 MW</span>
+          </div>
+          <div class="eda-body">1번(21.6 MW)·2번(21.6 MW)·3번(21.0 MW) 단지의 1시간 정산 발전량(정답)과 17대 터빈의 정확한 위경도·기종 명세.</div>
+          <div class="eda-why">▶ 주 사용 영역: 최종 학습 정답 및 공식 채점(정확도·정산율) · 터빈 좌표 기반 거리 가중 바람장 · 2025년 8,760시간 최종 제출 기준</div>
+        </div>
+      </div>
+
+      <div class="analogy-box reveal d3" style="margin-top:12px; padding:10px 18px;">
+        <span class="an-tag" style="display:inline; margin-right:8px;">💡 한눈에 정리 — 역할 분담</span>
+        <strong>예측할 때 모델에 들어가는 입력</strong>은 오직 <strong>① LDAPS + ② GFS(전날 13시 예보)</strong>뿐이며, <strong>③ SCADA</strong>는 과거 학습에서 ‘정비 날 걸러내기 &amp; 117m 풍속 눈높이 맞추기’용 선생님 역할만 수행해 <strong>④ KPX 3개 단지 발전량</strong>을 맞힙니다.
+      </div>
+    </div>
+  </section>
+
   <!-- SLIDE 04: CHAPTER 02 (EDA ①) — 정비소 자동차 & 고장 난 저울 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="05 · EDA ①: 정비소 자동차와 고장 난 저울">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="06 · EDA ①: 정비소 자동차와 고장 난 저울">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA ①)</span>
@@ -990,7 +1049,7 @@
   </section>
 
   <!-- SLIDE 05: CHAPTER 02 (EDA ②) — 산꼭대기 공기 무게 & 시계 맞추기 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="06 · EDA ②: 산꼭대기 공기 착시와 시계 맞추기">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="07 · EDA ②: 산꼭대기 공기 착시와 시계 맞추기">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 02 · 데이터 탐색 (EDA ②)</span>
@@ -1027,7 +1086,7 @@
   </section>
 
   <!-- SLIDE 06: CHAPTER 03 — 근거 기반 전처리 총괄 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="07 · 전처리 총괄: 근거가 입증된 5가지만 손봤다">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="08 · 전처리 총괄: 근거가 입증된 5가지만 손봤다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 03 · 근거 기반 전처리 파이프라인</span>
@@ -1075,7 +1134,7 @@
   </section>
 
   <!-- SLIDE 07: CHAPTER 04 (검증 ①) — 태풍의 잔상 비유: Dual-Gate & ±48h Purge -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="08 · 검증 ①: 태풍의 잔상을 지우는 ±48시간 검증">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="09 · 검증 ①: 태풍의 잔상을 지우는 ±48시간 검증">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 04 · 검증 설계 ① (시계열 누수 차단)</span>
@@ -1138,7 +1197,7 @@
   </section>
 
   <!-- SLIDE 08: CHAPTER 04 (검증 ②) — 컨닝 금지 & 자기 문제 풀기 비유 (안 본 구간 중첩 검증) -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="09 · 검증 ②: 자기 문제 풀기를 막는 안 본 구간 중첩 검증">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="10 · 검증 ②: 자기 문제 풀기를 막는 안 본 구간 중첩 검증">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 04 · 검증 설계 ② (1단계 풍속 과신 차단)</span>
@@ -1186,7 +1245,7 @@
   </section>
 
   <!-- SLIDE 09: CHAPTER 04 (보정 규율) — 기상청 확률 눈금(CQR) & 작년 비 비유(아핀 금지) -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="10 · 보정 규율: 채택한 보정(CQR)과 영구 금지한 보정">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="11 · 보정 규율: 채택한 보정(CQR)과 영구 금지한 보정">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 04 · 보정(Calibration) 원칙</span>
@@ -1223,7 +1282,7 @@
   </section>
 
   <!-- SLIDE 10: CHAPTER 05 (CYCLE 1) — 서울-부산 고속도로 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="11 · Cycle 1: 물리의 뼈대를 세우고 잔차만 배우다">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="12 · Cycle 1: 물리의 뼈대를 세우고 잔차만 배우다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 05 · Cycle 1 (0.5770 → 0.6560)</span>
@@ -1301,7 +1360,7 @@
   </section>
 
   <!-- SLIDE 11: CHAPTER 06 (CYCLE 2) — 과녁 안쪽을 직접 노려라 (Smooth-FICR) -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="12 · Cycle 2: 채점표 자체를 모델의 목표로 바꾸다">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="13 · Cycle 2: 채점표 자체를 모델의 목표로 바꾸다">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 06 · Cycle 2 (0.6560 → 0.6667)</span>
@@ -1361,7 +1420,7 @@
   </section>
 
   <!-- SLIDE 12: CHAPTER 06 (오차 해부) — 왜 여기서 만족하지 않았나? -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="13 · 오차 해부: 왜 0.6667에서 멈추지 않았나?">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="14 · 오차 해부: 왜 0.6667에서 멈추지 않았나?">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Diagnostic · 오차의 꼬리를 끝까지 따라가다</span>
@@ -1419,7 +1478,7 @@
   </section>
 
   <!-- SLIDE 13: CHAPTER 07 (CYCLE 3) — 영화 필름 24컷 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="14 · Cycle 3: 사진 1장이 아니라 영화 필름 24컷으로">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="15 · Cycle 3: 사진 1장이 아니라 영화 필름 24컷으로">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag">Chapter 07 · Cycle 3 (0.6667 → 0.6713)</span>
@@ -1483,7 +1542,7 @@
   </section>
 
   <!-- SLIDE 14: CHAPTER 08 (CYCLE 4) — 같은 선생님 밑의 학생들 비유 -->
-  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="15 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
+  <section class="slide" data-mood="deep" data-stage="state-ambient" data-title="16 · Cycle 4: 트리의 틀을 깨고 마주한 천장">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag amber">Chapter 08 · Cycle 4 (2024 0.6716 / 2년 교차검증 0.6669)</span>
@@ -1543,7 +1602,7 @@
   </section>
 
   <!-- SLIDE 15: CHAPTER 09 (CYCLE 5 전환 ①) — 창문 틈새 기압차 비유 -->
-  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="16 · Cycle 5 전환 ①: 창문 틈새와 백두대간 양측 바람">
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="17 · Cycle 5 전환 ①: 창문 틈새와 백두대간 양측 바람">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 09 · Cycle 5 발상의 전환 ① (공간과 허브 풍속)</span>
@@ -1612,7 +1671,7 @@
   </section>
 
   <!-- SLIDE 16: CHAPTER 09 (CYCLE 5 ① 결과) — 4대 단일 모델 전원 신기록 -->
-  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="17 · Cycle 5 ① 결과: 4대 단일 모델 전원 신기록">
+  <section class="slide" data-mood="ridge" data-stage="state-ambient" data-title="18 · Cycle 5 ① 결과: 4대 단일 모델 전원 신기록">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Chapter 09 · Cycle 5 단일 모델 검증 결과</span>
@@ -1661,7 +1720,7 @@
   </section>
 
   <!-- SLIDE 17: CHAPTER 10 (CYCLE 5 전환 ②) — 두 전문가 40% vs 60% 비유 + 인터랙티브 토글 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="18 · Cycle 5 전환 ②: 두 전문가가 갈릴 때의 최적 의사결정">
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="19 · Cycle 5 전환 ②: 두 전문가가 갈릴 때의 최적 의사결정">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Chapter 10 · Cycle 5 발상의 전환 ② (확률 분포 의사결정)</span>
@@ -1710,7 +1769,7 @@
   </section>
 
   <!-- SLIDE 18: CHAPTER 10 (CYCLE 5 ② 결정적 성과) — 동일 4-모델 정밀 비교 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="19 · Cycle 5 최종 성과: 모든 지표 역대 최고 동시 돌파">
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="20 · Cycle 5 최종 성과: 모든 지표 역대 최고 동시 돌파">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Chapter 10 · 결정적 실증 (동일 4개 모델 공정 비교)</span>
@@ -1771,7 +1830,7 @@
   </section>
 
   <!-- SLIDE 19: EPILOGUE — 5개 사이클 전체 궤적 & 2025 최종 완성 -->
-  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="20 · 에필로그: 5번의 질문이 만든 궤적">
+  <section class="slide" data-mood="climax" data-stage="state-ambient" data-title="21 · 에필로그: 5번의 질문이 만든 궤적">
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag teal">Epilogue · Journey Complete</span>
@@ -1846,7 +1905,7 @@
   </section>
 
   <!-- SLIDE 20: FINALE -->
-  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="21 · 엔딩: 질문의 연쇄">
+  <section class="slide" data-mood="intro" data-stage="state-finale" data-title="22 · 엔딩: 질문의 연쇄">
     <div class="finale-box reveal d1">
       <span class="chapter-tag">Finale · BARAM 2026</span>
       <h2 class="slide-title" style="margin-top:8px;">
@@ -1867,7 +1926,7 @@
 <!-- BOTTOM-RIGHT NAVIGATION HUD -->
 <div id="hud" class="intro-subtle">
   <button id="btn-prev" class="hud-btn" type="button" title="이전 슬라이드 (←)">‹</button>
-  <span id="slide-counter">01 / 21</span>
+  <span id="slide-counter">01 / 22</span>
   <button id="btn-next" class="hud-btn" type="button" title="다음 슬라이드 (→)">›</button>
   <button id="btn-grid" class="hud-btn" type="button" title="전체 목차 (G)">⊞</button>
   <button id="btn-fs"   class="hud-btn" type="button" title="전체화면 (F)">⛶</button>
