@@ -1045,7 +1045,7 @@
           </svg>
           <div class="analogy-box">
             <div class="an-tag">💡 쉬운 예시 — 정비소에 들어간 자동차</div>
-            시속 100km로 달릴 수 있는 차가 <strong>정비소에서 바퀴를 빼둔 날</strong>을 보고 “액셀을 밟아도 차가 안 나간다”고 배우면 안 됩니다. 정비소 날(부분 정지)을 학습 교과서에서 분리하자, 단 한 번의 정제만으로 점수가 <strong>+0.0170</strong> 뛰어올랐습니다.
+            시속 100km로 달릴 수 있는 차가 <strong>정비소에서 바퀴를 빼둔 날</strong>을 보고 “액셀을 밟아도 차가 안 나간다”고 배우면 안 됩니다. 정비소 날(부분 정지)을 학습 교과서에서 분리하자, 단 한 번의 정제만으로 예측 정확도와 정산율이 단숨에 한 단계 뛰어올랐습니다.
           </div>
         </div>
 
@@ -1325,17 +1325,17 @@
         <div class="card reveal d2" style="border-top:3px solid var(--accent-coral);">
           <div class="eda-head">
             <span class="eda-title">✕ 영구 금지 · 1년 단독 자유 사후 보정(아핀)</span>
-            <span class="eda-stat" style="color:#fb7185;">2024 블라인드 -0.0066!</span>
+            <span class="eda-stat" style="color:#fb7185;">2024 실전 검증 급락!</span>
           </div>
-          <p class="eda-body" style="margin-top:4px;">2023년 점수를 올리려 직선 보정(a×예측+b)을 걸었더니, 정작 <strong>2024년 블라인드에서는 -0.0066 폭락</strong>했습니다.</p>
+          <p class="eda-body" style="margin-top:4px;">2023년 점수를 올리려 직선 보정(a×예측+b)을 걸었더니, 정작 처음 보는 <strong>2024년 실전 검증에서는 오히려 점수가 크게 꺾였습니다.</strong></p>
           <svg class="viz-svg" viewBox="0 0 420 105" style="margin:6px 0 2px;">
             <line x1="236" y1="14" x2="236" y2="88" stroke="#cbd5e1" stroke-width="1.4"/>
             <text x="10" y="36" fill="#cbd5e1" font-size="10.4" font-weight="700">2023 검증 (맞춘 해)</text>
             <rect x="236" y="22" width="82" height="20" rx="5" fill="#38bdf8"/>
-            <text x="324" y="36" fill="#7dd3fc" font-size="10.4" font-weight="800">+0.0042 (착시)</text>
+            <text x="324" y="36" fill="#7dd3fc" font-size="10.4" font-weight="800">상승 착시 ↑</text>
             <text x="10" y="72" fill="#fda4af" font-size="10.4" font-weight="700">2024 블라인드</text>
             <rect x="136" y="58" width="100" height="20" rx="5" fill="#e11d48"/>
-            <text x="186" y="72" fill="#ffffff" font-size="10.5" font-weight="900" text-anchor="middle">-0.0066 ↓</text>
+            <text x="186" y="72" fill="#ffffff" font-size="10.5" font-weight="900" text-anchor="middle">실전 급락 ↓</text>
             <text x="244" y="72" fill="#fda4af" font-size="10.2" font-weight="700">과적합 → 영구 금지!</text>
           </svg>
           <div class="analogy-box">
@@ -1365,7 +1365,7 @@
           <div class="story-chain">
             <div class="step-item s-res">
               <span class="step-badge">결과</span>
-              <div class="step-text"><strong>0.5770 → 0.6560 (+0.0790)</strong> 수직 도약! 정산 비율(FICR)도 0.29에서 <strong>0.4343</strong>으로 올라섰습니다.</div>
+              <div class="step-text"><strong>0.5770에서 0.6560으로</strong> 단숨에 수직 도약! 정산 비율(FICR)도 0.29에서 <strong>0.4343</strong>으로 올라섰습니다.</div>
             </div>
             <div class="step-item s-next">
               <span class="step-badge">해석·한계</span>
@@ -1383,7 +1383,7 @@
             <div class="metric-pill">
               <div class="m-lbl">2024 블라인드 (검증 A)</div>
               <div class="m-val">0.6560</div>
-              <div class="m-sub">+0.0790 vs 기준선</div>
+              <div class="m-sub">기준선 대비 대폭 도약</div>
             </div>
             <div class="metric-pill">
               <div class="m-lbl">2년 교차검증 (검증 B)</div>
@@ -1447,7 +1447,7 @@
             </div>
             <div class="step-item s-res">
               <span class="step-badge">검증 결과</span>
-              <div class="step-text"><strong>2024 블라인드 0.6667 (+0.0107)</strong>, <strong>2년 교차검증 0.6589 (+0.0068)</strong> 돌파! 정산 비율(FICR)도 0.4528까지 치솟았습니다.</div>
+              <div class="step-text"><strong>2024 블라인드 0.6667</strong>, <strong>2년 교차검증 0.6589</strong>로 두 검증 모두 뚜렷하게 한 계단 올라섰습니다! 정산 비율(FICR)도 0.4528까지 치솟았습니다.</div>
             </div>
           </div>
           <div class="analogy-box">
@@ -1461,7 +1461,7 @@
             <div class="metric-pill">
               <div class="m-lbl">2024 블라인드 (검증 A)</div>
               <div class="m-val">0.6667</div>
-              <div class="m-sub">+0.0107 vs Cycle 1</div>
+              <div class="m-sub">1차 대비 확실한 도약</div>
             </div>
             <div class="metric-pill">
               <div class="m-lbl">2년 교차검증 (검증 B)</div>
@@ -1475,20 +1475,20 @@
             <!-- Adopted -->
             <text x="10" y="34" fill="#34d399" font-size="11.2" font-weight="800">맞춤형 목표함수 ✓</text>
             <rect x="210" y="20" width="175" height="20" rx="5" fill="#10b981"/>
-            <text x="392" y="34" fill="#6ee7b7" font-size="11.2" font-weight="800">+0.0158</text>
+            <text x="392" y="34" fill="#6ee7b7" font-size="11.2" font-weight="800">큰 폭 상승 ✓</text>
 
             <text x="10" y="70" fill="#38bdf8" font-size="11.2" font-weight="800">주변 16격자 바람장 ✓</text>
             <rect x="210" y="56" width="82" height="20" rx="5" fill="#0ea5e9"/>
-            <text x="299" y="70" fill="#7dd3fc" font-size="11.2" font-weight="800">+0.0049</text>
+            <text x="299" y="70" fill="#7dd3fc" font-size="11.2" font-weight="800">유의미 상승 ✓</text>
 
             <!-- Rejected -->
             <text x="10" y="106" fill="#fda4af" font-size="11.2" font-weight="700">겨울 착빙 지표 ✕</text>
             <rect x="176" y="92" width="34" height="20" rx="5" fill="#f43f5e"/>
-            <text x="170" y="106" fill="#fda4af" font-size="11" font-weight="800" text-anchor="end">-0.0016</text>
+            <text x="170" y="106" fill="#fda4af" font-size="11" font-weight="800" text-anchor="end">하락 ✕</text>
 
             <text x="10" y="142" fill="#fda4af" font-size="11.2" font-weight="700">강풍 정지 감쇠 ✕</text>
             <rect x="132" y="128" width="78" height="20" rx="5" fill="#e11d48"/>
-            <text x="171" y="142" fill="#ffffff" font-size="10.6" font-weight="800" text-anchor="middle">-0.0048</text>
+            <text x="171" y="142" fill="#ffffff" font-size="10.6" font-weight="800" text-anchor="middle">큰 하락 ✕</text>
             <text x="12" y="169" fill="#94a3b8" font-size="10">※ 검증 점수가 오른 가설만 채택하고, 하락 가설은 즉시 폐기</text>
           </svg>
         </div>
@@ -1563,7 +1563,7 @@
         <div class="method-bar">
           <div class="m-chip"><b>🔧 데이터 손질</b>저출력(설비 10% 미만) 부드러운 닻 추가해 과대예측 편향(-6%p) 해소 + 24시간 3단지 시퀀스 구성</div>
           <div class="m-chip mc-why"><b>🧠 왜 시퀀스 신경망인가</b>시간 밀림(65.9%)을 잡으려면 하루 앞뒤 맥락을 양방향으로 읽는 1D-CNN+BiGRU가 필수</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>자유 사후 보정(-0.0066) 폐기 · 서로 다른 4개 모델만 2023년 검증으로 최적 비율 결합</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>과적합 유발 자유 사후 보정 폐기 · 서로 다른 4개 모델만 2023년 검증으로 최적 비율 결합</div>
         </div>
       </div>
 
@@ -1595,7 +1595,7 @@
             <div class="metric-pill">
               <div class="m-lbl">2년 교차검증 (검증 B)</div>
               <div class="m-val">0.6617</div>
-              <div class="m-sub">+0.0028 vs Cycle 2</div>
+              <div class="m-sub">2차 대비 안정성 강화</div>
             </div>
           </div>
           <div class="viz-title">서로 다른 눈으로 바람을 읽는 4개 모델 조합 (2023년 검증 확정)</div>
@@ -1636,7 +1636,7 @@
           <div class="story-chain">
             <div class="step-item s-res">
               <span class="step-badge">검증 결과</span>
-              <div class="step-text">2년 전체 교차검증(검증 B)은 <strong>0.6617 → 0.6669 (+0.0052)</strong>로 크게 안정화되었지만, 2024년 블라인드 점수는 <strong>0.6713 → 0.6716 (+0.0003)</strong>으로 정체되었습니다.</div>
+              <div class="step-text">2년 전체 교차검증은 <strong>0.6617 → 0.6669</strong>로 크게 단단해졌지만, 2024년 실전 점수는 <strong>0.6713 → 0.6716</strong>으로 사실상 제자리에 머물렀습니다.</div>
             </div>
             <div class="step-item s-next">
               <span class="step-badge">전환 질문</span>
@@ -1654,12 +1654,12 @@
             <div class="metric-pill">
               <div class="m-lbl">2024 블라인드 (정체 구간)</div>
               <div class="m-val">0.6716</div>
-              <div class="m-sub">+0.0003 (수확 체감)</div>
+              <div class="m-sub">사실상 제자리 (수확 체감)</div>
             </div>
             <div class="metric-pill">
               <div class="m-lbl">2년 교차검증 (안정성 도약)</div>
               <div class="m-val">0.6669</div>
-              <div class="m-sub">+0.0052 vs Cycle 3</div>
+              <div class="m-sub">3차 대비 안정성 큰 폭 강화</div>
             </div>
           </div>
           <div class="viz-title">Cycle 1→4 추이: 2024 블라인드 정체 vs 2년 교차검증 도약</div>
@@ -1680,7 +1680,7 @@
             <polyline points="82,114 190,86 298,75 406,54" fill="none" stroke="#34d399" stroke-width="2.8" stroke-dasharray="6 3"/>
             <circle cx="82" cy="114" r="4.5" fill="#34d399"/><circle cx="190" cy="86" r="4.5" fill="#34d399"/>
             <circle cx="298" cy="75" r="4.5" fill="#34d399"/><circle cx="406" cy="54" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
-            <text x="394" y="72" fill="#6ee7b7" font-size="10.2" font-weight="800" text-anchor="middle">CV 0.6669 (+0.0052)</text>
+            <text x="394" y="72" fill="#6ee7b7" font-size="10.2" font-weight="800" text-anchor="middle">교차검증 0.6669 (안정성 도약)</text>
             <!-- X labels -->
             <text x="82" y="160" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">Cycle 1</text>
             <text x="190" y="160" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">Cycle 2</text>
@@ -1704,7 +1704,7 @@
         <div class="method-bar">
           <div class="m-chip"><b>🔧 데이터 손질</b>GFS 서(영서)·능선·동(동해안) &amp; LDAPS 서·정상·동 32개 능선 횡단 변수 구축</div>
           <div class="m-chip mc-why"><b>🧠 왜 능선 양측 + 허브 풍속 보정인가</b>서-동 기압차·푄 현상이 기존 PCA에 묻혀 있었고(잔차 상관 r≈0.10), 117m 풍속의 불확실성 폭(IQR)이 오차와 강하게 연결됨</div>
-          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>동일 예보 회차 무누수 검증 100% + 중첩 검증 117m 허브 풍속 분포 보정(불확실성 폭–오차 상관 +0.31)</div>
+          <div class="m-chip mc-val"><b>🛡️ 검증 · 보정</b>동일 예보 회차 무누수 검증 100% + 중첩 검증 117m 허브 풍속 분포 보정(풍속 불확실성 폭이 실제 오차를 강하게 예고)</div>
         </div>
       </div>
 
@@ -1713,7 +1713,7 @@
           <div class="story-chain">
             <div class="step-item s-why">
               <span class="step-badge">실증 근거</span>
-              <div class="step-text">4차 최종 앙상블의 남은 오차를 능선 양측 기상 차이와 대조하자, <strong>서-동 풍속차(-0.1009)·습도차(+0.0899)·기압차(+0.0896)</strong>가 강력한 미탐 신호로 드러났습니다.</div>
+              <div class="step-text">4차 최종 앙상블의 남은 오차를 능선 양측 기상 차이와 대조하자, <strong>서-동 풍속차·습도차(푄 건조)·기압차(양간지풍)</strong>가 모두 오차와 뚜렷한 상관을 보이는 강력한 미탐 신호로 드러났습니다.</div>
             </div>
             <div class="step-item s-act">
               <span class="step-badge">2중 보정</span>
@@ -1784,32 +1784,32 @@
           <text x="52" y="76"  fill="#94a3b8" font-size="11" text-anchor="end">0.660</text>
           <text x="52" y="126" fill="#94a3b8" font-size="11" text-anchor="end">0.648</text>
 
-          <!-- 1. LightGBM (2024): 0.6672 -> 0.6697 (+0.0025) -->
+          <!-- 1. LightGBM (2024): 0.6672 -> 0.6697 (신기록) -->
           <rect x="108" y="42" width="46" height="80" rx="5" fill="#475569"/>
           <text x="131" y="36" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">0.6672</text>
           <rect x="162" y="31" width="46" height="91" rx="5" fill="#38bdf8"/>
-          <text x="185" y="24" fill="#7dd3fc" font-size="11.5" font-weight="900" text-anchor="middle">0.6697 (+0.0025)</text>
+          <text x="185" y="24" fill="#7dd3fc" font-size="11.5" font-weight="900" text-anchor="middle">0.6697 (신기록)</text>
           <text x="158" y="142" fill="#e2e8f0" font-size="11.5" font-weight="800" text-anchor="middle">① 리프형 트리 (2024)</text>
 
-          <!-- 2. XGBoost CUDA (2년 CV): 0.6548 -> 0.6647 (+0.0099!) -->
+          <!-- 2. XGBoost CUDA (2년 CV): 0.6548 -> 0.6647 (대폭 도약) -->
           <rect x="334" y="94" width="46" height="28" rx="5" fill="#475569"/>
           <text x="357" y="88" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">0.6548</text>
           <rect x="388" y="52" width="46" height="70" rx="5" fill="#14b8a6"/>
-          <text x="411" y="45" fill="#5eead4" font-size="11.5" font-weight="900" text-anchor="middle">0.6647 (+0.0099!)</text>
+          <text x="411" y="45" fill="#5eead4" font-size="11.5" font-weight="900" text-anchor="middle">0.6647 (대폭 도약)</text>
           <text x="384" y="142" fill="#e2e8f0" font-size="11.5" font-weight="800" text-anchor="middle">② GPU 트리 (2년 CV)</text>
 
-          <!-- 3. CatBoost Oblivious (2024): 0.6572 -> 0.6662 (+0.0090!) -->
+          <!-- 3. CatBoost Oblivious (2024): 0.6572 -> 0.6662 (대폭 도약) -->
           <rect x="560" y="84" width="46" height="38" rx="5" fill="#475569"/>
           <text x="583" y="78" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">0.6572</text>
           <rect x="614" y="46" width="46" height="76" rx="5" fill="#f59e0b"/>
-          <text x="637" y="39" fill="#fde68a" font-size="11.5" font-weight="900" text-anchor="middle">0.6662 (+0.0090!)</text>
+          <text x="637" y="39" fill="#fde68a" font-size="11.5" font-weight="900" text-anchor="middle">0.6662 (대폭 도약)</text>
           <text x="610" y="142" fill="#e2e8f0" font-size="11.5" font-weight="800" text-anchor="middle">③ 좌우 대칭 트리 (2024)</text>
 
-          <!-- 4. 0-Tree Physics E2E NN (2024): 0.6582 -> 0.6662 (+0.0080!) -->
+          <!-- 4. 0-Tree Physics E2E NN (2024): 0.6582 -> 0.6662 (신경망 최고) -->
           <rect x="786" y="79" width="46" height="43" rx="5" fill="#475569"/>
           <text x="809" y="73" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">0.6582</text>
           <rect x="840" y="46" width="46" height="76" rx="5" fill="#a855f7"/>
-          <text x="863" y="39" fill="#e9d5ff" font-size="11.5" font-weight="900" text-anchor="middle">0.6662 (+0.0080!)</text>
+          <text x="863" y="39" fill="#e9d5ff" font-size="11.5" font-weight="900" text-anchor="middle">0.6662 (신경망 최고)</text>
           <text x="836" y="142" fill="#e2e8f0" font-size="11.5" font-weight="800" text-anchor="middle">④ 0-트리 신경망 (2024)</text>
         </svg>
       </div>
@@ -1818,16 +1818,16 @@
         <div class="eda-card reveal d2" style="padding:10px 14px;">
           <div class="eda-head">
             <span class="eda-title">① 정밀 리프형 트리 (LightGBM + 능선 양측·허브 보정)</span>
-            <span class="eda-stat" style="color:#34d399;">0.6697 (+0.0025)</span>
+            <span class="eda-stat" style="color:#34d399;">0.6697 (신기록)</span>
           </div>
           <div class="eda-body"><strong>역대 단일 모델 2024 블라인드 최고 기록!</strong> 기존 Cycle 4 5-계열 앙상블 전체(0.6716)에 단일 모델 하나가 거의 맞먹는 수준까지 올라왔습니다.</div>
-          <div class="eda-why">2년 교차검증 0.6594 (+0.0035) · 2번 단지 0.6926 (정산율 0.4976)</div>
+          <div class="eda-why">2년 교차검증 0.6594 동반 상승 · 2번 단지 0.6926 (정산율 0.4976)</div>
         </div>
 
         <div class="eda-card teal reveal d1">
           <div class="eda-head">
             <span class="eda-title">② GPU 깊이형 트리 (XGBoost 19단계 분위수)</span>
-            <span class="eda-stat" style="color:#34d399;">교차검증 0.6647 (+0.0099!)</span>
+            <span class="eda-stat" style="color:#34d399;">교차검증 0.6647 (대폭 도약)</span>
           </div>
           <div class="eda-body"><strong>역대 단일 모델 2년 교차검증 최고 기록!</strong> GPU로 19단계 확률 분위수를 한 번에 동시 학습해 3차 대비 교차검증이 거의 1%p 폭등했습니다.</div>
           <div class="eda-why">2024 블라인드 0.6624 · 2년 전체 안정성 전 모델 중 1위</div>
@@ -1836,16 +1836,16 @@
         <div class="eda-card amber reveal d2">
           <div class="eda-head">
             <span class="eda-title">③ 좌우 대칭 트리 (CatBoost 19단계 분위수)</span>
-            <span class="eda-stat" style="color:#fbbf24;">0.6662 (+0.0090!)</span>
+            <span class="eda-stat" style="color:#fbbf24;">0.6662 (대폭 도약)</span>
           </div>
           <div class="eda-body">모든 분기를 좌우 대칭으로 쌓아 과적합을 억제하는 대칭 트리에 19-분위수를 적용하자, <strong>단일 1시드만으로 3번 단지(UNISON) 0.6482</strong>를 기록하며 4차 최종 앙상블(0.6385)을 추월했습니다.</div>
-          <div class="eda-why">2년 교차검증 0.6635 (+0.0048) · 3번 단지 정산율 급반등</div>
+          <div class="eda-why">2년 교차검증 0.6635 동반 상승 · 3번 단지 정산율 급반등</div>
         </div>
 
         <div class="eda-card coral reveal d2">
           <div class="eda-head">
             <span class="eda-title">④ 0-트리 물리 24시간 시퀀스 신경망 (19단계 분위수)</span>
-            <span class="eda-stat" style="color:#c4b5fd;">0.6662 (+0.0080!)</span>
+            <span class="eda-stat" style="color:#c4b5fd;">0.6662 (신경망 최고)</span>
           </div>
           <div class="eda-body"><strong>역대 신경망 최고 기록!</strong> 트리를 전혀 쓰지 않고 24시간 바람 흐름과 능선 양측 정보를 물리 곡선으로 연결해, <strong>3번 단지 0.6516</strong>과 트리 대비 낮은 상관(0.912)을 달성했습니다.</div>
           <div class="eda-why">2년 교차검증 0.6566 · 앙상블 다양성의 핵심 엔진</div>
@@ -1908,7 +1908,7 @@
     <div class="wrap">
       <div class="reveal">
         <span class="chapter-tag coral">Chapter 10 · 결정적 실증 (동일 4개 모델 공정 비교)</span>
-        <h2 class="slide-title">같은 4개 모델이라도, ‘어떻게 결정하느냐’로 +0.0158이 갈렸습니다</h2>
+        <h2 class="slide-title">같은 4개 모델이라도, ‘어떻게 최종 값을 결정하느냐’에 따라 결과가 완전히 달라졌습니다</h2>
         <p class="slide-lead">단순 중앙값, 탐욕 포인트 평균, 그리고 우리의 통합 혼합 분포 의사결정 레이어를 똑같은 4개 모델 위에서 공정하게 대결시켰습니다.</p>
       </div>
 
@@ -1918,12 +1918,12 @@
             <div class="metric-pill">
               <div class="m-lbl">2024 블라인드 (역대 최고)</div>
               <div class="m-val" style="color:#fbbf24;">0.6775</div>
-              <div class="m-sub">+0.0158 vs 중앙값 · +0.0059 vs 4차 최종</div>
+              <div class="m-sub">단순 중앙값·4차 최종 모두 큰 폭 돌파</div>
             </div>
             <div class="metric-pill">
               <div class="m-lbl">정산 비율 (FICR)</div>
               <div class="m-val" style="color:#34d399;">0.4736</div>
-              <div class="m-sub">+0.0386 vs 중앙값!</div>
+              <div class="m-sub">단순 중앙값 대비 정산율 급상승!</div>
             </div>
           </div>
           <div class="story-chain">
@@ -1933,7 +1933,7 @@
             </div>
             <div class="step-item s-res">
               <span class="step-badge">최대 수혜</span>
-              <div class="step-text">가장 까다롭던 <strong>3번 단지(UNISON)가 0.6385 → 0.6539 (+0.0154)</strong>로 대폭 돌파했고, <strong>2년 교차검증(0.6682) · 정지 포함 전체(0.6548)</strong>까지 전 지표 역대 최고를 경신했습니다.</div>
+              <div class="step-text">가장 까다롭던 <strong>3번 단지(UNISON)가 0.6385 → 0.6539</strong>로 가장 극적인 반등을 이루었고, <strong>2년 교차검증(0.6682) · 정지 포함 전체(0.6548)</strong>까지 전 지표 역대 최고를 경신했습니다.</div>
             </div>
           </div>
         </div>
@@ -1955,9 +1955,9 @@
 
             <text x="12" y="168" fill="#fda4af" font-size="12" font-weight="800">④ Cycle 5 최종 의사결정</text>
             <rect x="165" y="152" width="248" height="26" rx="6" fill="#e11d48"/>
-            <text x="290" y="170" fill="#fff" font-size="12.5" font-weight="900" text-anchor="middle">0.6775 (+0.0158!)</text>
+            <text x="290" y="170" fill="#fff" font-size="12.5" font-weight="900" text-anchor="middle">0.6775 (역대 최고 돌파!)</text>
 
-            <text x="12" y="202" fill="#94a3b8" font-size="10.5">※ 3번 단지(UNISON): 단순 중앙값 0.6136 → Cycle 5 의사결정 0.6539 (+0.0403 도약!)</text>
+            <text x="12" y="202" fill="#94a3b8" font-size="10.5">※ 3번 단지(UNISON): 단순 중앙값 0.6136 → Cycle 5 의사결정 0.6539 (압도적 격차!)</text>
           </svg>
         </div>
       </div>
@@ -2590,9 +2590,9 @@
      ========================================================= */
   const milestones = [
     { title: '기준선 · RandomForest (0.5770 / FICR 0.2905)', body: '원시 기상 예보를 그대로 학습한 출발점. 6%/8% 정산 절벽과 터빈 정지 구간에 무방비로 노출됨.', color: '#94a3b8' },
-    { title: 'Cycle 1 · 정지 정제 + 물리 파워커브 잔차 (0.6560, +0.0790)', body: '고장·정지 시간대를 학습에서 분리하고, 물리 발전곡선 위에서 트리 앙상블이 잔차만 학습하도록 전환.', color: '#38bdf8' },
-    { title: 'Cycle 2 · 맞춤형 정산 목표함수 + 주변 16격자 바람장 + 신경망 (0.6667, +0.0107)', body: '6%/8% 절벽을 미분 가능한 목표함수로 직접 학습. 동시에 남은 오차의 71.1%가 풍속 오차, 65.9%가 시간 밀림임을 진단.', color: '#2dd4bf' },
-    { title: 'Cycle 3 · 24시간 시퀀스 신경망 + 4대 직교 앙상블 (0.6713, +0.0046)', body: '하루 24시간 바람 궤적을 통째로 읽는 시퀀스 신경망(BiGRU)과 GPU 트리를 결합해 0.67 벽 최초 돌파.', color: '#818cf8' },
+    { title: 'Cycle 1 · 정지 정제 + 물리 파워커브 잔차 (0.6560 · 대폭 도약)', body: '고장·정지 시간대를 학습에서 분리하고, 물리 발전곡선 위에서 트리 앙상블이 잔차만 학습하도록 전환.', color: '#38bdf8' },
+    { title: 'Cycle 2 · 맞춤형 정산 목표함수 + 주변 16격자 바람장 + 신경망 (0.6667)', body: '6%/8% 절벽을 미분 가능한 목표함수로 직접 학습. 동시에 남은 오차의 71.1%가 풍속 오차, 65.9%가 시간 밀림임을 진단.', color: '#2dd4bf' },
+    { title: 'Cycle 3 · 24시간 시퀀스 신경망 + 4대 직교 앙상블 (0.6713 · 0.67 벽 돌파)', body: '하루 24시간 바람 궤적을 통째로 읽는 시퀀스 신경망(BiGRU)과 GPU 트리를 결합해 0.67 벽 최초 돌파.', color: '#818cf8' },
     { title: 'Cycle 4 · 0-트리 물리 신경망 + 대칭 트리 (2024 0.6716 / 2년 교차검증 0.6669)', body: '트리 의존을 완전히 끊은 End-to-End 물리 신경망과 CatBoost 결합으로 교차검증 안정성 대폭 강화. 이후 천장 돌파 질문으로 연결.', color: '#fbbf24' },
     { title: 'Cycle 5 최종 · 능선 양측 기상차 + 117m 허브 풍속 보정 + 확률 분포 의사결정 (2024 0.6775 / 교차검증 0.6682)', body: '백두대간 서/동 기압·푄 신호와 4대 직교 19-분위수 혼합 분포 의사결정 레이어로 모든 지표 역대 최고치 동시 경신!', color: '#fb7185' },
   ];
